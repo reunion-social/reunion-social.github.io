@@ -5,6 +5,12 @@ Página web de una fiesta con buena música y baile. Es un único archivo `index
 ## Qué incluye
 
 - **Escena 3D con three.js** (r128): una bola de disco, haces de luz, una pista que se ilumina en ondas, bailarines y una pared de luces que hace de ecualizador.
+- **Cuatro ritmos con el scroll**: la escena pasa de disco a cumbia, salsa y banda. Cada una tiene su ropa, sus pasos y sus músicos:
+  - Disco: pantalón acampanado, plataformas, el «point» y el «bump».
+  - Cumbia: pollera, velas y sombrero vueltiao, con tambores y flauta.
+  - Salsa: paso de 1-2-3 con pausa, vueltas, flecos y guayabera, con congas, timbales y metales.
+  - Banda: texana, cinto y botas, la «quebrada», papel picado, tuba y tambora.
+- **Música del lugar**: «Escuchar la sala» usa el micrófono y «Audio de otra pestaña» toma el sonido de otra pestaña (solo Chrome o Edge en computadora). Las dos piden permiso al visitante y solo funcionan en la página publicada con https. Ninguna de las dos graba ni envía el audio a ningún sitio.
 - **Parallax**: la cámara 3D sigue el ratón y el scroll, los vinilos se mueven a distintas velocidades y la galería de fotos se desplaza en capas.
 - **Recorrido 3D guiado por el scroll** con GSAP ScrollTrigger: de la pista a la barra y de ahí a la terraza.
 - **Título 3D con efecto espejo** que se inclina con el ratón (hecho con CSS 3D).
