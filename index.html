@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Noche de Ritmo</title>
+<meta name="claude:search" content="Página web de una fiesta con música y baile: una bola de disco en 3D gira sobre una pista iluminada con bailarines y una pared ecualizadora, hecha con three.js, con parallax al hacer scroll y al mover el ratón. Un recorrido 3D guiado por el scroll pasa de la pista a la barra y a la terraza, hay una galería de fotos en capas, título 3D con efecto espejo, confeti al confirmar y un ecualizador que reacciona al ritmo o a tu propia canción. Estilo póster disco de los 70 en azul ultramar, rosa y amarillo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Shrikhand&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a warm, loud party site, the night before it happens
+   IDEA a 70s disco poster come alive: mirror ball over a lit dance floor, then a walk through the venue
+   PICTURE three.js world: ball, beams, pulsing floor, equalizer wall, dancers, bar and terrace
+   COLOUR ultramarine night ground, hot pink support, sunflower yellow accent, white ink
+   TYPE Shrikhand display + DM Sans text
+   LAYOUT title band across the top, scene full-bleed beneath; poster bands below; phone: title, scene, buttons */
+:root{color-scheme:dark;--bg:#16169a;--deep:#0d0d5e;--ink:#fff;--soft:#cfd2ff;--pink:#ff4f9a;--sun:#ffd23f;--dark:#14104a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--deep);color:var(--ink);font:17px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.disp{font-family:Shrikhand,"Cooper Black",Georgia,serif;font-weight:400;line-height:1.05;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h2{font-size:clamp(36px,5vw,52px);margin-bottom:28px}
+p{margin:0 0 12px}
+a{color:inherit}
+.band{padding-block:clamp(44px,6vw,96px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+nav{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;padding-bottom:28px}
+.logo{font-family:Shrikhand,Georgia,serif;font-size:22px;text-decoration:none;color:var(--sun)}
+nav ul{display:flex;flex-wrap:wrap;gap:4px 22px;list-style:none;margin:0;padding:0}
+nav ul a{text-decoration:none;font-weight:500;padding:10px 0;display:inline-block;border-bottom:2px solid transparent}
+nav ul a:hover,nav ul a:focus-visible{border-color:var(--pink)}
+.hero{background:var(--bg);padding-bottom:0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);grid-template-areas:"n n" "t a" "f f";gap:24px 48px;align-items:end}
+.top{grid-area:t;perspective:900px}
+.t3d{position:relative;display:inline-block;font-size:clamp(56px,10vw,124px);transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+.ly{display:block}
+.bk{position:absolute;inset:0;color:var(--pink);transform:translateZ(-34px);text-shadow:2px 2px 0 #d1307f,4px 4px 0 #a12070,6px 6px 0 #6b155e,9px 9px 0 var(--dark)}
+.fr{color:var(--sun);background:linear-gradient(105deg,#ffae00 0%,#ffd23f 34%,#fff6c8 45%,#fff 50%,#ffe27a 56%,#ffd23f 66%,#ff9a1f 100%);background-size:320% 100%;background-position:var(--sx,30%) 0;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.lede{font-size:clamp(18px,2vw,21px);max-width:34ch;margin-top:16px}
+.acts{grid-area:a;display:grid;gap:16px;justify-items:start}
+.facts{display:flex;flex-wrap:wrap;gap:8px 28px;margin:0}
+.facts dt{color:var(--soft);font-size:14px}
+.facts dd{margin:0;font-weight:700;white-space:nowrap}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;border:2px solid var(--ink);background:transparent;color:var(--ink);font:700 16px "DM Sans",sans-serif;text-decoration:none;cursor:pointer;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,.btn:focus-within,input:focus-visible,select:focus-visible,.link:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.btn.hot{background:var(--pink);border-color:var(--pink);color:var(--dark)}
+.btn svg{width:16px;height:16px;fill:currentColor}
+.file input{position:absolute;width:1px;height:1px;opacity:0}
+.count,.now{font-size:15px;color:var(--soft);margin:0}
+.link{background:none;border:0;color:var(--sun);font:inherit;text-decoration:underline;cursor:pointer;padding:8px 0;min-height:44px}
+.fig{grid-area:f;position:relative;height:clamp(380px,62vh,660px);width:100vw;margin-left:calc(50% - 50vw);background:radial-gradient(ellipse at 50% 20%,#2a2ad0 0%,var(--bg) 45%,var(--deep) 100%)}
+.fig>canvas,.stick>canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.nogl::before{content:"";position:absolute;left:50%;top:14%;width:180px;height:180px;margin-left:-90px;border-radius:50%;background:repeating-conic-gradient(#e8eaff 0 10deg,#9aa0ff 10deg 20deg);box-shadow:0 0 80px var(--pink)}
+.hint{position:absolute;right:max(5vw,16px);bottom:16px;margin:0;font-size:14px;color:var(--soft)}
+.lineup{background:var(--deep)}
+.lineup .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:40px;align-items:stretch}
+.acts-list{list-style:none;margin:0;padding:0;display:grid;gap:26px}
+.acts-list li{display:grid;gap:4px;padding-bottom:22px;border-bottom:1px solid #2b2b9a}
+.acts-list .disp{color:var(--pink)}
+.acts-list li:nth-child(1) .disp{font-size:clamp(44px,6.4vw,80px)}
+.acts-list li:nth-child(2) .disp{font-size:clamp(36px,5vw,60px);color:var(--sun)}
+.acts-list li:nth-child(3) .disp{font-size:clamp(32px,4.2vw,50px);color:var(--ink)}
+.acts-list span{color:var(--soft)}
+.vinyls{position:relative;min-height:440px}
+.vinyls svg{position:absolute;will-change:transform}
+.v1{width:72%;left:0;top:2%}.v2{width:54%;right:0;top:34%}.v3{width:40%;left:12%;bottom:0}
+.tour{background:var(--bg);position:relative}
+.tour-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}
+.stick{grid-column:2;grid-row:1;position:sticky;top:0;height:100svh;background:radial-gradient(ellipse at 50% 30%,#2a2ad0,var(--deep))}
+.steps{grid-column:1;grid-row:1;padding-left:max(5vw,16px);padding-right:32px}
+.step{min-height:100svh;display:flex;flex-direction:column;justify-content:center;opacity:.45;transition:opacity .3s}
+.step.on{opacity:1}
+.step h3{font-size:clamp(34px,4vw,48px);color:var(--sun);margin-bottom:12px}
+.step .kick,.cap .kick{color:var(--soft);font-weight:500;margin-bottom:8px}
+.cap{display:none}
+.cap h3{font-size:34px;color:var(--sun);margin-bottom:10px}
+.prog{background:var(--sun);color:var(--dark)}
+.prog ol{list-style:none;margin:0;padding:0}
+.prog li{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px clamp(20px,4vw,56px);padding:20px 0;border-top:2px solid var(--dark)}
+.prog time{font-family:Shrikhand,Georgia,serif;font-size:clamp(32px,4.4vw,48px);line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums}
+.prog h3{font-family:"DM Sans",sans-serif;font-weight:700;font-size:21px;margin-bottom:2px}
+.prog p{margin:0;max-width:60ch}
+.gal{background:var(--deep);overflow:hidden}
+.stage{position:relative;height:clamp(560px,62vw,760px)}
+.ph{position:absolute;left:var(--l);top:var(--t);width:var(--w);margin:0;background:#fff;padding:8px 8px 40px;border-radius:4px;box-shadow:0 18px 30px rgba(0,0,40,.45);transform:rotate(var(--r));will-change:transform}
+.ph svg{display:block;width:100%;height:auto}
+.ph figcaption{position:absolute;left:10px;right:10px;bottom:10px;color:var(--dark);font-size:14px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gnote{color:var(--soft);font-size:14px;margin-top:20px}
+.info{background:var(--bg)}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px}
+.cols h3{font-size:30px;color:var(--sun);margin-bottom:12px}
+.cols ul{margin:0;padding-left:20px}
+.cols li{margin-bottom:6px}
+.rsvp{background:var(--pink);color:var(--dark)}
+.rsvp .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px;align-items:start}
+form{display:grid;gap:18px}
+label{display:grid;gap:6px;font-weight:700}
+input:not([type=file]),select{font:16px "DM Sans",sans-serif;min-height:50px;padding:0 14px;border:2px solid var(--dark);border-radius:12px;background:#fff;color:var(--dark);width:100%}
+.row2{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px}
+.rsvp .btn{background:var(--dark);border-color:var(--dark);color:#fff;justify-self:start}
+.ok{min-height:1.5em;font-weight:700;margin:0}
+.queue{background:var(--dark);color:#fff;border-radius:20px;padding:24px}
+.queue h3{font-size:28px;color:var(--sun);margin-bottom:4px}
+.queue ol{margin:16px 0 0;padding-left:26px;display:grid;gap:10px}
+.queue li span{display:block;color:var(--soft);font-size:14px}
+.note{font-size:14px;margin-top:18px}
+footer{background:var(--deep)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;align-items:end}
+footer p{margin:0;color:var(--soft)}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+@media(max-width:860px){.lineup .wrap,.rsvp .wrap{grid-template-columns:minmax(0,1fr)}.vinyls{min-height:300px;max-width:460px}.cols{grid-template-columns:minmax(0,1fr);gap:28px}}
+@media(max-width:720px){.hero .wrap{grid-template-columns:minmax(0,1fr);grid-template-areas:"n" "t" "f" "a"}.acts{padding-bottom:36px}.fig{height:min(64svh,460px)}.hint{display:none}
+.tour-in{grid-template-columns:minmax(0,1fr)}.stick{grid-column:1;z-index:2}.stick>canvas{height:58%}.cap{display:block;position:absolute;left:0;right:0;bottom:0;height:42%;padding:24px max(5vw,16px);background:var(--bg)}.steps{grid-column:1}.step{visibility:hidden;min-height:90svh}}
+@media(max-width:600px){.stage{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 16px;height:auto}.ph{position:relative;left:auto;top:auto;width:auto}}
+@media(max-width:420px){.row2{grid-template-columns:minmax(0,1fr)}.prog li{grid-template-columns:minmax(0,1fr);gap:4px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.step{transition:none}}
+</style>
+</head>
+<body>
+<header class="band hero" id="inicio">
+  <div class="wrap">
+    <nav aria-label="Principal">
+      <a class="logo" href="#inicio">Noche de Ritmo</a>
+      <ul><li><a href="#musica">Música</a></li><li><a href="#recorrido">El lugar</a></li><li><a href="#programa">Programa</a></li><li><a href="#fotos">Fotos</a></li><li><a href="#confirmar">Confirmar</a></li></ul>
+    </nav>
+    <div class="top">
+      <h1 class="t3d" id="t3d"><span class="ly bk" aria-hidden="true">Noche de Ritmo</span><span class="ly fr">Noche de Ritmo</span></h1>
+      <p class="lede">Una noche de buena música, pista abierta y amigos. Trae tus ganas de bailar; nosotros ponemos el resto.</p>
+    </div>
+    <div class="acts">
+      <dl class="facts">
+        <div><dt>Cuándo</dt><dd>Sáb 19 dic</dd></div>
+        <div><dt>Hora</dt><dd>21:00</dd></div>
+        <div><dt>Dónde</dt><dd>Terraza La Fábrica</dd></div>
+      </dl>
+      <p class="count" id="count">&nbsp;</p>
+      <div class="btns">
+        <a class="btn hot" href="#confirmar">Confirmar asistencia</a>
+        <button class="btn" id="play" type="button" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path id="ico" d="M3 1.5v13l11-6.5z"/></svg><span>Poner ritmo</span></button>
+        <label class="btn file" for="song">Usar tu canción<input id="song" type="file" accept="audio/*"></label>
+      </div>
+      <p class="now" id="now" aria-live="polite">La pared de luces sigue la música: prueba con un MP3 tuyo.</p>
+      <button class="link" id="house" type="button" hidden>Volver al ritmo de la casa</button>
+    </div>
+    <div class="fig" id="fig">
+      <canvas id="scene" aria-label="Bola de disco girando sobre una pista de baile iluminada, con gente bailando y una pared de luces ecualizadora"></canvas>
+      <p class="hint">Mueve el ratón y haz scroll</p>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="band lineup" id="musica">
+  <div class="wrap">
+    <div>
+      <h2>Quién pone la música</h2>
+      <ul class="acts-list">
+        <li><span class="disp">DJ Marea</span><span>Salsa, timba y son para abrir la pista</span></li>
+        <li><span class="disp">Los Primos del Vinilo</span><span>Funk y disco de los 70, todo en vinilo original</span></li>
+        <li><span class="disp">Sol Ortega</span><span>House latino y remezclas para cerrar en lo alto</span></li>
+      </ul>
+    </div>
+    <div class="vinyls" aria-hidden="true">
+      <svg width="0" height="0" style="position:absolute"><defs><symbol id="rec" viewBox="0 0 200 200"><circle cx="100" cy="100" r="99" fill="#06062e"/><g fill="none" stroke="#24248a" stroke-width="1.2"><circle cx="100" cy="100" r="90"/><circle cx="100" cy="100" r="80"/><circle cx="100" cy="100" r="70"/><circle cx="100" cy="100" r="60"/><circle cx="100" cy="100" r="50"/></g><path d="M40 52A80 80 0 0 1 100 20" stroke="#8a8aff" stroke-width="5" fill="none" opacity=".5" stroke-linecap="round"/><circle cx="100" cy="100" r="34" fill="currentColor"/><circle cx="100" cy="100" r="24" fill="none" stroke="#06062e" stroke-width="1" opacity=".35"/><circle cx="100" cy="100" r="4" fill="#06062e"/></symbol></defs></svg>
+      <svg class="v1" viewBox="0 0 200 200" data-speed="-0.12" data-spin="1" style="color:var(--pink)"><use href="#rec"/></svg>
+      <svg class="v2" viewBox="0 0 200 200" data-speed="0.14" data-spin="-1" style="color:var(--sun)"><use href="#rec"/></svg>
+      <svg class="v3" viewBox="0 0 200 200" data-speed="0.3" data-spin="1.4" style="color:#fff"><use href="#rec"/></svg>
+    </div>
+  </div>
+</section>
+
+<section class="tour" id="recorrido" aria-label="Recorrido por el lugar">
+  <div class="tour-in">
+    <div class="stick"><div class="cap" id="cap"></div><canvas id="tourcv" aria-label="Vista 3D del lugar que avanza con el scroll: pista, barra y terraza"></canvas></div>
+    <div class="steps">
+      <div class="step on"><p class="kick">Recorre el lugar · 1 de 3</p><h3>La pista</h3><p>Baldosas que se encienden con cada golpe de bombo, bajo una bola de 1.280 espejos y una pared de luces que sigue la música.</p></div>
+      <div class="step"><p class="kick">2 de 3</p><h3>La barra</h3><p>Cócteles de la casa toda la noche, con opciones sin alcohol igual de buenas. A dos pasos de la pista para no perderte ninguna canción.</p></div>
+      <div class="step"><p class="kick">3 de 3</p><h3>La terraza</h3><p>Para tomar aire entre canción y canción, bajo guirnaldas de luces y con la ciudad de fondo.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band prog" id="programa">
+  <div class="wrap">
+    <h2>Programa de la noche</h2>
+    <ol>
+      <li><time>21:00</time><div><h3>Bienvenida</h3><p>Cócteles de la casa y vinilos suaves mientras llega todo el mundo.</p></div></li>
+      <li><time>22:00</time><div><h3>Clase exprés de salsa</h3><p>Veinte minutos con DJ Marea para soltar los pies. No hace falta pareja ni experiencia.</p></div></li>
+      <li><time>22:30</time><div><h3>Salsa y timba</h3><p>DJ Marea abre la pista con clásicos que todo el mundo canta.</p></div></li>
+      <li><time>23:30</time><div><h3>Funk y disco</h3><p>Los Primos del Vinilo, bajo la bola de espejos.</p></div></li>
+      <li><time>01:00</time><div><h3>House latino</h3><p>Sol Ortega sube el ritmo hasta el final.</p></div></li>
+      <li><time>02:30</time><div><h3>La última canción</h3><p>La elige la pista, a partir de las peticiones del formulario.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band gal" id="fotos">
+  <div class="wrap">
+    <h2>Así se vive una Noche de Ritmo</h2>
+    <!-- Para usar tus fotos: cambia cada <svg>…</svg> por <img src="img/foto1.jpg" alt="…" style="width:100%;display:block"> -->
+    <div class="stage" id="stage">
+      <figure class="ph" data-depth=".35" style="--l:3%;--t:4%;--w:25%;--r:-6deg"><svg viewBox="0 0 160 120" role="img" aria-label="Ilustración de la bola de disco"><rect width="160" height="120" fill="#16169a"/><path d="M80 0v26" stroke="#000" stroke-width="2"/><circle cx="80" cy="50" r="24" fill="#dfe2ff"/><path d="M58 42h44M56 52h48M58 62h44M72 27v46M88 27v46" stroke="#9aa0ff" stroke-width="2"/><path d="M80 74l-50 46h24zM80 74l46 46h-22z" fill="#ff4f9a" opacity=".35"/><circle cx="74" cy="42" r="5" fill="#fff"/></svg><figcaption>La bola, a medianoche</figcaption></figure>
+      <figure class="ph" data-depth=".8" style="--l:27%;--t:0%;--w:31%;--r:4deg"><svg viewBox="0 0 160 120" role="img" aria-label="Ilustración de una pareja bailando"><rect width="160" height="120" fill="#ff4f9a"/><circle cx="80" cy="120" r="70" fill="#ffd23f"/><g fill="#14104a"><circle cx="64" cy="34" r="9"/><path d="M56 46h16l6 40H52z"/><path d="M58 86h6l-2 34h-6zM66 86h6l2 34h-6z"/><circle cx="98" cy="38" r="9"/><path d="M90 50h16l10 36H84z"/><path d="M90 86h6l-4 34h-6zM100 86h6l2 34h-6z"/><path d="M72 50l18 6-2 4-18-6zM56 48L44 22l4-2 12 24z"/></g></svg><figcaption>El primer baile de la noche</figcaption></figure>
+      <figure class="ph" data-depth=".25" style="--l:62%;--t:6%;--w:23%;--r:-3deg"><svg viewBox="0 0 160 120" role="img" aria-label="Ilustración de un DJ con tocadiscos"><rect width="160" height="120" fill="#0d0d5e"/><rect x="18" y="74" width="124" height="46" fill="#ffd23f"/><circle cx="50" cy="72" r="18" fill="#06062e"/><circle cx="50" cy="72" r="6" fill="#ff4f9a"/><circle cx="110" cy="72" r="18" fill="#06062e"/><circle cx="110" cy="72" r="6" fill="#fff"/><g fill="#14104a"><circle cx="80" cy="26" r="11"/><path d="M66 40h28l4 34H62z"/></g><path d="M68 22a12 12 0 0 1 24 0" stroke="#ff4f9a" stroke-width="4" fill="none"/></svg><figcaption>Los Primos en cabina</figcaption></figure>
+      <figure class="ph" data-depth=".6" style="--l:8%;--t:47%;--w:27%;--r:5deg"><svg viewBox="0 0 160 120" role="img" aria-label="Ilustración de un brindis con copas"><rect width="160" height="120" fill="#ffd23f"/><g fill="#fff" stroke="#14104a" stroke-width="3"><path d="M46 30h28l-4 26a10 10 0 0 1-20 0z"/><path d="M90 30h28l-4 26a10 10 0 0 1-20 0z"/></g><path d="M48 40h24l-2 14a8 8 0 0 1-20 0zM92 40h24l-2 14a8 8 0 0 1-20 0z" fill="#ff4f9a"/><path d="M60 66v34M104 66v34M48 100h24M92 100h24" stroke="#14104a" stroke-width="3"/><path d="M82 18l-4-10M76 20l-8-6M88 20l8-6" stroke="#14104a" stroke-width="3" stroke-linecap="round"/></svg><figcaption>Brindis de bienvenida</figcaption></figure>
+      <figure class="ph" data-depth="1" style="--l:39%;--t:42%;--w:32%;--r:-4deg"><svg viewBox="0 0 160 120" role="img" aria-label="Ilustración de la pista llena de gente"><rect width="160" height="120" fill="#16169a"/><path d="M0 70h160v50H0z" fill="#1d1db4"/><path d="M20 70l-20 50h40l10-50zM70 70l-6 50h40l-6-50zM120 70l10 50h30v-10l-16-40z" fill="#ff4f9a"/><path d="M50 70l-10 50h24l6-50zM100 70l4 50h26l-10-50z" fill="#ffd23f"/><g fill="#06062e"><circle cx="30" cy="40" r="7"/><path d="M24 50h12l2 26H22z"/><circle cx="62" cy="34" r="7"/><path d="M56 44h12l2 30H54z"/><circle cx="98" cy="38" r="7"/><path d="M92 48h12l2 28H90z"/><circle cx="132" cy="42" r="7"/><path d="M126 52h12l2 24h-16z"/><path d="M56 46L46 24l4-2 10 22zM104 50l12-22 4 2-12 22z"/></g></svg><figcaption>La pista llena a la una</figcaption></figure>
+      <figure class="ph" data-depth=".45" style="--l:73%;--t:50%;--w:23%;--r:7deg"><svg viewBox="0 0 160 120" role="img" aria-label="Ilustración de la terraza con guirnaldas de luces"><rect width="160" height="120" fill="#0d0d5e"/><g fill="#06062e"><rect x="6" y="56" width="22" height="64"/><rect x="30" y="40" width="18" height="80"/><rect x="52" y="64" width="26" height="56"/><rect x="82" y="30" width="20" height="90"/><rect x="106" y="58" width="24" height="62"/><rect x="134" y="46" width="20" height="74"/></g><g fill="#ffd23f"><rect x="34" y="50" width="4" height="5"/><rect x="88" y="44" width="4" height="5"/><rect x="88" y="62" width="4" height="5"/><rect x="112" y="70" width="4" height="5"/><rect x="12" y="68" width="4" height="5"/></g><path d="M0 14q80 34 160 0" stroke="#fff" fill="none" stroke-width="1"/><g fill="#ffd23f"><circle cx="20" cy="20" r="3"/><circle cx="50" cy="27" r="3"/><circle cx="80" cy="31" r="3"/><circle cx="110" cy="27" r="3"/><circle cx="140" cy="20" r="3"/></g><rect y="100" width="160" height="20" fill="#16169a"/><path d="M0 100h160M10 100v20M40 100v20M70 100v20M100 100v20M130 100v20" stroke="#ff4f9a" stroke-width="2"/></svg><figcaption>Terraza a las 2:00</figcaption></figure>
+    </div>
+    <p class="gnote">Ilustraciones de muestra: sustitúyelas por tus fotos de la fiesta. Las más cercanas se mueven más rápido al hacer scroll.</p>
+  </div>
+</section>
+
+<section class="band info" id="lugar">
+  <div class="wrap">
+    <h2>Lo que necesitas saber</h2>
+    <div class="cols">
+      <div><h3>Dónde</h3><p>Terraza La Fábrica<br>Calle de la Luz 42, 3.ª planta</p><p>A cinco minutos a pie del metro Estación Central. Hay ascensor.</p></div>
+      <div><h3>Qué ponerte</h3><p>Brillo opcional, zapatos cómodos obligatorios.</p><p>La terraza está cubierta, pero a partir de la medianoche refresca: trae una chaqueta ligera.</p></div>
+      <div><h3>Qué traer</h3><ul><li>Una canción que no pueda faltar</li><li>Tu documento para la entrada</li><li>Ganas de bailar hasta tarde</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="band rsvp" id="confirmar">
+  <div class="wrap">
+    <div>
+      <h2>¿Vienes?</h2>
+      <form id="f" novalidate>
+        <div class="row2">
+          <label for="nm">Tu nombre<input id="nm" name="nm" autocomplete="name" required placeholder="Ana García"></label>
+          <label for="gs">Acompañantes<select id="gs" name="gs"><option>0</option><option>1</option><option>2</option><option>3</option></select></label>
+        </div>
+        <label for="sg">Una canción que no puede faltar<input id="sg" name="sg" placeholder="Título y artista"></label>
+        <button class="btn" type="submit">Confirmar</button>
+        <p class="ok" id="ok" role="status"></p>
+      </form>
+    </div>
+    <aside class="queue" aria-labelledby="qh">
+      <h3 id="qh">Peticiones para el DJ</h3>
+      <p id="tally" style="margin:0;color:var(--soft)"></p>
+      <ol id="q"></ol>
+    </aside>
+  </div>
+  <p class="wrap note">Contenido de ejemplo: los DJs, la dirección, el teléfono y las peticiones son ficticios. El formulario guarda solo en este navegador; conéctalo a Formspree para recibir las confirmaciones.</p>
+</section>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <a class="logo" href="#inicio" style="font-size:32px">Noche de Ritmo</a>
+    <div><p>Escríbenos: hola@nochederitmo.ejemplo</p><p>Teléfono: <span style="white-space:nowrap">(555) 014-2290</span></p></div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+{
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = id => document.getElementById(id);
+let mx = 0, my = 0;
+addEventListener('pointermove', e => { mx = e.clientX / innerWidth * 2 - 1; my = e.clientY / innerHeight * 2 - 1; }, {passive: true});
+
+/* Cuenta atrás */
+const party = new Date(2026, 11, 19, 21, 0);
+const days = Math.ceil((party - new Date()) / 864e5);
+$('count').textContent = days > 1 ? `Faltan ${days} días` : days === 1 ? 'Es mañana' : days === 0 ? 'Es hoy' : 'Gracias por bailar con nosotros';
+
+/* Peticiones y confirmaciones */
+const KEY = 'ndr-rsvp';
+const sample = [
+  {n:'Lucía', s:'La Bicicleta, Carlos Vives y Shakira', g:1},
+  {n:'Mateo', s:'Vivir mi vida, Marc Anthony', g:0},
+  {n:'Valeria', s:'September, Earth, Wind & Fire', g:2},
+  {n:'Andrés', s:'Suavemente, Elvis Crespo', g:1}
+];
+let mine = [];
+try { mine = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) {}
+function renderQ() {
+  const all = sample.concat(mine);
+  $('tally').textContent = `${all.reduce((a, r) => a + 1 + (+r.g || 0), 0)} personas confirmadas`;
+  const q = $('q'); q.textContent = '';
+  all.filter(r => r.s).reverse().forEach(r => {
+    const li = document.createElement('li'); li.textContent = r.s;
+    const sp = document.createElement('span'); sp.textContent = 'Pedida por ' + r.n;
+    li.appendChild(sp); q.appendChild(li);
+  });
+}
+renderQ();
+$('f').addEventListener('submit', e => {
+  e.preventDefault();
+  const n = $('nm').value.trim(), s = $('sg').value.trim(), g = +$('gs').value;
+  if (!n) { $('ok').textContent = 'Escribe tu nombre para confirmar.'; $('nm').focus(); return; }
+  mine.push({n, s, g, at: Date.now()});
+  try { localStorage.setItem(KEY, JSON.stringify(mine)); } catch (e) {}
+  renderQ(); e.target.reset();
+  $('ok').textContent = `¡Listo, ${n}! Te esperamos en la pista.`;
+  confetti();
+});
+
+/* Parallax del DOM: vinilos y galería en capas */
+const vin = [...document.querySelectorAll('[data-speed]')];
+const phs = [...document.querySelectorAll('.ph')];
+let gx = 0;
+function domLoop() {
+  const vh = innerHeight;
+  for (const el of vin) {
+    const r = el.parentElement.getBoundingClientRect();
+    const off = r.top + r.height / 2 - vh / 2;
+    el.style.transform = `translate3d(0,${(off * el.dataset.speed).toFixed(1)}px,0) rotate(${(off * -.25 * el.dataset.spin).toFixed(1)}deg)`;
+  }
+  const sr = $('stage').getBoundingClientRect();
+  if (sr.bottom > 0 && sr.top < vh) {
+    const off = sr.top + sr.height / 2 - vh / 2, narrow = innerWidth < 600;
+    gx += (mx - gx) * .06;
+    for (const p of phs) {
+      const d = +p.dataset.depth;
+      const ty = off * (d - .55) * (narrow ? .25 : .7), tx = narrow ? 0 : gx * d * 28;
+      p.style.transform = `translate3d(${tx.toFixed(1)}px,${ty.toFixed(1)}px,0) rotate(var(--r)) scale(${(.9 + d * .14).toFixed(3)})`;
+      p.style.zIndex = Math.round(d * 10);
+    }
+  }
+  requestAnimationFrame(domLoop);
+}
+phs.forEach(p => p.style.zIndex = Math.round(p.dataset.depth * 10));
+if (!RM) requestAnimationFrame(domLoop);
+
+/* Audio: ritmo sintetizado o tu canción, con analizador para el ecualizador */
+const BPM = 118, SPB = 60 / BPM;
+const au = {ac: null, on: false, mode: 'synth', t0: 0, next: 0, b: 0, timer: 0, master: null, noise: null, an: null, buf: null, el: null};
+function ctx() {
+  if (au.ac) return;
+  au.ac = new (window.AudioContext || window.webkitAudioContext)();
+  au.an = au.ac.createAnalyser(); au.an.fftSize = 128; au.an.smoothingTimeConstant = .75; au.an.connect(au.ac.destination);
+  au.buf = new Uint8Array(au.an.frequencyBinCount);
+  au.master = au.ac.createGain(); au.master.gain.value = .5; au.master.connect(au.an);
+  au.noise = au.ac.createBuffer(1, au.ac.sampleRate * .5, au.ac.sampleRate);
+  const d = au.noise.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+}
+function env(g, t, peak, dur) { g.gain.setValueAtTime(peak, t); g.gain.exponentialRampToValueAtTime(.001, t + dur); }
+function kick(t) { const o = au.ac.createOscillator(), g = au.ac.createGain(); o.frequency.setValueAtTime(150, t); o.frequency.exponentialRampToValueAtTime(42, t + .12); env(g, t, .9, .35); o.connect(g).connect(au.master); o.start(t); o.stop(t + .4); }
+function nz(t, type, f, peak, dur) { const s = au.ac.createBufferSource(), fl = au.ac.createBiquadFilter(), g = au.ac.createGain(); s.buffer = au.noise; fl.type = type; fl.frequency.value = f; env(g, t, peak, dur); s.connect(fl).connect(g).connect(au.master); s.start(t); s.stop(t + dur + .05); }
+function bass(t, f) { const o = au.ac.createOscillator(), fl = au.ac.createBiquadFilter(), g = au.ac.createGain(); o.type = 'sawtooth'; o.frequency.value = f; fl.type = 'lowpass'; fl.frequency.value = 520; env(g, t, .22, .22); o.connect(fl).connect(g).connect(au.master); o.start(t); o.stop(t + .25); }
+const line = [55, 55, 65.41, 73.42, 55, 82.41, 73.42, 65.41];
+function sched() {
+  while (au.next < au.ac.currentTime + .2) {
+    const t = au.next, b = au.b;
+    kick(t); nz(t + SPB / 2, 'highpass', 7000, .12, .05);
+    if (b % 2) nz(t, 'bandpass', 1600, .35, .16);
+    bass(t + SPB / 2, line[b % 8]);
+    au.b++; au.next += SPB;
+  }
+}
+function stopSynth() { clearInterval(au.timer); au.timer = 0; }
+function startSynth() { au.ac.resume(); au.b = 0; au.t0 = au.next = au.ac.currentTime + .06; au.timer = setInterval(sched, 40); sched(); }
+function ui() {
+  const btn = $('play');
+  btn.setAttribute('aria-pressed', au.on);
+  btn.querySelector('span').textContent = au.on ? 'Pausar' : au.mode === 'song' ? 'Reproducir canción' : 'Poner ritmo';
+  $('ico').setAttribute('d', au.on ? 'M3 2h3.5v12H3zM9.5 2H13v12H9.5z' : 'M3 1.5v13l11-6.5z');
+  $('house').hidden = au.mode !== 'song';
+}
+function toggle() {
+  try {
+    ctx();
+    if (au.on) { au.on = false; au.mode === 'song' ? au.el.pause() : stopSynth(); }
+    else if (au.mode === 'song') { au.ac.resume(); au.el.play().catch(() => {}); au.on = true; }
+    else { startSynth(); au.on = true; }
+  } catch (e) { $('now').textContent = 'Este navegador no permite reproducir audio aquí.'; return; }
+  ui();
+}
+$('play').addEventListener('click', toggle);
+$('song').addEventListener('change', e => {
+  const f = e.target.files[0]; if (!f) return;
+  try {
+    ctx(); stopSynth();
+    if (!au.el) { au.el = new Audio(); au.el.loop = true; au.ac.createMediaElementSource(au.el).connect(au.an); }
+    if (au.el.src) URL.revokeObjectURL(au.el.src);
+    au.el.src = URL.createObjectURL(f);
+    au.mode = 'song'; au.ac.resume();
+    au.el.play().then(() => { au.on = true; ui(); }).catch(() => { au.on = false; ui(); });
+    $('now').textContent = 'Sonando: ' + f.name;
+  } catch (err) { $('now').textContent = 'No se pudo abrir ese archivo de audio.'; }
+});
+$('house').addEventListener('click', () => {
+  if (au.el) au.el.pause();
+  au.mode = 'synth'; au.on = false; $('now').textContent = 'De vuelta al ritmo de la casa.';
+  toggle();
+});
+
+/* Confeti 3D al confirmar */
+function confetti() {
+  if (RM || !window.THREE) return;
+  const T = THREE, cv = document.createElement('canvas'); cv.id = 'fx'; document.body.appendChild(cv);
+  let r;
+  try { r = new T.WebGLRenderer({canvas: cv, alpha: true, antialias: true}); } catch (e) { cv.remove(); return; }
+  r.setPixelRatio(Math.min(devicePixelRatio, 2)); r.setSize(innerWidth, innerHeight, false);
+  const sc = new T.Scene(), cam = new T.PerspectiveCamera(50, innerWidth / innerHeight, .1, 100); cam.position.z = 12;
+  const half = Math.tan(25 * Math.PI / 180) * 12, wide = half * innerWidth / innerHeight;
+  const N = 260, m = new T.InstancedMesh(new T.PlaneGeometry(.22, .34), new T.MeshBasicMaterial({side: T.DoubleSide}), N);
+  const pal = [0xff4f9a, 0xffd23f, 0xffffff, 0x9fe6ff].map(c => new T.Color(c)), o = new T.Object3D(), ps = [];
+  for (let i = 0; i < N; i++) {
+    ps.push({x: (Math.random() * 2 - 1) * wide, y: half + 1 + Math.random() * half * 1.6, z: Math.random() * 6 - 3, vx: (Math.random() - .5) * 1.5, vy: -(2 + Math.random() * 2.5), rx: Math.random() * 6, ry: Math.random() * 6, sx: Math.random() * 8 - 4, sy: Math.random() * 8 - 4, ph: Math.random() * 6});
+    m.setColorAt(i, pal[i % 4]);
+  }
+  sc.add(m);
+  const start = performance.now(); let last = start;
+  (function step(now) {
+    const dt = Math.min(.05, (now - last) / 1000); last = now;
+    ps.forEach((p, i) => {
+      p.x += (p.vx + Math.sin(now / 400 + p.ph) * .8) * dt; p.y += p.vy * dt; p.rx += p.sx * dt; p.ry += p.sy * dt;
+      o.position.set(p.x, p.y, p.z); o.rotation.set(p.rx, p.ry, 0); o.updateMatrix(); m.setMatrixAt(i, o.matrix);
+    });
+    m.instanceMatrix.needsUpdate = true; r.render(sc, cam);
+    if (now - start < 5200) requestAnimationFrame(step); else { r.dispose(); cv.remove(); }
+  })(start);
+}
+
+/* Mundo three.js: pista, barra y terraza, visto por dos cámaras */
+const beatAt = t => au.on && au.mode === 'synth' ? Math.max(0, au.ac.currentTime - au.t0) / SPB : t / SPB;
+function world() {
+  const T = THREE;
+  const sc = new T.Scene(); sc.fog = new T.Fog(0x0d0d5e, 12, 34);
+  sc.add(new T.AmbientLight(0x7070ff, .5), new T.HemisphereLight(0xffffff, 0x16169a, .35));
+  const cols = [0xff4f9a, 0xffd23f, 0x9fe6ff];
+  const pls = cols.map(c => { const p = new T.PointLight(c, 1.5, 30); sc.add(p); return p; });
+  const add = (m, x, y, z) => { m.position.set(x, y, z); sc.add(m); return m; };
+  const phong = c => new T.MeshPhongMaterial({color: c, shininess: 40});
+  const ink = phong(0x0a0a3c);
+  const ground = new T.Mesh(new T.PlaneGeometry(90, 90), phong(0x0c0c55)); ground.rotation.x = -Math.PI / 2; add(ground, 0, -.02, 0);
+
+  const ball = add(new T.Mesh(new T.IcosahedronGeometry(1.2, 3), new T.MeshPhongMaterial({color: 0xdfe2ff, specular: 0xffffff, shininess: 150, flatShading: true})), 0, 3.7, 0);
+  add(new T.Mesh(new T.CylinderGeometry(.03, .03, 5, 6), new T.MeshBasicMaterial({color: 0x07072e})), 0, 7.3, 0);
+  const beams = add(new T.Group(), 0, 3.7, 0);
+  const bg = new T.ConeGeometry(.9, 5, 24, 1, true); bg.translate(0, -2.5, 0);
+  for (let i = 0; i < 6; i++) {
+    const m = new T.Mesh(bg, new T.MeshBasicMaterial({color: cols[i % 3], transparent: true, opacity: .1, blending: T.AdditiveBlending, depthWrite: false, side: T.DoubleSide}));
+    m.rotation.z = .5 + (i % 2) * .3;
+    const piv = new T.Group(); piv.rotation.y = i / 6 * Math.PI * 2; piv.add(m); beams.add(piv);
+  }
+
+  const o3 = new T.Object3D();
+  const inst = (geo, mat, list, init) => {
+    const m = new T.InstancedMesh(geo, mat, list.length);
+    list.forEach((p, i) => { o3.position.set(p[0], p[1], p[2]); o3.rotation.set(0, p[3] || 0, 0); o3.scale.set(1, p[4] || 1, 1); o3.updateMatrix(); m.setMatrixAt(i, o3.matrix); if (init) m.setColorAt(i, init(i)); });
+    sc.add(m); return m;
+  };
+  const base = new T.Color(0x1d1db4), cA = new T.Color(0xff4f9a), cB = new T.Color(0xffd23f), tc = new T.Color();
+  const tp = [], dist = [];
+  for (let i = 0; i < 20; i++) for (let j = 0; j < 15; j++) { const x = i - 9.5, z = j - 8; tp.push([x, 0, z]); dist.push(Math.hypot(x, z + 1)); }
+  const tiles = inst(new T.BoxGeometry(.9, .12, .9), new T.MeshBasicMaterial({color: 0xffffff}), tp, () => base);
+
+  const NC = 24, NR = 10, wp = [];
+  for (let c = 0; c < NC; c++) for (let r = 0; r < NR; r++) wp.push([(c - (NC - 1) / 2) * .78, .5 + r * .4, -9.4]);
+  const unlit = new T.Color(0x15158c), rowCol = [...Array(NR)].map((_, r) => new T.Color(0xffd23f).lerp(cA, r / (NR - 1)));
+  const wall = inst(new T.BoxGeometry(.66, .3, .12), new T.MeshBasicMaterial({color: 0xffffff}), wp, () => unlit);
+  const lv = new Float32Array(NC);
+
+  const figs = [];
+  function person(x, z, ry, amp, y = .06) {
+    const g = add(new T.Group(), x, y, z);
+    const body = new T.Mesh(new T.CylinderGeometry(.27, .2, 1.05, 12), ink); body.position.y = 1.02;
+    const head = new T.Mesh(new T.SphereGeometry(.21, 16, 12), ink); head.position.y = 1.8;
+    const box = (w, h) => new T.Mesh(new T.BoxGeometry(w, h, w), ink);
+    const l1 = box(.13, .8), l2 = box(.13, .8); l1.position.set(-.11, .42, 0); l2.position.set(.11, .42, 0);
+    const arm = s => { const p = new T.Group(); p.position.set(.3 * s, 1.42, 0); const a = box(.1, .72); a.position.y = -.36; p.add(a); return p; };
+    const aL = arm(-1), aR = arm(1);
+    g.add(body, head, l1, l2, aL, aR); g.rotation.y = ry;
+    figs.push({g, aL, aR, ph: figs.length * .9, y0: ry, y: g.position.y, amp});
+  }
+  [[-3.3, .8], [-1.5, 2], [1.7, 1.4], [3.5, .4], [-.2, -1.1], [2.5, -2.4], [-2.7, -2.1]].forEach(([x, z], i) => person(x, z, (i * 1.7) % 6.28, 1));
+
+  /* Barra */
+  add(new T.Mesh(new T.BoxGeometry(1.2, 1.1, 7), phong(0xff4f9a)), 14, .55, 0);
+  add(new T.Mesh(new T.BoxGeometry(1.5, .1, 7.3), phong(0xfff1c9)), 14, 1.15, 0);
+  add(new T.Mesh(new T.BoxGeometry(.4, 3.4, 7.4), phong(0x0a0a3c)), 16.6, 1.7, 0);
+  const bot = [], bc = [cA, cB, new T.Color(0x9fe6ff), new T.Color(0xffffff)];
+  [1.55, 2.25, 2.95].forEach(y => { add(new T.Mesh(new T.BoxGeometry(.5, .06, 7), phong(0x2a2aa8)), 16.2, y - .2, 0); for (let k = 0; k < 13; k++) bot.push([16.15, y + .02, -3 + k * .5, 0, .8 + (k * 7 % 5) * .1]); });
+  inst(new T.CylinderGeometry(.08, .1, .42, 8), new T.MeshBasicMaterial({color: 0xffffff}), bot, i => bc[(i * 5) % 4]);
+  inst(new T.CylinderGeometry(.06, .06, .8, 8), ink, [-2.4, -.8, .8, 2.4].map(z => [12.7, .4, z]));
+  inst(new T.CylinderGeometry(.3, .3, .08, 16), phong(0xffd23f), [-2.4, -.8, .8, 2.4].map(z => [12.7, .84, z]));
+  person(15.2, -.6, -Math.PI / 2, .25);
+  add(new T.PointLight(0xff4f9a, 1.2, 12), 12, 3.4, 0);
+  const sc2 = document.createElement('canvas'); sc2.width = 512; sc2.height = 160;
+  const tex = new T.CanvasTexture(sc2);
+  const drawSign = () => { const x = sc2.getContext('2d'); x.clearRect(0, 0, 512, 160); x.font = '104px Shrikhand, Georgia, serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.shadowColor = '#ff4f9a'; x.shadowBlur = 28; x.fillStyle = '#ffd6ea'; x.fillText('Barra', 256, 84); x.fillText('Barra', 256, 84); tex.needsUpdate = true; };
+  drawSign(); if (document.fonts) document.fonts.ready.then(drawSign);
+  const sign = add(new T.Mesh(new T.PlaneGeometry(3.2, 1), new T.MeshBasicMaterial({map: tex, transparent: true, depthWrite: false})), 16.35, 3.9, 0); sign.rotation.y = -Math.PI / 2;
+
+  /* Terraza */
+  add(new T.Mesh(new T.BoxGeometry(8, .3, 10), phong(0x22209a)), -16, .15, 0);
+  inst(new T.BoxGeometry(.1, 1.1, .1), phong(0xfff1c9), [...Array(11)].map((_, k) => [-19.8, .85, -5 + k]));
+  add(new T.Mesh(new T.BoxGeometry(.12, .08, 10), phong(0xfff1c9)), -19.8, 1.42, 0);
+  [[-14.5, -2], [-16.8, 2.2]].forEach(([x, z]) => { add(new T.Mesh(new T.CylinderGeometry(.05, .05, 1.1, 8), ink), x, .85, z); add(new T.Mesh(new T.CylinderGeometry(.45, .45, .05, 20), phong(0xfff1c9)), x, 1.42, z); });
+  person(-15.2, -2.8, Math.PI / 3, .3, .36); person(-13.8, -1.4, -2.4, .3, .36); person(-17.6, 2.8, 1.2, .3, .36);
+  const bulbs = [];
+  [-3, 0, 3].forEach(z => { for (let k = 0; k < 14; k++) { const u = k / 13; bulbs.push([-12.2 - u * 7.6, 3.6 - Math.sin(Math.PI * u) * .55, z]); } });
+  inst(new T.SphereGeometry(.07, 8, 6), new T.MeshBasicMaterial({color: 0xffe08a}), bulbs);
+  add(new T.PointLight(0xffd23f, 1.1, 14), -16, 3, 0);
+  let s = 11; const rnd = () => (s = s * 16807 % 2147483647) / 2147483647;
+  const bld = [], win = [];
+  for (let k = 0; k < 26; k++) {
+    const w = 2 + rnd() * 2.5, h = 6 + rnd() * 14, z = -34 + k * 2.8 + rnd(), x = -49 - rnd() * 6;
+    bld.push([x, h / 2, z, 0, h]);
+    for (let wy = 1; wy < h - .6; wy += 1.1) for (let wz = -w / 2 + .5; wz < w / 2 - .3; wz += .8) if (rnd() < .3) win.push([x + w / 2 + .02, wy, z + wz]);
+  }
+  const city = [inst(new T.BoxGeometry(3, 1, 2.6), new T.MeshBasicMaterial({color: 0x09093f, fog: false}), bld)];
+  const wg = new T.PlaneGeometry(.35, .45); wg.rotateY(Math.PI / 2);
+  city.push(inst(wg, new T.MeshBasicMaterial({color: 0xffd23f, fog: false}), win));
+  city.push(add(new T.Mesh(new T.SphereGeometry(2.6, 24, 16), new T.MeshBasicMaterial({color: 0xfff4c8, fog: false})), -72, 20, 10));
+  city.forEach(m => m.layers.set(1)); /* la ciudad solo la ve la cámara del recorrido */
+
+  const SP = 520, arr = new Float32Array(SP * 3);
+  for (let i = 0; i < SP; i++) {
+    const th = rnd() * Math.PI * 2, ph = Math.acos(rnd() * 1.6 - .6), rad = 6 + rnd() * 9;
+    arr[i * 3] = Math.sin(ph) * Math.cos(th) * rad; arr[i * 3 + 1] = 3.7 + Math.cos(ph) * rad * .6; arr[i * 3 + 2] = Math.sin(ph) * Math.sin(th) * rad;
+  }
+  const pg = new T.BufferGeometry(); pg.setAttribute('position', new T.BufferAttribute(arr, 3));
+  const spk = new T.Points(pg, new T.PointsMaterial({color: 0xffffff, size: .07, transparent: true, opacity: .85, blending: T.AdditiveBlending, depthWrite: false}));
+  sc.add(spk);
+
+  function update(now) {
+    const t = now / 1000, bp = beatAt(t);
+    let pulse = Math.exp(-(bp % 1) * 5) * .55, bassLv = 0, live = false;
+    if (au.on && au.an) {
+      au.an.getByteFrequencyData(au.buf); live = true;
+      bassLv = (au.buf[1] + au.buf[2] + au.buf[3]) / 765;
+      pulse = au.mode === 'song' ? bassLv ** 2 * 1.3 : Math.exp(-(bp % 1) * 5);
+    }
+    ball.rotation.y = t * .4; ball.scale.setScalar(1 + pulse * .05);
+    beams.rotation.y = t * .3;
+    beams.children.forEach((b, i) => { b.children[0].material.opacity = .06 + pulse * .09 * (i % 2 ? 1 : .6); });
+    pls.forEach((l, i) => { const a = t * .7 + i * 2.1; l.position.set(Math.cos(a) * 5, 4 + Math.sin(t + i) * 1.5, Math.sin(a) * 5); l.intensity = 1 + pulse * 1.3; });
+    const gain = live ? (au.mode === 'song' ? .25 + bassLv * .8 : .95) : .7;
+    for (let i = 0; i < tp.length; i++) {
+      const w = bp - dist[i] * .32, f = w - Math.floor(w);
+      tiles.setColorAt(i, tc.copy(base).lerp(Math.floor(w) % 2 ? cA : cB, Math.min(1, Math.exp(-f * 4) * gain)));
+    }
+    tiles.instanceColor.needsUpdate = true;
+    for (let c = 0; c < NC; c++) {
+      let v;
+      if (live) v = au.buf[Math.floor(1 + Math.pow(c / NC, 1.6) * 46)] / 255;
+      else v = .22 + .16 * Math.sin(t * 1.7 + c * .55) + .3 * pulse * (1 - c / NC) + .1 * Math.sin(t * 3.1 + c * 1.3);
+      lv[c] += (Math.max(0, Math.min(1, v)) - lv[c]) * .35;
+      const lit = Math.round(lv[c] * NR);
+      for (let r = 0; r < NR; r++) wall.setColorAt(c * NR + r, r < lit ? rowCol[r] : unlit);
+    }
+    wall.instanceColor.needsUpdate = true;
+    figs.forEach(d => {
+      const q = bp * Math.PI + d.ph;
+      d.g.position.y = d.y + Math.abs(Math.sin(q)) * .14 * d.amp;
+      d.g.rotation.y = d.y0 + Math.sin(q * .5) * .5 * d.amp;
+      d.aL.rotation.z = -(.25 + d.amp * (1.15 + Math.sin(q) * 1.1));
+      d.aR.rotation.z = .25 + d.amp * (1.15 + Math.sin(q + 1.6) * 1.1);
+    });
+    spk.rotation.y = t * .05; spk.material.size = .06 + pulse * .04;
+  }
+  return {sc, update};
+}
+
+function view(canvas, host, place) {
+  const T = THREE;
+  const r = new T.WebGLRenderer({canvas, antialias: true, alpha: true});
+  r.setPixelRatio(Math.min(devicePixelRatio, 2));
+  const cam = new T.PerspectiveCamera(48, 1, .1, 140);
+  const v = {r, cam, vis: false, place, host, size() { const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return; r.setSize(w, h, false); cam.aspect = w / h; cam.fov = w < 600 ? 64 : 48; cam.updateProjectionMatrix(); }};
+  return v;
+}
+
+const fig = $('fig');
+try {
+  if (!window.THREE) throw 0;
+  const W = world(), T = THREE;
+  const hero = view($('scene'), fig, (cam, t) => {
+    const p = Math.min(1, Math.max(0, scrollY / (fig.offsetTop + fig.offsetHeight)));
+    hero.cx += (mx * 1.6 - hero.cx) * .05; hero.cy += (-my * .6 - hero.cy) * .05;
+    cam.position.set(hero.cx, 3.6 + hero.cy + p * 1.8, 10.5 - p * 4);
+    cam.lookAt(0, 1.7 + p * .9, -1);
+  });
+  hero.cx = 0; hero.cy = 0;
+  const V = (x, y, z) => new T.Vector3(x, y, z);
+  const pathP = new T.CatmullRomCurve3([V(0, 3.6, 10.5), V(5.5, 3.3, 8), V(9.2, 2.4, 3.8), V(0, 7.5, 7.5), V(-10.5, 2.8, 1.8)]);
+  const pathL = new T.CatmullRomCurve3([V(0, 1.7, -1), V(8, 1.7, 0), V(15.5, 2.1, -.6), V(0, 1, -2), V(-30, 4, -2)]);
+  const tour = {p: 0, k: 0};
+  const steps = [...document.querySelectorAll('.step')];
+  const look = new T.Vector3();
+  const tv = view($('tourcv'), document.querySelector('.stick'), cam => {
+    tour.k += (tour.p - tour.k) * .08;
+    const u = Math.min(1.9999, tour.k * 2), seg = Math.floor(u), f = Math.min(1, Math.max(0, (u - seg - .2) / .6));
+    const e = (seg + f * f * (3 - 2 * f)) / 2;
+    cam.position.copy(pathP.getPoint(e)); cam.position.x += mx * .4; cam.position.y -= my * .25;
+    cam.lookAt(pathL.getPoint(e, look));
+  });
+  const cap = $('cap'); let capA = -1;
+  const setP = p => { tour.p = p; const a = p < .3 ? 0 : p < .7 ? 1 : 2; steps.forEach((s, i) => s.classList.toggle('on', i === a)); if (a !== capA) { capA = a; cap.replaceChildren(...[...steps[a].children].map(n => n.cloneNode(true))); } };
+  setP(0);
+  if (window.gsap && window.ScrollTrigger) {
+    gsap.registerPlugin(ScrollTrigger);
+    ScrollTrigger.create({trigger: '#recorrido', start: 'top top', end: 'bottom bottom', scrub: true, onUpdate: st => setP(st.progress)});
+  } else {
+    const sec = $('recorrido');
+    addEventListener('scroll', () => { const r = sec.getBoundingClientRect(); setP(Math.min(1, Math.max(0, -r.top / (r.height - innerHeight)))); }, {passive: true});
+  }
+  tv.cam.layers.enable(1);
+  if (RM) tour.k = tour.p;
+  const views = [hero, tv];
+  const t3 = $('t3d');
+  let tx = 0, ty = 0, running = false;
+  function frame(now) {
+    W.update(now);
+    for (const v of views) if (v.vis) { v.place(v.cam, now); v.r.render(W.sc, v.cam); }
+    if (hero.vis && !RM) {
+      tx += (mx - tx) * .06; ty += (my - ty) * .06;
+      t3.style.setProperty('--ry', (tx * 14).toFixed(2) + 'deg'); t3.style.setProperty('--rx', (-ty * 10).toFixed(2) + 'deg');
+      t3.style.setProperty('--sx', (50 + tx * 45 + Math.sin(now / 1800) * 8).toFixed(1) + '%');
+    }
+  }
+  function tick(now) { if (!running) return; frame(now); requestAnimationFrame(tick); }
+  function setRun() {
+    const want = !RM && !document.hidden && views.some(v => v.vis);
+    if (want && !running) { running = true; requestAnimationFrame(tick); } else if (!want) running = false;
+  }
+  views.forEach(v => {
+    const ro = new ResizeObserver(() => { v.size(); if (!running && v.vis) { if (RM) tour.k = tour.p; frame(RM ? 2400 : performance.now()); } });
+    ro.observe(v.host);
+    const io = new IntersectionObserver(es => { v.vis = es[0].isIntersecting; setRun(); if (RM && v.vis) { tour.k = tour.p; frame(2400); } });
+    io.observe(v.host);
+  });
+  if (RM) addEventListener('scroll', () => { if (tv.vis) { tour.k = tour.p; frame(2400); } }, {passive: true});
+  document.addEventListener('visibilitychange', setRun);
+} catch (e) {
+  console.error(e);
+  fig.classList.add('nogl'); document.querySelector('.stick').classList.add('nogl');
+}
+}
+</script>
+</body>
+</html>
