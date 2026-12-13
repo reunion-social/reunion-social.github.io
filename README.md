@@ -1,35 +1,35 @@
-# Noche de Ritmo
+# Reunión social
 
-Página web de una fiesta con buena música y baile. Es un único archivo `index.html`, sin pasos de compilación: se sube tal cual a cualquier hosting estático.
+Invitación web de una sola página, en tres partes:
 
-## Qué incluye
+1. **Inicio:** solo el título «Reunión social» sobre un atardecer.
+2. **Parallax:** al bajar, las capas se mueven a distinta velocidad. El sol se pone, se encienden las ventanas de la ciudad, bajan las guirnaldas de focos, aparecen los bailarines y el título se convierte en un letrero luminoso.
+3. **Ubicación:** un boleto de entrada con un pin animado, un botón para abrir Google Maps, otro para copiar la dirección y un código QR para abrir la ruta en el celular.
 
-- **Escena 3D con three.js** (r128): una bola de disco, haces de luz, una pista que se ilumina en ondas, bailarines y una pared de luces que hace de ecualizador.
-- **Cuatro ritmos con el scroll**: la escena pasa de disco a cumbia, salsa y banda. Cada una tiene su ropa, sus pasos y sus músicos:
-  - Disco: pantalón acampanado, plataformas, el «point» y el «bump».
-  - Cumbia: pollera, velas y sombrero vueltiao, con tambores y flauta.
-  - Salsa: paso de 1-2-3 con pausa, vueltas, flecos y guayabera, con congas, timbales y metales.
-  - Banda: texana, cinto y botas, la «quebrada», papel picado, tuba y tambora.
-- **Música del lugar**: «Escuchar la sala» usa el micrófono y «Audio de otra pestaña» toma el sonido de otra pestaña (solo Chrome o Edge en computadora). Las dos piden permiso al visitante y solo funcionan en la página publicada con https. Ninguna de las dos graba ni envía el audio a ningún sitio.
-- **Parallax**: la cámara 3D sigue el ratón y el scroll, los vinilos se mueven a distintas velocidades y la galería de fotos se desplaza en capas.
-- **Recorrido 3D guiado por el scroll** con GSAP ScrollTrigger: de la pista a la barra y de ahí a la terraza.
-- **Título 3D con efecto espejo** que se inclina con el ratón (hecho con CSS 3D).
-- **Ecualizador**: el botón «Poner ritmo» toca un ritmo sintetizado con Web Audio. «Usar tu canción» carga un MP3 de tu equipo y la pista y la pared de luces reaccionan a sus frecuencias. El archivo no sale de tu navegador.
-- **Confeti 3D** al confirmar la asistencia.
-- Si el sistema tiene activada la opción de reducir movimiento, las animaciones se sustituyen por imágenes fijas.
+Está hecha con HTML, CSS y SVG, más tres librerías por CDN: GSAP + ScrollTrigger (animación con el scroll), Lenis (scroll suave) y qrcodejs (el QR). No hay que compilar nada.
 
-## Publicar en GitHub Pages
+## Poner los datos del lugar
 
-1. El repositorio tiene que ser **público** para usar GitHub Pages con una cuenta gratuita. En los repositorios privados solo funciona con GitHub Pro.
-2. Ve a **Settings → Pages**.
-3. En *Build and deployment* elige **Deploy from a branch**, la rama `main` y la carpeta `/ (root)`. Pulsa **Save**.
-4. En uno o dos minutos la página estará en `https://<tu-usuario>.github.io/noche-de-ritmo/`.
+Al inicio del `<script>` en `index.html`:
 
-## Personalizar
+```js
+const LUGAR = {
+  nombre: 'Salón Los Arcos',           // opcional
+  direccion: 'Av. Ejemplo 123, Col. Centro',  // opcional
+  maps: 'https://maps.app.goo.gl/...'  // enlace de Google Maps
+};
+```
 
-- **Textos**: los DJs, la dirección, el teléfono y las peticiones de ejemplo están en `index.html`. Las peticiones de ejemplo están en el array `sample` del script.
-- **Fecha de la cuenta atrás**: busca `new Date(2026, 11, 19, 21, 0)`. Los meses empiezan en 0, así que 11 es diciembre.
-- **Fotos de la galería**: crea una carpeta `img/` con tus fotos y sustituye cada `<svg>…</svg>` dentro de `<figure class="ph">` por
-  `<img src="img/foto1.jpg" alt="Descripción" style="width:100%;display:block">`.
-  El atributo `data-depth` (de 0.2 a 1) decide la profundidad: cuanto más alto, más cerca y más rápido se mueve la foto.
-- **Formulario**: ahora solo guarda en el navegador de cada visitante. Para recibir las confirmaciones, crea un formulario gratuito en [Formspree](https://formspree.io), añade `action="https://formspree.io/f/TU_ID" method="POST"` a la etiqueta `<form id="f">` y envía los datos con `fetch` en el manejador de `submit`.
+Si `nombre` y `direccion` se quedan vacíos, el boleto muestra solo el botón y el QR, y «Copiar dirección» copia el enlace.
+
+## Publicar gratis en GitHub Pages
+
+1. Crea un repositorio **público** y sube `index.html` (y este README).
+2. En el repositorio: **Settings → Pages → Build and deployment → Source: Deploy from a branch**, rama `main`, carpeta `/ (root)`.
+3. En uno o dos minutos queda en `https://TU-USUARIO.github.io/NOMBRE-DEL-REPO/`.
+
+Otras opciones gratuitas: Netlify, Cloudflare Pages o Vercel (arrastrar la carpeta o conectar el repositorio).
+
+## Accesibilidad
+
+Con «reducir movimiento» activado en el sistema, la página muestra directamente la escena de noche, sin animaciones de scroll.

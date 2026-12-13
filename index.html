@@ -3,998 +3,325 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Noche de Ritmo</title>
-<meta name="claude:search" content="Página web de una fiesta con música y baile hecha con three.js: una bola de disco sobre una pista iluminada, y una sección donde, al hacer scroll, la escena pasa de gente bailando disco a cumbia, salsa y banda, cada una con su ropa, sus pasos y sus músicos. Las luces y los bailarines siguen el ritmo de la casa, el micrófono, el audio de otra pestaña o una canción subida. Incluye recorrido 3D del lugar, galería en capas, programa, formulario con confeti y estilo póster disco en azul, rosa y amarillo.">
+<title>Reunión social</title>
+<meta name="claude:search" content="Invitación web a una reunión social. Empieza con el título enorme sobre un atardecer rosa; al hacer scroll, con efecto parallax por capas, el sol se pone, se encienden las ventanas y las guirnaldas, suben bailarines y el título se vuelve un letrero luminoso. Termina con la ubicación en forma de boleto de entrada, con un pin animado, botón a Google Maps y código QR para abrir la ruta en el celular.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Shrikhand&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,600..900,0..100,0..1&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE occasion: a warm, loud party site, the night before it happens
-   IDEA a 70s disco poster come alive: mirror ball over a lit dance floor, then a walk through the venue
-   PICTURE three.js world: ball, beams, pulsing floor, equalizer wall, dancers, bar and terrace
-   COLOUR ultramarine night ground, hot pink support, sunflower yellow accent, white ink
-   TYPE Shrikhand display + DM Sans text
-   LAYOUT title band across the top, scene full-bleed beneath; poster bands below; phone: title, scene, buttons */
-:root{color-scheme:dark;--bg:#16169a;--deep:#0d0d5e;--ink:#fff;--soft:#cfd2ff;--pink:#ff4f9a;--sun:#ffd23f;--dark:#14104a}
+/* VOICE occasion: an invitation that feels like the evening itself, warm then electric
+   IDEA dusk turning into party night on a rooftop; the title sets like the sun and comes back lit as the venue's sign
+   PICTURE layered SVG scene: sky, sun, moon, hills, city, terrace with dancers, garlands and leaves in front
+   COLOUR rosa mexicano #F2336B, cempasúchil #FFB31A, añil #17124A, noche #120F45, crema #FFF4E0
+   TYPE Fraunces 900 soft and wonky for the title, Instrument Sans for the few words
+   LAYOUT one pinned full-bleed stage (title alone), then one ticket centred on the night ground */
+:root{color-scheme:dark;--rosa:#F2336B;--cempa:#FFB31A;--anil:#17124A;--noche:#120F45;--crema:#FFF4E0}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--deep);color:var(--ink);font:17px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,.disp{font-family:Shrikhand,"Cooper Black",Georgia,serif;font-weight:400;line-height:1.05;letter-spacing:-.01em;text-wrap:balance;margin:0}
-h2{font-size:clamp(36px,5vw,52px);margin-bottom:28px}
-p{margin:0 0 12px}
-a{color:inherit}
-.band{padding-block:clamp(44px,6vw,96px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.wrap{max-width:1240px;margin:0 auto}
-nav{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;padding-bottom:28px}
-.logo{font-family:Shrikhand,Georgia,serif;font-size:22px;text-decoration:none;color:var(--sun)}
-nav ul{display:flex;flex-wrap:wrap;gap:4px 22px;list-style:none;margin:0;padding:0}
-nav ul a{text-decoration:none;font-weight:500;padding:10px 0;display:inline-block;border-bottom:2px solid transparent}
-nav ul a:hover,nav ul a:focus-visible{border-color:var(--pink)}
-.hero{background:var(--bg);padding-bottom:0}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);grid-template-areas:"n n" "t a" "f f";gap:24px 48px;align-items:end}
-.top{grid-area:t;perspective:900px}
-.t3d{position:relative;display:inline-block;font-size:clamp(56px,10vw,124px);transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
-.ly{display:block}
-.bk{position:absolute;inset:0;color:var(--pink);transform:translateZ(-34px);text-shadow:2px 2px 0 #d1307f,4px 4px 0 #a12070,6px 6px 0 #6b155e,9px 9px 0 var(--dark)}
-.fr{color:var(--sun);background:linear-gradient(105deg,#ffae00 0%,#ffd23f 34%,#fff6c8 45%,#fff 50%,#ffe27a 56%,#ffd23f 66%,#ff9a1f 100%);background-size:320% 100%;background-position:var(--sx,30%) 0;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-.lede{font-size:clamp(18px,2vw,21px);max-width:34ch;margin-top:16px}
-.acts{grid-area:a;display:grid;gap:16px;justify-items:start}
-.facts{display:flex;flex-wrap:wrap;gap:8px 28px;margin:0}
-.facts dt{color:var(--soft);font-size:14px}
-.facts dd{margin:0;font-weight:700;white-space:nowrap}
-.btns{display:flex;flex-wrap:wrap;gap:12px}
-.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;border:2px solid var(--ink);background:transparent;color:var(--ink);font:700 16px "DM Sans",sans-serif;text-decoration:none;cursor:pointer;transition:transform .15s}
+html,body{margin:0}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{background:var(--noche);color:var(--crema);font:17px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+#escena{position:relative;background:var(--noche)}
+.stage{position:relative;height:100svh;min-height:520px;overflow:hidden;background:var(--noche)}
+.stage svg{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}
+#titulo{position:absolute;left:50%;top:44%;margin:0;transform:translate(-50%,-50%);font-family:Fraunces,Georgia,serif;font-weight:900;font-variation-settings:"SOFT" 100,"WONK" 1,"opsz" 144;font-size:min(10.4vw,200px);line-height:.9;letter-spacing:-.02em;color:var(--anil);white-space:nowrap;text-align:center;will-change:transform}
+#titulo span{display:inline-block}
+.cue{position:absolute;left:50%;bottom:28px;width:2px;height:56px;margin-left:-1px;background:rgba(23,18,74,.25);overflow:hidden}
+.cue::after{content:"";position:absolute;left:0;top:-20px;width:2px;height:20px;background:var(--anil);animation:cue 1.8s ease-in-out infinite}
+@keyframes cue{to{transform:translateY(76px)}}
+#lugar{background:var(--noche);padding:clamp(72px,12vw,160px) max(5vw,16px) clamp(80px,12vw,150px)}
+.ticket{position:relative;max-width:1060px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) 260px;border-radius:22px;color:var(--anil);will-change:transform}
+.t-main{background:var(--cempa);border-radius:22px 0 0 22px;padding:clamp(28px,4vw,52px);display:grid;grid-template-columns:150px minmax(0,1fr);gap:8px 36px;align-items:center}
+.pin{grid-row:1/span 2;position:relative;width:150px;height:190px}
+.pin svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ring{fill:none;stroke:var(--anil);stroke-width:3;transform-box:fill-box;transform-origin:center;animation:ring 2.4s cubic-bezier(.2,.6,.3,1) infinite;opacity:0}
+.ring.r2{animation-delay:.8s}.ring.r3{animation-delay:1.6s}
+@keyframes ring{0%{transform:scale(.3);opacity:.7}100%{transform:scale(1.6);opacity:0}}
+h2{font-family:Fraunces,Georgia,serif;font-weight:900;font-variation-settings:"SOFT" 100,"WONK" 1;font-size:clamp(40px,5.4vw,64px);line-height:1;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.info p{margin:0}
+.place{font-size:22px;font-weight:600;margin-top:14px!important}
+.addr{font-size:18px;max-width:40ch}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;border:2px solid var(--anil);font:600 16px "Instrument Sans",sans-serif;text-decoration:none;cursor:pointer;transition:transform .15s}
 .btn:hover{transform:translateY(-2px)}
-.btn:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
-.btn.hot{background:var(--pink);border-color:var(--pink);color:var(--dark)}
-.btn svg{width:16px;height:16px;fill:currentColor}
-.file input{position:absolute;width:1px;height:1px;opacity:0}
-.count,.now{font-size:15px;color:var(--soft);margin:0}
-.src{display:flex;flex-wrap:wrap;gap:8px}
-.chip{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--soft);background:transparent;color:var(--ink);font:500 15px "DM Sans",sans-serif;cursor:pointer}
-.chip[aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:var(--dark)}
-.chip:hover{border-color:var(--ink)}
-.chip:focus-visible,.chip:focus-within{outline:3px solid var(--sun);outline-offset:3px}
-.fig{grid-area:f;position:relative;height:clamp(380px,62vh,660px);width:100vw;margin-left:calc(50% - 50vw);background:radial-gradient(ellipse at 50% 20%,#2a2ad0 0%,var(--bg) 45%,var(--deep) 100%)}
-.fig>canvas,.stick>canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.nogl::before{content:"";position:absolute;left:50%;top:14%;width:180px;height:180px;margin-left:-90px;border-radius:50%;background:repeating-conic-gradient(#e8eaff 0 10deg,#9aa0ff 10deg 20deg);box-shadow:0 0 80px var(--pink)}
-.hint{position:absolute;right:max(5vw,16px);bottom:16px;margin:0;font-size:14px;color:var(--soft)}
-.lineup{background:var(--deep)}
-.lineup .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:40px;align-items:stretch}
-.acts-list{list-style:none;margin:0;padding:0;display:grid;gap:26px}
-.acts-list li{display:grid;gap:4px;padding-bottom:22px;border-bottom:1px solid #2b2b9a}
-.acts-list .disp{color:var(--pink)}
-.acts-list li:nth-child(1) .disp{font-size:clamp(44px,6.4vw,80px)}
-.acts-list li:nth-child(2) .disp{font-size:clamp(36px,5vw,60px);color:var(--sun)}
-.acts-list li:nth-child(3) .disp{font-size:clamp(32px,4.2vw,50px);color:var(--ink)}
-.acts-list li:nth-child(4) .disp{font-size:clamp(32px,4.2vw,50px);color:#ffb547}
-.acts-list span{color:var(--soft)}
-.vinyls{position:relative;min-height:440px}
-.vinyls svg{position:absolute;will-change:transform}
-.v1{width:72%;left:0;top:2%}.v2{width:54%;right:0;top:34%}.v3{width:40%;left:12%;bottom:0}
-.tour{background:var(--bg);position:relative}
-.tour-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}
-.stick{grid-column:2;grid-row:1;position:sticky;top:0;height:100svh;background:radial-gradient(ellipse at 50% 30%,#2a2ad0,var(--deep))}
-.steps{grid-column:1;grid-row:1;padding-left:max(5vw,16px);padding-right:32px}
-.step{min-height:100svh;display:flex;flex-direction:column;justify-content:center;opacity:.45;transition:opacity .3s}
-.step.on{opacity:1}
-.step h3{font-size:clamp(34px,4vw,48px);color:var(--sun);margin-bottom:12px}
-.dances{background:var(--dbg,#16169a);transition:background-color .6s}
-.dances .stick{background:none}
-.lineup{overflow-x:clip}
-.step .kick,.cap .kick{color:var(--soft);font-weight:500;margin-bottom:8px}
-.cap{display:none}
-.cap h3{font-size:34px;color:var(--sun);margin-bottom:10px}
-.prog{background:var(--sun);color:var(--dark)}
-.prog ol{list-style:none;margin:0;padding:0}
-.prog li{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px clamp(20px,4vw,56px);padding:20px 0;border-top:2px solid var(--dark)}
-.prog time{font-family:Shrikhand,Georgia,serif;font-size:clamp(32px,4.4vw,48px);line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums}
-.prog h3{font-family:"DM Sans",sans-serif;font-weight:700;font-size:21px;margin-bottom:2px}
-.prog p{margin:0;max-width:60ch}
-.gal{background:var(--deep);overflow:hidden}
-.stage{position:relative;height:clamp(560px,62vw,760px)}
-.ph{position:absolute;left:var(--l);top:var(--t);width:var(--w);margin:0;background:#fff;padding:8px 8px 40px;border-radius:4px;box-shadow:0 18px 30px rgba(0,0,40,.45);transform:rotate(var(--r));will-change:transform}
-.ph svg{display:block;width:100%;height:auto}
-.ph figcaption{position:absolute;left:10px;right:10px;bottom:10px;color:var(--dark);font-size:14px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.gnote{color:var(--soft);font-size:14px;margin-top:20px}
-.info{background:var(--bg)}
-.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px}
-.cols h3{font-size:30px;color:var(--sun);margin-bottom:12px}
-.cols ul{margin:0;padding-left:20px}
-.cols li{margin-bottom:6px}
-.rsvp{background:var(--pink);color:var(--dark)}
-.rsvp .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px;align-items:start}
-form{display:grid;gap:18px}
-label{display:grid;gap:6px;font-weight:700}
-input:not([type=file]),select{font:16px "DM Sans",sans-serif;min-height:50px;padding:0 14px;border:2px solid var(--dark);border-radius:12px;background:#fff;color:var(--dark);width:100%}
-.row2{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px}
-.rsvp .btn{background:var(--dark);border-color:var(--dark);color:#fff;justify-self:start}
-.ok{min-height:1.5em;font-weight:700;margin:0}
-.queue{background:var(--dark);color:#fff;border-radius:20px;padding:24px}
-.queue h3{font-size:28px;color:var(--sun);margin-bottom:4px}
-.queue ol{margin:16px 0 0;padding-left:26px;display:grid;gap:10px}
-.queue li span{display:block;color:var(--soft);font-size:14px}
-.note{font-size:14px;margin-top:18px}
-footer{background:var(--deep)}
-footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;align-items:end}
-footer p{margin:0;color:var(--soft)}
-#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
-@media(max-width:860px){.lineup .wrap,.rsvp .wrap{grid-template-columns:minmax(0,1fr)}.vinyls{min-height:300px;max-width:460px}.cols{grid-template-columns:minmax(0,1fr);gap:28px}}
-@media(max-width:720px){.hero .wrap{grid-template-columns:minmax(0,1fr);grid-template-areas:"n" "t" "f" "a"}.acts{padding-bottom:36px}.fig{height:min(64svh,460px)}.hint{display:none}
-.tour-in{grid-template-columns:minmax(0,1fr)}.stick{grid-column:1;z-index:2}.stick>canvas{height:58%}.cap{display:block;position:absolute;left:0;right:0;bottom:0;height:42%;padding:24px max(5vw,16px);background:var(--bg)}.steps{grid-column:1}.step{visibility:hidden;min-height:90svh}.dances .stick>canvas{height:52%}.dances .cap{height:48%;background:var(--dbg,#16169a);font-size:15px;line-height:1.45;padding-top:18px}.dances .cap h3{font-size:30px;margin-bottom:6px}}
-@media(max-width:600px){.stage{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 16px;height:auto}.ph{position:relative;left:auto;top:auto;width:auto}}
-@media(max-width:420px){.row2{grid-template-columns:minmax(0,1fr)}.prog li{grid-template-columns:minmax(0,1fr);gap:4px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.step{transition:none}}
+.btn:focus-visible{outline:3px solid var(--crema);outline-offset:3px}
+.btn.go{background:var(--anil);color:var(--cempa)}
+.btn.copy{background:transparent;color:var(--anil)}
+.btn svg{width:18px;height:18px;fill:currentColor;flex:none}
+.status{min-height:1.5em;margin-top:10px!important;font-size:15px}
+.t-stub{position:relative;background:var(--crema);border-radius:0 22px 22px 0;border-left:3px dashed rgba(23,18,74,.35);padding:28px 24px;display:grid;justify-items:center;align-content:center;gap:14px;text-align:center}
+.t-stub::before,.t-stub::after{content:"";position:absolute;left:-17px;width:32px;height:32px;border-radius:50%;background:var(--noche)}
+.t-stub::before{top:-16px}.t-stub::after{bottom:-16px}
+#qr{width:156px;height:156px;padding:4px;background:var(--crema)}
+#qr img,#qr canvas{display:block;width:148px!important;height:148px!important}
+.t-stub p{margin:0;font-size:15px;max-width:22ch}
+@media(max-width:760px){
+  #titulo{font-size:min(21vw,130px);white-space:normal}
+  #titulo span{display:block}
+  .ticket{grid-template-columns:minmax(0,1fr)}
+  .t-main{border-radius:22px 22px 0 0;grid-template-columns:minmax(0,1fr)}
+  .pin{grid-row:auto;width:110px;height:140px}
+  .t-stub{border-radius:0 0 22px 22px;border-left:0;border-top:3px dashed rgba(23,18,74,.35);grid-template-columns:auto minmax(0,1fr);text-align:left;justify-items:start;align-items:center}
+  .t-stub::before,.t-stub::after{top:-17px;left:auto}
+  .t-stub::before{left:-16px}.t-stub::after{right:-16px;bottom:auto}
+  #qr{width:128px;height:128px}
+  #qr img,#qr canvas{width:120px!important;height:120px!important}
+}
+@media(prefers-reduced-motion:reduce){.ring{animation:none;opacity:.35;transform:scale(1.1)}.cue{display:none}.btn{transition:none}}
 </style>
 </head>
 <body>
-<header class="band hero" id="inicio">
-  <div class="wrap">
-    <nav aria-label="Principal">
-      <a class="logo" href="#inicio">Noche de Ritmo</a>
-      <ul><li><a href="#musica">Música</a></li><li><a href="#ritmos">Ritmos</a></li><li><a href="#recorrido">El lugar</a></li><li><a href="#programa">Programa</a></li><li><a href="#fotos">Fotos</a></li><li><a href="#confirmar">Confirmar</a></li></ul>
-    </nav>
-    <div class="top">
-      <h1 class="t3d" id="t3d"><span class="ly bk" aria-hidden="true">Noche de Ritmo</span><span class="ly fr">Noche de Ritmo</span></h1>
-      <p class="lede">Una noche de buena música, pista abierta y amigos. Trae tus ganas de bailar; nosotros ponemos el resto.</p>
-    </div>
-    <div class="acts">
-      <dl class="facts">
-        <div><dt>Cuándo</dt><dd>Sáb 19 dic</dd></div>
-        <div><dt>Hora</dt><dd>21:00</dd></div>
-        <div><dt>Dónde</dt><dd>Terraza La Fábrica</dd></div>
-      </dl>
-      <p class="count" id="count">&nbsp;</p>
-      <div class="btns">
-        <a class="btn hot" href="#confirmar">Confirmar asistencia</a>
-        <button class="btn" id="play" type="button" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path id="ico" d="M3 1.5v13l11-6.5z"/></svg><span>Poner ritmo</span></button>
-      </div>
-      <div class="src" role="group" aria-label="Otras fuentes de música para las luces">
-        <button class="chip" id="mic" type="button" aria-pressed="false">Escuchar la sala</button>
-        <button class="chip" id="tab" type="button" aria-pressed="false">Audio de otra pestaña</button>
-        <label class="chip file" for="song">Subir canción<input id="song" type="file" accept="audio/*"></label>
-      </div>
-      <p class="now" id="now" aria-live="polite">Las luces siguen la música: pon el ritmo de la casa, deja que el micrófono escuche la sala, toma el audio de otra pestaña o sube una canción.</p>
-    </div>
-    <div class="fig" id="fig">
-      <canvas id="scene" aria-label="Bola de disco girando sobre una pista de baile iluminada, con gente bailando y una pared de luces ecualizadora"></canvas>
-      <p class="hint">Mueve el ratón y haz scroll</p>
-    </div>
-  </div>
-</header>
-
 <main>
-<section class="band lineup" id="musica">
-  <div class="wrap">
-    <div>
-      <h2>Quién pone la música</h2>
-      <ul class="acts-list">
-        <li><span class="disp">Banda Los Fresnos</span><span>Banda sinaloense en vivo: tuba, tambora y metales</span></li>
-        <li><span class="disp">Los Primos del Vinilo</span><span>Disco y funk de los 70, todo en vinilo original</span></li>
-        <li><span class="disp">DJ Marea</span><span>Salsa, timba y son para armar la rueda</span></li>
-        <li><span class="disp">Sol Ortega</span><span>Cumbia de la costa y cumbia sonidera</span></li>
-      </ul>
-    </div>
-    <div class="vinyls" aria-hidden="true">
-      <svg width="0" height="0" style="position:absolute"><defs><symbol id="rec" viewBox="0 0 200 200"><circle cx="100" cy="100" r="99" fill="#06062e"/><g fill="none" stroke="#24248a" stroke-width="1.2"><circle cx="100" cy="100" r="90"/><circle cx="100" cy="100" r="80"/><circle cx="100" cy="100" r="70"/><circle cx="100" cy="100" r="60"/><circle cx="100" cy="100" r="50"/></g><path d="M40 52A80 80 0 0 1 100 20" stroke="#8a8aff" stroke-width="5" fill="none" opacity=".5" stroke-linecap="round"/><circle cx="100" cy="100" r="34" fill="currentColor"/><circle cx="100" cy="100" r="24" fill="none" stroke="#06062e" stroke-width="1" opacity=".35"/><circle cx="100" cy="100" r="4" fill="#06062e"/></symbol></defs></svg>
-      <svg class="v1" viewBox="0 0 200 200" data-speed="-0.12" data-spin="1" style="color:var(--pink)"><use href="#rec"/></svg>
-      <svg class="v2" viewBox="0 0 200 200" data-speed="0.14" data-spin="-1" style="color:var(--sun)"><use href="#rec"/></svg>
-      <svg class="v3" viewBox="0 0 200 200" data-speed="0.3" data-spin="1.4" style="color:#fff"><use href="#rec"/></svg>
-    </div>
+<section id="escena" aria-label="Reunión social">
+  <div class="stage">
+    <svg id="back" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop id="s1" offset="0" stop-color="#F2336B"/><stop id="s2" offset="1" stop-color="#FF9A3C"/></linearGradient></defs>
+      <rect x="-400" y="-300" width="2400" height="1500" fill="url(#sky)"/>
+      <g id="stars" opacity="0" fill="#FFF4E0"></g>
+      <circle id="moon" cx="1210" cy="210" r="42" fill="#FFF4E0"/>
+      <g id="sun"><circle cx="800" cy="560" r="250" fill="#FFC94D" opacity=".35"/><circle cx="800" cy="560" r="180" fill="#FFC94D"/></g>
+      <path id="hills" d="M0 700 C 180 630 360 640 540 690 S 880 630 1060 680 S 1420 640 1600 690 V1400 H0Z" fill="#C51C5E"/>
+    </svg>
+    <h1 id="titulo"><span>Reunión</span> <span>social</span></h1>
+    <svg id="mid" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <g id="city"></g>
+      <rect id="floor" x="-400" y="820" width="2400" height="600" fill="#7A1450"/>
+      <g id="rail" fill="#F6C9A8"><rect x="-400" y="776" width="2400" height="7"/></g>
+      <g id="dancers"></g>
+    </svg>
+    <svg id="front" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <g id="lights"></g>
+      <g id="leafL" fill="#0A0930"></g>
+      <g id="leafR" fill="#0A0930"></g>
+    </svg>
+    <div class="cue" aria-hidden="true"></div>
   </div>
 </section>
 
-<section class="tour dances" id="ritmos" aria-label="Cuatro ritmos">
-  <div class="tour-in">
-    <div class="stick" id="dstick"><div class="cap" id="dcap"></div><canvas id="dancecv" aria-label="Escena 3D que cambia con el scroll: gente bailando disco, cumbia, salsa y banda"></canvas></div>
-    <div class="steps">
-      <div class="step on"><p class="kick">Cuatro ritmos, una noche · 1 de 4</p><h3 style="color:#ff7ab8">Disco</h3><p>Pantalón acampanado, zapatos de plataforma y telas que brillan bajo la bola de espejos. Fíjate en el «point»: el brazo apunta al cielo y luego cruza hacia el suelo. La pareja del frente hace el «bump», un choque de caderas cada dos tiempos.</p></div>
-      <div class="step"><p class="kick">2 de 4</p><h3 style="color:#ffb547">Cumbia</h3><p>Nació en la costa del Caribe colombiano. Ellas llevan pollera larga, blusa blanca y flores en el pelo, y avanzan con pasos cortos, con un manojo de velas encendidas en una mano y la falda en la otra. Ellos, de blanco y con pañoleta roja, giran a su alrededor y las cortejan con el sombrero vueltiao. En el centro suenan los tambores y la flauta.</p></div>
-      <div class="step"><p class="kick">3 de 4</p><h3 style="color:#ffd23f">Salsa</h3><p>Se cuenta en ocho tiempos: paso en 1, 2 y 3, pausa en 4; paso en 5, 6 y 7, pausa en 8. Las parejas bailan en rueda, ella gira bajo el brazo de él y los flecos del vestido acompañan cada vuelta. Él lleva guayabera o traje con sombrero. Al fondo, congas, timbales y trompetas.</p></div>
-      <div class="step"><p class="kick">4 de 4</p><h3 style="color:#ffd23f">Banda</h3><p>Sombrero vaquero, camisa de color o a cuadros, cinto con hebilla grande, jeans y botas. Se baila en pareja, muy cerca, con brinquitos y giros sin soltarse, y cada tanto una «quebrada» hacia atrás, herencia de la quebradita. Arriba, papel picado; en el escenario, la banda sinaloense con tuba, tambora con platillo, clarinete y metales.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="tour" id="recorrido" aria-label="Recorrido por el lugar">
-  <div class="tour-in">
-    <div class="stick"><div class="cap" id="cap"></div><canvas id="tourcv" aria-label="Vista 3D del lugar que avanza con el scroll: pista, barra y terraza"></canvas></div>
-    <div class="steps">
-      <div class="step on"><p class="kick">Recorre el lugar · 1 de 3</p><h3>La pista</h3><p>Baldosas que se encienden con cada golpe de bombo, bajo una bola de 1.280 espejos y una pared de luces que sigue la música.</p></div>
-      <div class="step"><p class="kick">2 de 3</p><h3>La barra</h3><p>Cócteles de la casa toda la noche, con opciones sin alcohol igual de buenas. A dos pasos de la pista para no perderte ninguna canción.</p></div>
-      <div class="step"><p class="kick">3 de 3</p><h3>La terraza</h3><p>Para tomar aire entre canción y canción, bajo guirnaldas de luces y con la ciudad de fondo.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="band prog" id="programa">
-  <div class="wrap">
-    <h2>Programa de la noche</h2>
-    <ol>
-      <li><time>21:00</time><div><h3>Bienvenida</h3><p>Cócteles de la casa y vinilos suaves mientras llega todo el mundo.</p></div></li>
-      <li><time>22:00</time><div><h3>Disco</h3><p>Los Primos del Vinilo abren la pista bajo la bola de espejos.</p></div></li>
-      <li><time>23:00</time><div><h3>Cumbia</h3><p>Sol Ortega pone a girar la rueda con cumbia de la costa y sonidera.</p></div></li>
-      <li><time>23:45</time><div><h3>Clase exprés de salsa</h3><p>Veinte minutos con DJ Marea para aprender el paso básico. No hace falta pareja ni experiencia.</p></div></li>
-      <li><time>00:05</time><div><h3>Salsa</h3><p>DJ Marea arma la rueda con salsa, timba y son.</p></div></li>
-      <li><time>01:15</time><div><h3>Banda en vivo</h3><p>Banda Los Fresnos sube al escenario con tuba, tambora y metales. Trae tu sombrero.</p></div></li>
-      <li><time>02:30</time><div><h3>La última canción</h3><p>La elige la pista, a partir de las peticiones del formulario.</p></div></li>
-    </ol>
-  </div>
-</section>
-
-<section class="band gal" id="fotos">
-  <div class="wrap">
-    <h2>Así se vive una Noche de Ritmo</h2>
-    <!-- Para usar tus fotos: cambia cada <svg>…</svg> por <img src="img/foto1.jpg" alt="…" style="width:100%;display:block"> -->
-    <div class="stage" id="stage">
-      <figure class="ph" data-depth=".35" style="--l:3%;--t:4%;--w:25%;--r:-6deg"><svg viewBox="0 0 160 120" role="img" aria-label="Ilustración de la bola de disco"><rect width="160" height="120" fill="#16169a"/><path d="M80 0v26" stroke="#000" stroke-width="2"/><circle cx="80" cy="50" r="24" fill="#dfe2ff"/><path d="M58 42h44M56 52h48M58 62h44M72 27v46M88 27v46" stroke="#9aa0ff" stroke-width="2"/><path d="M80 74l-50 46h24zM80 74l46 46h-22z" fill="#ff4f9a" opacity=".35"/><circle cx="74" cy="42" r="5" fill="#fff"/></svg><figcaption>La bola, a medianoche</figcaption></figure>
-      <figure class="ph" data-depth=".8" style="--l:27%;--t:0%;--w:31%;--r:4deg"><svg viewBox="0 0 160 120" role="img" aria-label="Ilustración de una pareja bailando"><rect width="160" height="120" fill="#ff4f9a"/><circle cx="80" cy="120" r="70" fill="#ffd23f"/><g fill="#14104a"><circle cx="64" cy="34" r="9"/><path d="M56 46h16l6 40H52z"/><path d="M58 86h6l-2 34h-6zM66 86h6l2 34h-6z"/><circle cx="98" cy="38" r="9"/><path d="M90 50h16l10 36H84z"/><path d="M90 86h6l-4 34h-6zM100 86h6l2 34h-6z"/><path d="M72 50l18 6-2 4-18-6zM56 48L44 22l4-2 12 24z"/></g></svg><figcaption>El primer baile de la noche</figcaption></figure>
-      <figure class="ph" data-depth=".25" style="--l:62%;--t:6%;--w:23%;--r:-3deg"><svg viewBox="0 0 160 120" role="img" aria-label="Ilustración de un DJ con tocadiscos"><rect width="160" height="120" fill="#0d0d5e"/><rect x="18" y="74" width="124" height="46" fill="#ffd23f"/><circle cx="50" cy="72" r="18" fill="#06062e"/><circle cx="50" cy="72" r="6" fill="#ff4f9a"/><circle cx="110" cy="72" r="18" fill="#06062e"/><circle cx="110" cy="72" r="6" fill="#fff"/><g fill="#14104a"><circle cx="80" cy="26" r="11"/><path d="M66 40h28l4 34H62z"/></g><path d="M68 22a12 12 0 0 1 24 0" stroke="#ff4f9a" stroke-width="4" fill="none"/></svg><figcaption>Los Primos en cabina</figcaption></figure>
-      <figure class="ph" data-depth=".6" style="--l:8%;--t:47%;--w:27%;--r:5deg"><svg viewBox="0 0 160 120" role="img" aria-label="Ilustración de un brindis con copas"><rect width="160" height="120" fill="#ffd23f"/><g fill="#fff" stroke="#14104a" stroke-width="3"><path d="M46 30h28l-4 26a10 10 0 0 1-20 0z"/><path d="M90 30h28l-4 26a10 10 0 0 1-20 0z"/></g><path d="M48 40h24l-2 14a8 8 0 0 1-20 0zM92 40h24l-2 14a8 8 0 0 1-20 0z" fill="#ff4f9a"/><path d="M60 66v34M104 66v34M48 100h24M92 100h24" stroke="#14104a" stroke-width="3"/><path d="M82 18l-4-10M76 20l-8-6M88 20l8-6" stroke="#14104a" stroke-width="3" stroke-linecap="round"/></svg><figcaption>Brindis de bienvenida</figcaption></figure>
-      <figure class="ph" data-depth="1" style="--l:39%;--t:42%;--w:32%;--r:-4deg"><svg viewBox="0 0 160 120" role="img" aria-label="Ilustración de la pista llena de gente"><rect width="160" height="120" fill="#16169a"/><path d="M0 70h160v50H0z" fill="#1d1db4"/><path d="M20 70l-20 50h40l10-50zM70 70l-6 50h40l-6-50zM120 70l10 50h30v-10l-16-40z" fill="#ff4f9a"/><path d="M50 70l-10 50h24l6-50zM100 70l4 50h26l-10-50z" fill="#ffd23f"/><g fill="#06062e"><circle cx="30" cy="40" r="7"/><path d="M24 50h12l2 26H22z"/><circle cx="62" cy="34" r="7"/><path d="M56 44h12l2 30H54z"/><circle cx="98" cy="38" r="7"/><path d="M92 48h12l2 28H90z"/><circle cx="132" cy="42" r="7"/><path d="M126 52h12l2 24h-16z"/><path d="M56 46L46 24l4-2 10 22zM104 50l12-22 4 2-12 22z"/></g></svg><figcaption>La pista llena a la una</figcaption></figure>
-      <figure class="ph" data-depth=".45" style="--l:73%;--t:50%;--w:23%;--r:7deg"><svg viewBox="0 0 160 120" role="img" aria-label="Ilustración de la terraza con guirnaldas de luces"><rect width="160" height="120" fill="#0d0d5e"/><g fill="#06062e"><rect x="6" y="56" width="22" height="64"/><rect x="30" y="40" width="18" height="80"/><rect x="52" y="64" width="26" height="56"/><rect x="82" y="30" width="20" height="90"/><rect x="106" y="58" width="24" height="62"/><rect x="134" y="46" width="20" height="74"/></g><g fill="#ffd23f"><rect x="34" y="50" width="4" height="5"/><rect x="88" y="44" width="4" height="5"/><rect x="88" y="62" width="4" height="5"/><rect x="112" y="70" width="4" height="5"/><rect x="12" y="68" width="4" height="5"/></g><path d="M0 14q80 34 160 0" stroke="#fff" fill="none" stroke-width="1"/><g fill="#ffd23f"><circle cx="20" cy="20" r="3"/><circle cx="50" cy="27" r="3"/><circle cx="80" cy="31" r="3"/><circle cx="110" cy="27" r="3"/><circle cx="140" cy="20" r="3"/></g><rect y="100" width="160" height="20" fill="#16169a"/><path d="M0 100h160M10 100v20M40 100v20M70 100v20M100 100v20M130 100v20" stroke="#ff4f9a" stroke-width="2"/></svg><figcaption>Terraza a las 2:00</figcaption></figure>
-    </div>
-    <p class="gnote">Ilustraciones de muestra: sustitúyelas por tus fotos de la fiesta. Las más cercanas se mueven más rápido al hacer scroll.</p>
-  </div>
-</section>
-
-<section class="band info" id="lugar">
-  <div class="wrap">
-    <h2>Lo que necesitas saber</h2>
-    <div class="cols">
-      <div><h3>Dónde</h3><p>Terraza La Fábrica<br>Calle de la Luz 42, 3.ª planta</p><p>A cinco minutos a pie del metro Estación Central. Hay ascensor.</p></div>
-      <div><h3>Qué ponerte</h3><p>Brillo opcional, zapatos cómodos obligatorios.</p><p>La terraza está cubierta, pero a partir de la medianoche refresca: trae una chaqueta ligera.</p></div>
-      <div><h3>Qué traer</h3><ul><li>Una canción que no pueda faltar</li><li>Tu documento para la entrada</li><li>Ganas de bailar hasta tarde</li></ul></div>
-    </div>
-  </div>
-</section>
-
-<section class="band rsvp" id="confirmar">
-  <div class="wrap">
-    <div>
-      <h2>¿Vienes?</h2>
-      <form id="f" novalidate>
-        <div class="row2">
-          <label for="nm">Tu nombre<input id="nm" name="nm" autocomplete="name" required placeholder="Ana García"></label>
-          <label for="gs">Acompañantes<select id="gs" name="gs"><option>0</option><option>1</option><option>2</option><option>3</option></select></label>
+<section id="lugar" aria-labelledby="lt">
+  <article class="ticket" id="ticket">
+    <div class="t-main">
+      <div class="pin" aria-hidden="true">
+        <svg viewBox="0 0 150 190">
+          <ellipse cx="75" cy="176" rx="34" ry="9" fill="rgba(23,18,74,.25)"/>
+          <circle class="ring" cx="75" cy="176" r="40"/><circle class="ring r2" cx="75" cy="176" r="40"/><circle class="ring r3" cx="75" cy="176" r="40"/>
+          <g id="pinBody"><path d="M75 176 C 52 138 22 112 22 72 A 53 53 0 1 1 128 72 C 128 112 98 138 75 176Z" fill="#F2336B"/><path d="M75 30 A 42 42 0 0 1 117 72" stroke="#FF7BA0" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="75" cy="72" r="22" fill="#FFF4E0"/><circle cx="75" cy="72" r="9" fill="#17124A"/></g>
+        </svg>
+      </div>
+      <div class="info">
+        <h2 id="lt">Aquí nos vemos</h2>
+        <p class="place" id="place" hidden></p>
+        <p class="addr" id="addr" hidden></p>
+        <div class="acts">
+          <a class="btn go" id="go" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Abrir en Google Maps</a>
+          <button class="btn copy" id="copy" type="button">Copiar dirección</button>
         </div>
-        <label for="sg">Una canción que no puede faltar<input id="sg" name="sg" placeholder="Título y artista"></label>
-        <button class="btn" type="submit">Confirmar</button>
-        <p class="ok" id="ok" role="status"></p>
-      </form>
+        <p class="status" id="status" role="status"></p>
+      </div>
     </div>
-    <aside class="queue" aria-labelledby="qh">
-      <h3 id="qh">Peticiones para el DJ</h3>
-      <p id="tally" style="margin:0;color:var(--soft)"></p>
-      <ol id="q"></ol>
-    </aside>
-  </div>
-  <p class="wrap note">Contenido de ejemplo: los artistas, la dirección, el teléfono y las peticiones son ficticios. El formulario guarda solo en este navegador; conéctalo a Formspree para recibir las confirmaciones.</p>
+    <div class="t-stub">
+      <div id="qr" role="img" aria-label="Código QR con la ubicación en Google Maps"></div>
+      <p>Escanéalo con tu celular para abrir la ruta.</p>
+    </div>
+  </article>
 </section>
 </main>
 
-<footer class="band">
-  <div class="wrap">
-    <a class="logo" href="#inicio" style="font-size:32px">Noche de Ritmo</a>
-    <div><p>Escríbenos: hola@nochederitmo.ejemplo</p><p>Teléfono: <span style="white-space:nowrap">(555) 014-2290</span></p></div>
-  </div>
-</footer>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.js"></script>
 <script>
 {
-const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* Datos del lugar: escribe aquí el nombre y la dirección para que aparezcan en el boleto */
+const LUGAR = {
+  nombre: '',
+  direccion: '',
+  maps: 'https://maps.app.goo.gl/7X7f14GGmyM3djoJ9'
+};
+
 const $ = id => document.getElementById(id);
-let mx = 0, my = 0;
-addEventListener('pointermove', e => { mx = e.clientX / innerWidth * 2 - 1; my = e.clientY / innerHeight * 2 - 1; }, {passive: true});
+const NS = 'http://www.w3.org/2000/svg';
+const el = (tag, attrs, parent) => { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); if (parent) parent.appendChild(n); return n; };
+let seed = 7;
+const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
 
-/* Cuenta atrás */
-const party = new Date(2026, 11, 19, 21, 0);
-const days = Math.ceil((party - new Date()) / 864e5);
-$('count').textContent = days > 1 ? `Faltan ${days} días` : days === 1 ? 'Es mañana' : days === 0 ? 'Es hoy' : 'Gracias por bailar con nosotros';
+/* Cielo: estrellas */
+for (let i = 0; i < 110; i++) el('circle', {cx: (rnd() * 1600).toFixed(0), cy: (rnd() * 560).toFixed(0), r: (.8 + rnd() * 1.8).toFixed(1), opacity: (.4 + rnd() * .6).toFixed(2)}, $('stars'));
 
-/* Peticiones y confirmaciones */
-const KEY = 'ndr-rsvp';
-const sample = [
-  {n:'Lucía', s:'La Bicicleta, Carlos Vives y Shakira', g:1},
-  {n:'Mateo', s:'Vivir mi vida, Marc Anthony', g:0},
-  {n:'Valeria', s:'September, Earth, Wind & Fire', g:2},
-  {n:'Andrés', s:'Suavemente, Elvis Crespo', g:1}
-];
-let mine = [];
-try { mine = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) {}
-function renderQ() {
-  const all = sample.concat(mine);
-  $('tally').textContent = `${all.reduce((a, r) => a + 1 + (+r.g || 0), 0)} personas confirmadas`;
-  const q = $('q'); q.textContent = '';
-  all.filter(r => r.s).reverse().forEach(r => {
-    const li = document.createElement('li'); li.textContent = r.s;
-    const sp = document.createElement('span'); sp.textContent = 'Pedida por ' + r.n;
-    li.appendChild(sp); q.appendChild(li);
-  });
+/* Ciudad: edificios más bajos en el centro para dejar sitio a la fiesta */
+const city = $('city');
+for (let x = -20; x < 1620;) {
+  const w = 60 + rnd() * 80, mid = Math.abs(x + w / 2 - 800) < 330, h = mid ? 50 + rnd() * 70 : 110 + rnd() * 150;
+  el('rect', {class: 'bld', x: x.toFixed(0), y: (820 - h).toFixed(0), width: (w - 4).toFixed(0), height: h.toFixed(0), fill: '#9E1758'}, city);
+  for (let wy = 820 - h + 16; wy < 800; wy += 26) for (let wx = x + 10; wx < x + w - 20; wx += 22) if (rnd() < .34) el('rect', {class: 'win', x: wx.toFixed(0), y: wy.toFixed(0), width: 10, height: 13, fill: '#FFB31A', opacity: 0}, city);
+  x += w;
 }
-renderQ();
-$('f').addEventListener('submit', e => {
-  e.preventDefault();
-  const n = $('nm').value.trim(), s = $('sg').value.trim(), g = +$('gs').value;
-  if (!n) { $('ok').textContent = 'Escribe tu nombre para confirmar.'; $('nm').focus(); return; }
-  mine.push({n, s, g, at: Date.now()});
-  try { localStorage.setItem(KEY, JSON.stringify(mine)); } catch (e) {}
-  renderQ(); e.target.reset();
-  $('ok').textContent = `¡Listo, ${n}! Te esperamos en la pista.`;
-  confetti();
+for (let x = 10; x < 1600; x += 64) el('rect', {x, y: 783, width: 6, height: 37}, $('rail'));
+
+/* Guirnaldas de focos */
+const lights = $('lights');
+[[-20, 30, 260, 15, 0], [-20, -10, 170, 13, .5]].forEach(([x0, y0, sag, n, off]) => {
+  const p = t => { const u = 1 - t; return [u * u * x0 + 2 * u * t * 800 + t * t * 1620, u * u * y0 + 2 * u * t * (y0 + sag * 2) + t * t * y0]; };
+  el('path', {d: `M${x0} ${y0} Q 800 ${y0 + sag * 2} 1620 ${y0}`, stroke: '#0A0930', 'stroke-width': 3, fill: 'none'}, lights);
+  for (let i = 0; i < n; i++) {
+    const [x, y] = p((i + .5 + off) / (n + off));
+    el('line', {x1: x, y1: y, x2: x, y2: y + 16, stroke: '#0A0930', 'stroke-width': 3}, lights);
+    el('circle', {class: 'glow', cx: x, cy: y + 28, r: 30, fill: '#FFB31A', opacity: 0}, lights);
+    el('circle', {class: 'bulb', cx: x, cy: y + 28, r: 11, fill: '#4A3A40'}, lights);
+  }
 });
 
-/* Parallax del DOM: vinilos y galería en capas */
-const vin = [...document.querySelectorAll('[data-speed]')];
-const phs = [...document.querySelectorAll('.ph')];
-let gx = 0;
-function domLoop() {
-  const vh = innerHeight;
-  for (const el of vin) {
-    const r = el.parentElement.getBoundingClientRect();
-    const off = r.top + r.height / 2 - vh / 2;
-    el.style.transform = `translate3d(0,${(off * el.dataset.speed).toFixed(1)}px,0) rotate(${(off * -.25 * el.dataset.spin).toFixed(1)}deg)`;
-  }
-  const sr = $('stage').getBoundingClientRect();
-  if (sr.bottom > 0 && sr.top < vh) {
-    const off = sr.top + sr.height / 2 - vh / 2, narrow = innerWidth < 600;
-    gx += (mx - gx) * .06;
-    for (const p of phs) {
-      const d = +p.dataset.depth;
-      const ty = off * (d - .55) * (narrow ? .25 : .7), tx = narrow ? 0 : gx * d * 28;
-      p.style.transform = `translate3d(${tx.toFixed(1)}px,${ty.toFixed(1)}px,0) rotate(var(--r)) scale(${(.9 + d * .14).toFixed(3)})`;
-      p.style.zIndex = Math.round(d * 10);
-    }
-  }
-  requestAnimationFrame(domLoop);
-}
-phs.forEach(p => p.style.zIndex = Math.round(p.dataset.depth * 10));
-if (!RM) requestAnimationFrame(domLoop);
-
-/* Audio: ritmo de la casa, micrófono, otra pestaña o archivo; todo pasa por un analizador */
-const BPM = 118, SPB = 60 / BPM;
-const au = {ac: null, src: null, t0: 0, next: 0, b: 0, timer: 0, master: null, noise: null, an: null, anIn: null, inGain: null, buf: null, el: null, stream: null, node: null};
-function ctx() {
-  if (au.ac) return;
-  au.ac = new (window.AudioContext || window.webkitAudioContext)();
-  const mk = () => { const a = au.ac.createAnalyser(); a.fftSize = 128; a.smoothingTimeConstant = .75; return a; };
-  au.an = mk(); au.an.connect(au.ac.destination);
-  /* Lo que llega del micrófono o de otra pestaña solo se analiza: no se vuelve a reproducir, así no hay eco */
-  au.anIn = mk(); au.inGain = au.ac.createGain(); au.inGain.gain.value = 2.5; au.inGain.connect(au.anIn);
-  au.buf = new Uint8Array(au.an.frequencyBinCount);
-  au.master = au.ac.createGain(); au.master.gain.value = .5; au.master.connect(au.an);
-  au.noise = au.ac.createBuffer(1, au.ac.sampleRate * .5, au.ac.sampleRate);
-  const d = au.noise.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
-}
-function env(g, t, peak, dur) { g.gain.setValueAtTime(peak, t); g.gain.exponentialRampToValueAtTime(.001, t + dur); }
-function kick(t) { const o = au.ac.createOscillator(), g = au.ac.createGain(); o.frequency.setValueAtTime(150, t); o.frequency.exponentialRampToValueAtTime(42, t + .12); env(g, t, .9, .35); o.connect(g).connect(au.master); o.start(t); o.stop(t + .4); }
-function nz(t, type, f, peak, dur) { const s = au.ac.createBufferSource(), fl = au.ac.createBiquadFilter(), g = au.ac.createGain(); s.buffer = au.noise; fl.type = type; fl.frequency.value = f; env(g, t, peak, dur); s.connect(fl).connect(g).connect(au.master); s.start(t); s.stop(t + dur + .05); }
-function bass(t, f) { const o = au.ac.createOscillator(), fl = au.ac.createBiquadFilter(), g = au.ac.createGain(); o.type = 'sawtooth'; o.frequency.value = f; fl.type = 'lowpass'; fl.frequency.value = 520; env(g, t, .22, .22); o.connect(fl).connect(g).connect(au.master); o.start(t); o.stop(t + .25); }
-const line = [55, 55, 65.41, 73.42, 55, 82.41, 73.42, 65.41];
-function sched() {
-  while (au.next < au.ac.currentTime + .2) {
-    const t = au.next, b = au.b;
-    kick(t); nz(t + SPB / 2, 'highpass', 7000, .12, .05);
-    if (b % 2) nz(t, 'bandpass', 1600, .35, .16);
-    bass(t + SPB / 2, line[b % 8]);
-    au.b++; au.next += SPB;
-  }
-}
-function stopAll() {
-  clearInterval(au.timer); au.timer = 0;
-  if (au.el) au.el.pause();
-  if (au.node) { au.node.disconnect(); au.node = null; }
-  if (au.stream) { au.stream.getTracks().forEach(t => t.stop()); au.stream = null; }
-  au.src = null;
-}
-const say = s => { $('now').textContent = s; };
-function ui() {
-  const on = !!au.src, btn = $('play');
-  btn.setAttribute('aria-pressed', on);
-  btn.querySelector('span').textContent = on ? 'Detener música' : 'Poner ritmo';
-  $('ico').setAttribute('d', on ? 'M3 3h10v10H3z' : 'M3 1.5v13l11-6.5z');
-  $('mic').setAttribute('aria-pressed', au.src === 'mic');
-  $('tab').setAttribute('aria-pressed', au.src === 'tab');
-}
-$('play').addEventListener('click', () => {
-  try {
-    ctx();
-    if (au.src) { stopAll(); say('Música detenida.'); }
-    else { au.ac.resume(); au.b = 0; au.t0 = au.next = au.ac.currentTime + .06; au.timer = setInterval(sched, 40); sched(); au.src = 'synth'; say('Sonando el ritmo de la casa, a 118 golpes por minuto.'); }
-  } catch (e) { say('Este navegador no permite reproducir audio aquí.'); }
-  ui();
+/* Hojas en primer plano, en las esquinas */
+const frond = 'M0 0 C 70 -46 240 -70 400 -26 C 250 -8 90 14 0 0Z';
+[-62, -44, -26, -10, 6].forEach((a, i) => {
+  const s = (1 - i * .08).toFixed(2);
+  el('path', {d: frond, transform: `translate(-30 1030) rotate(${a}) scale(${s})`}, $('leafL'));
+  el('path', {d: frond, transform: `translate(1630 1030) scale(-1 1) rotate(${a}) scale(${s})`}, $('leafR'));
 });
-async function listen(kind) {
-  try { ctx(); } catch (e) { say('Este navegador no permite usar audio aquí.'); return; }
-  if (au.src === kind) { stopAll(); ui(); say('Dejé de escuchar.'); return; }
-  stopAll(); ui();
-  const md = navigator.mediaDevices, raw = {echoCancellation: false, noiseSuppression: false, autoGainControl: false};
-  try {
-    say(kind === 'mic' ? 'Pidiendo permiso para usar el micrófono…' : 'Elige la pestaña donde suena la música y activa «Compartir también el audio».');
-    const s = kind === 'mic' ? await md.getUserMedia({audio: raw}) : await md.getDisplayMedia({video: true, audio: raw, systemAudio: 'include'});
-    const tr = s.getAudioTracks();
-    if (!tr.length) { s.getTracks().forEach(t => t.stop()); say('No llegó audio. Vuelve a intentarlo y marca «Compartir también el audio» al elegir la pestaña.'); return; }
-    au.ac.resume(); au.stream = s;
-    au.node = au.ac.createMediaStreamSource(new MediaStream(tr)); au.node.connect(au.inGain);
-    tr[0].addEventListener('ended', () => { if (au.src === kind) { stopAll(); ui(); say('Se dejó de compartir el audio.'); } });
-    au.src = kind; ui();
-    say(kind === 'mic' ? 'Escuchando la sala: las luces y los bailarines siguen lo que suena cerca del micrófono.' : 'Tomando el audio de esa pestaña: las luces y los bailarines siguen su música.');
-  } catch (e) {
-    say(e && e.name === 'NotAllowedError' ? 'Sin permiso. Si estás en la vista previa, esta función está bloqueada; en la página publicada tu navegador te lo pedirá.' : 'No se pudo acceder al audio en este navegador.');
-  }
-}
-$('mic').addEventListener('click', () => listen('mic'));
-$('tab').addEventListener('click', () => listen('tab'));
-{
-  const md = navigator.mediaDevices;
-  if (!md || !md.getUserMedia) $('mic').hidden = true;
-  if (!md || !md.getDisplayMedia || /Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) $('tab').hidden = true;
-}
-$('song').addEventListener('change', e => {
-  const f = e.target.files[0]; if (!f) return;
-  try {
-    ctx(); stopAll(); ui();
-    if (!au.el) { au.el = new Audio(); au.el.loop = true; au.ac.createMediaElementSource(au.el).connect(au.an); }
-    if (au.el.src) URL.revokeObjectURL(au.el.src);
-    au.el.src = URL.createObjectURL(f); au.ac.resume();
-    au.el.play().then(() => { au.src = 'file'; ui(); say('Sonando: ' + f.name); }).catch(() => say('No se pudo reproducir ese archivo.'));
-  } catch (err) { say('No se pudo abrir ese archivo de audio.'); }
-  e.target.value = '';
-});
-const beatAt = t => au.src === 'synth' ? Math.max(0, au.ac.currentTime - au.t0) / SPB : t / SPB;
-/* Nivel de la música en este cuadro: graves para el pulso, bandas para el ecualizador */
-const lvl = {t: -1, live: false, bass: 0, pulse: 0};
-function levels(now, bp) {
-  if (lvl.t === now) return lvl;
-  lvl.t = now;
-  const A = au.src === 'mic' || au.src === 'tab' ? au.anIn : au.src ? au.an : null;
-  lvl.live = !!A; lvl.bass = 0; lvl.pulse = Math.exp(-(bp % 1) * 5) * .55;
-  if (A) {
-    A.getByteFrequencyData(au.buf);
-    lvl.bass = (au.buf[1] + au.buf[2] + au.buf[3]) / 765;
-    lvl.pulse = au.src === 'synth' ? Math.exp(-(bp % 1) * 5) : Math.min(1, lvl.bass ** 2 * 1.4);
-  }
-  return lvl;
-}
 
-/* Confeti 3D al confirmar */
-function confetti() {
-  if (RM || !window.THREE) return;
-  const T = THREE, cv = document.createElement('canvas'); cv.id = 'fx'; document.body.appendChild(cv);
-  let r;
-  try { r = new T.WebGLRenderer({canvas: cv, alpha: true, antialias: true}); } catch (e) { cv.remove(); return; }
-  r.setPixelRatio(Math.min(devicePixelRatio, 2)); r.setSize(innerWidth, innerHeight, false);
-  const sc = new T.Scene(), cam = new T.PerspectiveCamera(50, innerWidth / innerHeight, .1, 100); cam.position.z = 12;
-  const half = Math.tan(25 * Math.PI / 180) * 12, wide = half * innerWidth / innerHeight;
-  const N = 260, m = new T.InstancedMesh(new T.PlaneGeometry(.22, .34), new T.MeshBasicMaterial({side: T.DoubleSide}), N);
-  const pal = [0xff4f9a, 0xffd23f, 0xffffff, 0x9fe6ff].map(c => new T.Color(c)), o = new T.Object3D(), ps = [];
-  for (let i = 0; i < N; i++) {
-    ps.push({x: (Math.random() * 2 - 1) * wide, y: half + 1 + Math.random() * half * 1.6, z: Math.random() * 6 - 3, vx: (Math.random() - .5) * 1.5, vy: -(2 + Math.random() * 2.5), rx: Math.random() * 6, ry: Math.random() * 6, sx: Math.random() * 8 - 4, sy: Math.random() * 8 - 4, ph: Math.random() * 6});
-    m.setColorAt(i, pal[i % 4]);
-  }
-  sc.add(m);
-  const start = performance.now(); let last = start;
-  (function step(now) {
-    const dt = Math.min(.05, (now - last) / 1000); last = now;
-    ps.forEach((p, i) => {
-      p.x += (p.vx + Math.sin(now / 400 + p.ph) * .8) * dt; p.y += p.vy * dt; p.rx += p.sx * dt; p.ry += p.sy * dt;
-      o.position.set(p.x, p.y, p.z); o.rotation.set(p.rx, p.ry, 0); o.updateMatrix(); m.setMatrixAt(i, o.matrix);
-    });
-    m.instanceMatrix.needsUpdate = true; r.render(sc, cam);
-    if (now - start < 5200) requestAnimationFrame(step); else { r.dispose(); cv.remove(); }
-  })(start);
-}
-
-/* Mundo three.js: pista, barra y terraza, visto por dos cámaras */
-function world() {
-  const T = THREE;
-  const sc = new T.Scene(); sc.fog = new T.Fog(0x0d0d5e, 12, 34);
-  sc.add(new T.AmbientLight(0x7070ff, .5), new T.HemisphereLight(0xffffff, 0x16169a, .35));
-  const cols = [0xff4f9a, 0xffd23f, 0x9fe6ff];
-  const pls = cols.map(c => { const p = new T.PointLight(c, 1.5, 30); sc.add(p); return p; });
-  const add = (m, x, y, z) => { m.position.set(x, y, z); sc.add(m); return m; };
-  const phong = c => new T.MeshPhongMaterial({color: c, shininess: 40});
-  const ink = phong(0x0a0a3c);
-  const ground = new T.Mesh(new T.PlaneGeometry(90, 90), phong(0x0c0c55)); ground.rotation.x = -Math.PI / 2; add(ground, 0, -.02, 0);
-
-  const ball = add(new T.Mesh(new T.IcosahedronGeometry(1.2, 3), new T.MeshPhongMaterial({color: 0xdfe2ff, specular: 0xffffff, shininess: 150, flatShading: true})), 0, 3.7, 0);
-  add(new T.Mesh(new T.CylinderGeometry(.03, .03, 5, 6), new T.MeshBasicMaterial({color: 0x07072e})), 0, 7.3, 0);
-  const beams = add(new T.Group(), 0, 3.7, 0);
-  const bg = new T.ConeGeometry(.9, 5, 24, 1, true); bg.translate(0, -2.5, 0);
-  for (let i = 0; i < 6; i++) {
-    const m = new T.Mesh(bg, new T.MeshBasicMaterial({color: cols[i % 3], transparent: true, opacity: .1, blending: T.AdditiveBlending, depthWrite: false, side: T.DoubleSide}));
-    m.rotation.z = .5 + (i % 2) * .3;
-    const piv = new T.Group(); piv.rotation.y = i / 6 * Math.PI * 2; piv.add(m); beams.add(piv);
-  }
-
-  const o3 = new T.Object3D();
-  const inst = (geo, mat, list, init) => {
-    const m = new T.InstancedMesh(geo, mat, list.length);
-    list.forEach((p, i) => { o3.position.set(p[0], p[1], p[2]); o3.rotation.set(0, p[3] || 0, 0); o3.scale.set(1, p[4] || 1, 1); o3.updateMatrix(); m.setMatrixAt(i, o3.matrix); if (init) m.setColorAt(i, init(i)); });
-    sc.add(m); return m;
-  };
-  const base = new T.Color(0x1d1db4), cA = new T.Color(0xff4f9a), cB = new T.Color(0xffd23f), tc = new T.Color();
-  const tp = [], dist = [];
-  for (let i = 0; i < 20; i++) for (let j = 0; j < 15; j++) { const x = i - 9.5, z = j - 8; tp.push([x, 0, z]); dist.push(Math.hypot(x, z + 1)); }
-  const tiles = inst(new T.BoxGeometry(.9, .12, .9), new T.MeshBasicMaterial({color: 0xffffff}), tp, () => base);
-
-  const NC = 24, NR = 10, wp = [];
-  for (let c = 0; c < NC; c++) for (let r = 0; r < NR; r++) wp.push([(c - (NC - 1) / 2) * .78, .5 + r * .4, -9.4]);
-  const unlit = new T.Color(0x15158c), rowCol = [...Array(NR)].map((_, r) => new T.Color(0xffd23f).lerp(cA, r / (NR - 1)));
-  const wall = inst(new T.BoxGeometry(.66, .3, .12), new T.MeshBasicMaterial({color: 0xffffff}), wp, () => unlit);
-  const lv = new Float32Array(NC);
-
-  const figs = [];
-  function person(x, z, ry, amp, y = .06) {
-    const g = add(new T.Group(), x, y, z);
-    const body = new T.Mesh(new T.CylinderGeometry(.27, .2, 1.05, 12), ink); body.position.y = 1.02;
-    const head = new T.Mesh(new T.SphereGeometry(.21, 16, 12), ink); head.position.y = 1.8;
-    const box = (w, h) => new T.Mesh(new T.BoxGeometry(w, h, w), ink);
-    const l1 = box(.13, .8), l2 = box(.13, .8); l1.position.set(-.11, .42, 0); l2.position.set(.11, .42, 0);
-    const arm = s => { const p = new T.Group(); p.position.set(.3 * s, 1.42, 0); const a = box(.1, .72); a.position.y = -.36; p.add(a); return p; };
-    const aL = arm(-1), aR = arm(1);
-    g.add(body, head, l1, l2, aL, aR); g.rotation.y = ry;
-    figs.push({g, aL, aR, ph: figs.length * .9, y0: ry, y: g.position.y, amp});
-  }
-  [[-3.3, .8], [-1.5, 2], [1.7, 1.4], [3.5, .4], [-.2, -1.1], [2.5, -2.4], [-2.7, -2.1]].forEach(([x, z], i) => person(x, z, (i * 1.7) % 6.28, 1));
-
-  /* Barra */
-  add(new T.Mesh(new T.BoxGeometry(1.2, 1.1, 7), phong(0xff4f9a)), 14, .55, 0);
-  add(new T.Mesh(new T.BoxGeometry(1.5, .1, 7.3), phong(0xfff1c9)), 14, 1.15, 0);
-  add(new T.Mesh(new T.BoxGeometry(.4, 3.4, 7.4), phong(0x0a0a3c)), 16.6, 1.7, 0);
-  const bot = [], bc = [cA, cB, new T.Color(0x9fe6ff), new T.Color(0xffffff)];
-  [1.55, 2.25, 2.95].forEach(y => { add(new T.Mesh(new T.BoxGeometry(.5, .06, 7), phong(0x2a2aa8)), 16.2, y - .2, 0); for (let k = 0; k < 13; k++) bot.push([16.15, y + .02, -3 + k * .5, 0, .8 + (k * 7 % 5) * .1]); });
-  inst(new T.CylinderGeometry(.08, .1, .42, 8), new T.MeshBasicMaterial({color: 0xffffff}), bot, i => bc[(i * 5) % 4]);
-  inst(new T.CylinderGeometry(.06, .06, .8, 8), ink, [-2.4, -.8, .8, 2.4].map(z => [12.7, .4, z]));
-  inst(new T.CylinderGeometry(.3, .3, .08, 16), phong(0xffd23f), [-2.4, -.8, .8, 2.4].map(z => [12.7, .84, z]));
-  person(15.2, -.6, -Math.PI / 2, .25);
-  add(new T.PointLight(0xff4f9a, 1.2, 12), 12, 3.4, 0);
-  const sc2 = document.createElement('canvas'); sc2.width = 512; sc2.height = 160;
-  const tex = new T.CanvasTexture(sc2);
-  const drawSign = () => { const x = sc2.getContext('2d'); x.clearRect(0, 0, 512, 160); x.font = '104px Shrikhand, Georgia, serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.shadowColor = '#ff4f9a'; x.shadowBlur = 28; x.fillStyle = '#ffd6ea'; x.fillText('Barra', 256, 84); x.fillText('Barra', 256, 84); tex.needsUpdate = true; };
-  drawSign(); if (document.fonts) document.fonts.ready.then(drawSign);
-  const sign = add(new T.Mesh(new T.PlaneGeometry(3.2, 1), new T.MeshBasicMaterial({map: tex, transparent: true, depthWrite: false})), 16.35, 3.9, 0); sign.rotation.y = -Math.PI / 2;
-
-  /* Terraza */
-  add(new T.Mesh(new T.BoxGeometry(8, .3, 10), phong(0x22209a)), -16, .15, 0);
-  inst(new T.BoxGeometry(.1, 1.1, .1), phong(0xfff1c9), [...Array(11)].map((_, k) => [-19.8, .85, -5 + k]));
-  add(new T.Mesh(new T.BoxGeometry(.12, .08, 10), phong(0xfff1c9)), -19.8, 1.42, 0);
-  [[-14.5, -2], [-16.8, 2.2]].forEach(([x, z]) => { add(new T.Mesh(new T.CylinderGeometry(.05, .05, 1.1, 8), ink), x, .85, z); add(new T.Mesh(new T.CylinderGeometry(.45, .45, .05, 20), phong(0xfff1c9)), x, 1.42, z); });
-  person(-15.2, -2.8, Math.PI / 3, .3, .36); person(-13.8, -1.4, -2.4, .3, .36); person(-17.6, 2.8, 1.2, .3, .36);
-  const bulbs = [];
-  [-3, 0, 3].forEach(z => { for (let k = 0; k < 14; k++) { const u = k / 13; bulbs.push([-12.2 - u * 7.6, 3.6 - Math.sin(Math.PI * u) * .55, z]); } });
-  inst(new T.SphereGeometry(.07, 8, 6), new T.MeshBasicMaterial({color: 0xffe08a}), bulbs);
-  add(new T.PointLight(0xffd23f, 1.1, 14), -16, 3, 0);
-  let s = 11; const rnd = () => (s = s * 16807 % 2147483647) / 2147483647;
-  const bld = [], win = [];
-  for (let k = 0; k < 26; k++) {
-    const w = 2 + rnd() * 2.5, h = 6 + rnd() * 14, z = -34 + k * 2.8 + rnd(), x = -49 - rnd() * 6;
-    bld.push([x, h / 2, z, 0, h]);
-    for (let wy = 1; wy < h - .6; wy += 1.1) for (let wz = -w / 2 + .5; wz < w / 2 - .3; wz += .8) if (rnd() < .3) win.push([x + w / 2 + .02, wy, z + wz]);
-  }
-  const city = [inst(new T.BoxGeometry(3, 1, 2.6), new T.MeshBasicMaterial({color: 0x09093f, fog: false}), bld)];
-  const wg = new T.PlaneGeometry(.35, .45); wg.rotateY(Math.PI / 2);
-  city.push(inst(wg, new T.MeshBasicMaterial({color: 0xffd23f, fog: false}), win));
-  city.push(add(new T.Mesh(new T.SphereGeometry(2.6, 24, 16), new T.MeshBasicMaterial({color: 0xfff4c8, fog: false})), -72, 20, 10));
-  city.forEach(m => m.layers.set(1)); /* la ciudad solo la ve la cámara del recorrido */
-
-  const SP = 520, arr = new Float32Array(SP * 3);
-  for (let i = 0; i < SP; i++) {
-    const th = rnd() * Math.PI * 2, ph = Math.acos(rnd() * 1.6 - .6), rad = 6 + rnd() * 9;
-    arr[i * 3] = Math.sin(ph) * Math.cos(th) * rad; arr[i * 3 + 1] = 3.7 + Math.cos(ph) * rad * .6; arr[i * 3 + 2] = Math.sin(ph) * Math.sin(th) * rad;
-  }
-  const pg = new T.BufferGeometry(); pg.setAttribute('position', new T.BufferAttribute(arr, 3));
-  const spk = new T.Points(pg, new T.PointsMaterial({color: 0xffffff, size: .07, transparent: true, opacity: .85, blending: T.AdditiveBlending, depthWrite: false}));
-  sc.add(spk);
-
-  function update(now) {
-    const t = now / 1000, bp = beatAt(t);
-    const L = levels(now, bp), pulse = L.pulse, bassLv = L.bass, live = L.live;
-    ball.rotation.y = t * .4; ball.scale.setScalar(1 + pulse * .05);
-    beams.rotation.y = t * .3;
-    beams.children.forEach((b, i) => { b.children[0].material.opacity = .06 + pulse * .09 * (i % 2 ? 1 : .6); });
-    pls.forEach((l, i) => { const a = t * .7 + i * 2.1; l.position.set(Math.cos(a) * 5, 4 + Math.sin(t + i) * 1.5, Math.sin(a) * 5); l.intensity = 1 + pulse * 1.3; });
-    const gain = live ? (au.src !== 'synth' ? .25 + bassLv * .8 : .95) : .7;
-    for (let i = 0; i < tp.length; i++) {
-      const w = bp - dist[i] * .32, f = w - Math.floor(w);
-      tiles.setColorAt(i, tc.copy(base).lerp(Math.floor(w) % 2 ? cA : cB, Math.min(1, Math.exp(-f * 4) * gain)));
-    }
-    tiles.instanceColor.needsUpdate = true;
-    for (let c = 0; c < NC; c++) {
-      let v;
-      if (live) v = au.buf[Math.floor(1 + Math.pow(c / NC, 1.6) * 46)] / 255;
-      else v = .22 + .16 * Math.sin(t * 1.7 + c * .55) + .3 * pulse * (1 - c / NC) + .1 * Math.sin(t * 3.1 + c * 1.3);
-      lv[c] += (Math.max(0, Math.min(1, v)) - lv[c]) * .35;
-      const lit = Math.round(lv[c] * NR);
-      for (let r = 0; r < NR; r++) wall.setColorAt(c * NR + r, r < lit ? rowCol[r] : unlit);
-    }
-    wall.instanceColor.needsUpdate = true;
-    figs.forEach(d => {
-      const q = bp * Math.PI + d.ph;
-      d.g.position.y = d.y + Math.abs(Math.sin(q)) * .14 * d.amp;
-      d.g.rotation.y = d.y0 + Math.sin(q * .5) * .5 * d.amp;
-      d.aL.rotation.z = -(.25 + d.amp * (1.15 + Math.sin(q) * 1.1));
-      d.aR.rotation.z = .25 + d.amp * (1.15 + Math.sin(q + 1.6) * 1.1);
-    });
-    spk.rotation.y = t * .05; spk.material.size = .06 + pulse * .04;
-  }
-  return {sc, update};
-}
-
-function view(canvas, host, place) {
-  const T = THREE;
-  const r = new T.WebGLRenderer({canvas, antialias: true, alpha: true});
-  r.setPixelRatio(Math.min(devicePixelRatio, 2));
-  const cam = new T.PerspectiveCamera(48, 1, .1, 140);
-  const v = {r, cam, vis: false, place, host, size() { const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return; r.setSize(w, h, false); cam.aspect = w / h; cam.fov = w < 600 ? 64 : 48; cam.updateProjectionMatrix(); }};
-  return v;
-}
-
-/* Cuatro ritmos: disco, cumbia, salsa y banda, una escena tras otra con el scroll */
-function dances() {
-  const T = THREE, DS = 20, sc = new T.Scene();
-  const BG = ['#16169a', '#3a1606', '#5c0a24', '#0b3443'], bgc = BG.map(c => new T.Color(c)), col = new T.Color();
-  sc.fog = new T.Fog(0x16169a, 14, 38);
-  sc.add(new T.HemisphereLight(0xfff4e0, 0x1a1a40, .65), new T.AmbientLight(0xffffff, .18));
-  const sun = new T.DirectionalLight(0xffffff, .5); sun.position.set(3, 10, 9); sc.add(sun);
-  const mats = {};
-  const M = (c, s = 30, dbl) => { const k = c + '|' + s + '|' + !!dbl; return mats[k] || (mats[k] = new T.MeshPhongMaterial({color: c, shininess: s, specular: s > 60 ? 0xffffff : 0x1a1a1a, side: dbl ? T.DoubleSide : T.FrontSide})); };
-  const BM = (c, fog = true) => { const k = 'b' + c + fog; return mats[k] || (mats[k] = new T.MeshBasicMaterial({color: c, fog})); };
-  const add = (geo, mat, x, y, z, p) => { const m = new T.Mesh(geo, mat); m.position.set(x, y, z); p.add(m); return m; };
-  const CY = (a, b, h, s = 12, open = false) => new T.CylinderGeometry(a, b, h, s, 1, open);
-  const BX = (w, h, d) => new T.BoxGeometry(w, h, d);
-  const SP = (r, a = 12, b = 10) => new T.SphereGeometry(r, a, b);
-  const tex = (w, h, draw, rx = 1, ry = 1) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new T.CanvasTexture(c); t.wrapS = t.wrapT = T.RepeatWrapping; t.repeat.set(rx, ry); return t; };
-  const TM = (t, s = 20) => new T.MeshPhongMaterial({map: t, shininess: s, side: T.DoubleSide});
-  const flat = (w, d, m, S, y) => { const f = add(new T.PlaneGeometry(w, d), m, 0, y, 0, S); f.rotation.x = -Math.PI / 2; return f; };
-  const gold = M(0xf2b632, 100, true);
-  const SK = [0xc68642, 0x8d5524, 0xe0ac69, 0xa86b3c, 0x6b3e26, 0xd9a066];
-
-  /* Piezas compartidas de cada persona */
-  const G = {leg: CY(.075, .07, .82, 8), legF: CY(.075, .15, .82, 10), torso: CY(.21, .16, .62, 14), head: SP(.15, 16, 12), neck: CY(.05, .05, .1, 8), up: BX(.085, .32, .085), fore: BX(.075, .3, .075), hand: SP(.045, 8, 6), shoeP: BX(.14, .13, .26), shoeF: BX(.11, .05, .24), bootS: CY(.075, .08, .26, 8), bootF: BX(.12, .07, .3), hair: new T.SphereGeometry(.158, 16, 10, 0, Math.PI * 2, 0, Math.PI * .55), tail: CY(.05, .02, .32, 8), afro: SP(.25, 16, 12), bun: SP(.08, 10, 8), belt: CY(.165, .165, .06, 14), buckle: BX(.1, .075, .03), scarf: new T.TorusGeometry(.085, .03, 6, 14), tip: new T.ConeGeometry(.06, .14, 4), candle: CY(.012, .012, .22, 6), flame: SP(.035, 8, 6), halo: SP(.12, 10, 8), petal: SP(.05, 8, 6)};
-  const halo = new T.MeshBasicMaterial({color: 0xffa030, transparent: true, opacity: .35, blending: T.AdditiveBlending, depthWrite: false});
-  /* Sombreros por perfil: texana (vaquero), fedora y vueltiao */
-  const HP = {texana: [[0, .2], [.1, .19], [.13, .21], [.15, .15], [.16, .04], [.17, 0], [.3, 0], [.36, .05], [.38, .09]], fedora: [[0, .15], [.1, .16], [.13, .12], [.14, .02], [.145, 0], [.25, 0], [.27, .025]], vueltiao: [[0, .17], [.11, .17], [.135, .1], [.15, 0], [.33, -.02], [.35, -.04]]};
-  const HG = {}, hatGeo = k => HG[k] || (HG[k] = new T.LatheGeometry(HP[k].map(([x, y]) => new T.Vector2(x, y)), 28));
-  /* El vueltiao: franjas negras trenzadas en círculos sobre caña flecha clara */
-  const vueltiaoM = TM(tex(8, 128, (x, w, h) => { x.fillStyle = '#efe2c0'; x.fillRect(0, 0, w, h); x.fillStyle = '#1b1410'; for (let y = 4; y < h; y += 12) x.fillRect(0, y, w, 4); }));
-  const pollera = (a, b, c) => TM(tex(8, 128, (x, w, h) => { x.fillStyle = a; x.fillRect(0, 0, w, h); x.fillStyle = b; x.fillRect(0, 70, w, 14); x.fillRect(0, 110, w, 18); x.fillStyle = c; x.fillRect(0, 88, w, 6); x.fillRect(0, 102, w, 4); }));
-  const fringe = c => TM(tex(64, 16, (x, w, h) => { x.fillStyle = c; x.fillRect(0, 0, w, h); for (let i = 0; i < w; i += 2) { x.fillStyle = i % 4 ? 'rgba(255,255,255,.3)' : 'rgba(0,0,0,.3)'; x.fillRect(i, 0, 1, h); } }, 8, 1), 80);
-  const plaid = c => TM(tex(32, 32, (x, w, h) => { x.fillStyle = c; x.fillRect(0, 0, w, h); x.fillStyle = 'rgba(0,0,30,.35)'; x.fillRect(0, 10, w, 7); x.fillRect(10, 0, 7, h); x.fillStyle = 'rgba(255,255,255,.3)'; x.fillRect(0, 25, w, 2); x.fillRect(25, 0, 2, h); }, 3, 2));
-
-  function person(o, p, x, z, ry) {
-    const g = new T.Group(); g.position.set(x, o.y || 0, z); g.rotation.y = ry || 0; p.add(g);
-    const body = new T.Group(); g.add(body);
-    const skin = M(o.skin), top = o.topM || M(o.top, o.shine || 30), leg = M(o.leg || 0x222233, o.shine || 30), shoe = M(o.shoeC || 0x1a1010, o.shoe === 'platform' ? 80 : 30);
-    const legs = [-1, 1].map(s => {
-      const q = new T.Group(); q.position.set(s * .1, .9, 0); body.add(q);
-      if (!o.long) add(o.flare ? G.legF : G.leg, o.bare ? skin : leg, 0, -.41, 0, q);
-      if (o.shoe === 'boots') { add(G.bootS, shoe, 0, -.72, 0, q); add(G.bootF, shoe, 0, -.86, .05, q); }
-      else add(o.shoe === 'platform' ? G.shoeP : G.shoeF, shoe, 0, o.shoe === 'platform' ? -.84 : -.87, .04, q);
-      return q;
-    });
-    const tor = new T.Group(); tor.position.y = .9; body.add(tor);
-    add(G.torso, top, 0, .31, 0, tor);
-    if (o.buckle) { add(G.belt, M(0x3b2314), 0, .03, 0, tor); add(G.buckle, M(0xf2c14e, 100), 0, .03, .17, tor); }
-    if (o.scarf) { add(G.scarf, M(0xd7263d), 0, .66, 0, tor).rotation.x = Math.PI / 2; add(G.tip, M(0xd7263d), 0, .56, .12, tor).rotation.x = Math.PI; }
-    const head = new T.Group(); head.position.y = .84; tor.add(head);
-    add(G.head, skin, 0, 0, 0, head); add(G.neck, skin, 0, -.15, 0, head);
-    if (o.hair) { add(G.hair, M(o.hair), 0, .012, -.012, head); if (o.tail) add(G.tail, M(o.hair), 0, -.08, -.15, head).rotation.x = .35; if (o.bun) add(G.bun, M(o.hair), 0, .05, -.15, head); }
-    if (o.afro) add(G.afro, M(o.afro), 0, .08, -.04, head);
-    if (o.flower) { add(G.petal, M(o.flower), .12, .09, .03, head); add(G.petal, M(0xffd23f), .13, .03, .08, head); add(G.petal, M(o.flower), .08, .12, .08, head); }
-    const hm = o.hat && (o.hat === 'vueltiao' ? vueltiaoM : M(o.hatC, 20, true));
-    const hat = o.hat ? add(hatGeo(o.hat), hm, 0, .085, 0, head) : null;
-    const arm = s => {
-      const sh = new T.Group(); sh.position.set(s * .27, .55, 0); tor.add(sh);
-      add(G.up, o.sleeveless ? skin : top, 0, -.16, 0, sh);
-      const el = new T.Group(); el.position.y = -.32; sh.add(el);
-      add(G.fore, o.longSleeve ? top : skin, 0, -.15, 0, el);
-      const hand = new T.Group(); hand.position.y = -.3; el.add(hand);
-      add(G.hand, skin, 0, 0, 0, hand);
-      return {sh, el, hand};
-    };
-    const aL = arm(-1), aR = arm(1);
-    let skirt = null;
-    if (o.skirt) { skirt = new T.Group(); skirt.position.y = .93; body.add(skirt); add(CY(.17, o.skirt.r, o.skirt.h, 28, true), o.skirt.m, 0, -o.skirt.h / 2, 0, skirt); }
-    if (o.candles) { [-.025, 0, .025].forEach(cx => add(G.candle, M(0xfff6e0), cx, -.12, 0, aL.hand)); add(G.flame, BM(0xffb02e), 0, -.25, 0, aL.hand); add(G.halo, halo, 0, -.27, 0, aL.hand); }
-    let h2 = null;
-    if (o.hatInHand) { h2 = add(hatGeo(o.hat), hm, 0, -.04, .08, aR.hand); h2.rotation.x = Math.PI / 2; h2.visible = false; }
-    return {g, body, tor, head, legs, aL, aR, skirt, hat, h2};
-  }
-  const arms = (r, lz, lx, le, rz, rx, re) => { r.aL.sh.rotation.set(lx, 0, lz); r.aL.el.rotation.set(le, 0, 0); r.aR.sh.rotation.set(rx, 0, rz); r.aR.el.rotation.set(re, 0, 0); };
-  const steps = (r, b, a) => { const s = Math.sin(b * Math.PI) * a; r.legs[0].rotation.x = s; r.legs[1].rotation.x = -s; };
-  const horn = (r, len) => { add(CY(.016, .016, len, 8), gold, 0, -.06, .15 + len / 2, r.head).rotation.x = Math.PI / 2; add(new T.ConeGeometry(.07, .16, 14, 1, true), gold, 0, -.06, .21 + len, r.head).rotation.x = -Math.PI / 2; };
-  const atMouth = r => arms(r, .35, -1.25, -1.4, -.35, -1.25, -1.4);
-
-  const stages = [0, 1, 2, 3].map(i => { const g = new T.Group(); g.position.x = i * DS; sc.add(g); return g; });
-  const anim = [[], [], [], []];
-
-  /* 1. Disco: acampanados, plataformas, brillo; el «point» y el «bump» */
-  {
-    const S = stages[0], o3 = new T.Object3D(), base = new T.Color(0x1d1db4), cs = [0xff4f9a, 0xffd23f, 0x9fe6ff].map(c => new T.Color(c)), tc = new T.Color(), dd = [];
-    flat(DS, 90, M(0x0c0c55), S, -.02);
-    const tl = new T.InstancedMesh(BX(.92, .1, .92), new T.MeshBasicMaterial({color: 0xffffff}), 77);
-    for (let i = 0; i < 11; i++) for (let j = 0; j < 7; j++) { o3.position.set(i - 5, 0, j - 3); o3.updateMatrix(); tl.setMatrixAt(dd.length, o3.matrix); tl.setColorAt(dd.length, base); dd.push(Math.hypot(i - 5, j - 3)); }
-    S.add(tl);
-    const ball = add(new T.IcosahedronGeometry(.85, 2), new T.MeshPhongMaterial({color: 0xe6e8ff, specular: 0xffffff, shininess: 150, flatShading: true}), 0, 4.9, -1, S);
-    add(CY(.02, .02, 3, 6), BM(0x07072e), 0, 7.8, -1, S);
-    const pl = new T.PointLight(0xff4f9a, 1.4, 18); pl.position.set(0, 4, 2); S.add(pl);
-    const solo = [
-      person({skin: SK[1], afro: 0x1a0f0a, top: 0xff4f9a, shine: 90, flare: true, leg: 0xffffff, shoe: 'platform', shoeC: 0xffffff}, S, -3.3, .4),
-      person({skin: SK[2], hair: 0x4a2c1a, tail: true, top: 0xffc83d, leg: 0xffc83d, shine: 90, flare: true, sleeveless: true, shoe: 'platform', shoeC: 0xffc83d}, S, -1.3, -1.3),
-      person({skin: SK[0], hair: 0x2b1a10, top: 0xffffff, leg: 0xffffff, longSleeve: true, flare: true, shine: 90, shoe: 'platform', shoeC: 0x111111}, S, 1.3, -1.1),
-      person({skin: SK[4], afro: 0x140b06, top: 0xc0c4d6, shine: 120, sleeveless: true, bare: true, skirt: {r: .3, h: .4, m: M(0xc0c4d6, 120, true)}, shoe: 'platform', shoeC: 0xc0c4d6}, S, 3.3, .5)
-    ];
-    const cp = [
-      person({skin: SK[3], hair: 0x1a0f0a, top: 0xff8a3d, leg: 0x6b3a1e, flare: true, longSleeve: true, shoe: 'platform', shoeC: 0x6b3a1e}, S, -.5, 2),
-      person({skin: SK[5], hair: 0x2b1a10, tail: true, top: 0x9b5de5, leg: 0x9b5de5, flare: true, shine: 90, shoe: 'platform', shoeC: 0xffffff}, S, .5, 2)
-    ];
-    anim[0].push((b, t, L) => {
-      for (let i = 0; i < dd.length; i++) { const w = b - dd[i] * .35, f = w - Math.floor(w); tl.setColorAt(i, tc.copy(base).lerp(cs[((Math.floor(w) % 3) + 3) % 3], Math.min(1, Math.exp(-f * 4) * (L.live ? .95 : .7)))); }
-      tl.instanceColor.needsUpdate = true;
-      ball.rotation.y = t * .5; pl.intensity = 1 + L.pulse;
-      solo.forEach((r, i) => {
-        const s = Math.sin(b * Math.PI / 2 + i * 1.3);
-        r.g.position.y = Math.abs(Math.sin(b * Math.PI)) * .05;
-        r.body.rotation.z = Math.sin(b * Math.PI) * .06; r.tor.rotation.y = s * .3;
-        arms(r, -.6, 0, 0, .9 + s * 1.6, -.35, 0); r.aL.el.rotation.z = 1.5;
-        steps(r, b, .15);
-      });
-      const d = Math.max(0, Math.cos(b * Math.PI)) ** 6;
-      cp[0].g.position.x = -.5 + d * .16; cp[1].g.position.x = .5 - d * .16;
-      cp.forEach((r, i) => { r.body.rotation.z = (i ? -1 : 1) * d * .22; r.g.position.y = Math.abs(Math.sin(b * Math.PI)) * .04; arms(r, -.9, -.3, -1.6, .9, -.3, -1.6); steps(r, b, .1); });
-    });
-  }
-
-  /* 2. Cumbia: pollera, velas, pañoleta roja y sombrero vueltiao; rueda alrededor de tambores y flauta */
-  {
-    const S = stages[1];
-    flat(DS, 90, M(0x2a1206), S, -.03);
-    add(new T.CircleGeometry(8, 48), M(0xb5864e), 0, 0, 0, S).rotation.x = -Math.PI / 2;
-    const dark = BM(0x1f0d05);
-    [[-7, -9, 6, .25], [-4.5, -11, 7.5, -.15], [5, -10, 6.5, -.3], [8, -8.5, 5.5, .2], [1.5, -13, 8, .1]].forEach(([x, z, h, lean]) => {
-      let px = x, py = 0;
-      for (let k = 0; k < 5; k++) { add(CY(.12 - k * .012, .14 - k * .012, h / 5 + .05, 6), dark, px, py + h / 10, z, S).rotation.z = -lean * k / 5; px += Math.sin(lean * k / 5) * h / 5; py += h / 5; }
-      for (let k = 0; k < 7; k++) { const pv = new T.Group(); pv.position.set(px, py, z); pv.rotation.y = k / 7 * Math.PI * 2; S.add(pv); const lf = add(new T.ConeGeometry(.22, 2.2, 4), dark, 1, -.3, 0, pv); lf.rotation.z = -Math.PI / 2 - .3; lf.scale.z = .25; }
-    });
-    add(SP(1.6, 24, 16), BM(0xffe9b8, false), 7, 9, -24, S);
-    const pl = new T.PointLight(0xffa040, 1.6, 16); pl.position.set(0, 2.6, 0); S.add(pl);
-    const mus = [];
-    [-.55, .55].forEach((x, i) => { const r = person({skin: SK[i ? 1 : 4], top: 0xffffff, leg: 0xf4f1e8, scarf: true, hat: 'vueltiao', shoeC: 0x3a2412}, S, x, -.2); add(CY(.2, .15, .55, 16), M(0x8a5a2b), 0, .6, .32, r.g); add(CY(.205, .205, .02, 16), M(0xf3e6c4), 0, .88, .32, r.g); mus.push(r); });
-    const gai = person({skin: SK[3], top: 0xffffff, leg: 0xf4f1e8, scarf: true, hat: 'vueltiao', shoeC: 0x3a2412}, S, 0, -.95);
-    add(CY(.016, .02, .7, 8), M(0x3a2412), 0, -.33, .3, gai.head).rotation.x = -.5;
-    const rueda = new T.Group(); S.add(rueda);
-    const pol = [pollera('#d7263d', '#ffffff', '#ffd23f'), pollera('#ffffff', '#d7263d', '#1d4ed8'), pollera('#f59e0b', '#ffffff', '#d7263d')];
-    const couples = [0, 1, 2].map(i => {
-      const a = i / 3 * Math.PI * 2 + .6, c = new T.Group(); c.position.set(Math.cos(a) * 3.3, 0, Math.sin(a) * 3.3); rueda.add(c);
-      const w = person({skin: SK[(i + 2) % 6], top: 0xffffff, sleeveless: true, long: true, skirt: {r: .62, h: .86, m: pol[i]}, hair: 0x1a0f0a, bun: true, flower: [0xff3b6b, 0xffffff, 0xff8a3d][i], candles: true, shoeC: 0xf5e6c8}, c, 0, 0);
-      const m = person({skin: SK[(i + 4) % 6], top: 0xffffff, leg: 0xf4f1e8, longSleeve: true, scarf: true, hat: 'vueltiao', hatInHand: true, shoeC: 0x3a2412}, c, 0, 0);
-      return {c, w, m, ph: i * 2.1};
-    });
-    anim[1].push((b, t, L) => {
-      rueda.rotation.y = -b * Math.PI / 40;
-      pl.intensity = 1.3 + Math.sin(t * 9) * .08 + L.pulse * .4;
-      couples.forEach(({c, w, m, ph}) => {
-        c.rotation.y = -rueda.rotation.y;
-        w.g.rotation.y = Math.sin(b * Math.PI / 8 + ph) * .8;
-        w.g.position.y = Math.abs(Math.sin(b * Math.PI)) * .015;
-        w.skirt.rotation.y = Math.sin(b * Math.PI) * .35; w.skirt.scale.set(1 + Math.sin(b * Math.PI * 2) * .05, 1, 1 + Math.sin(b * Math.PI * 2) * .05);
-        w.tor.rotation.z = Math.sin(b * Math.PI) * .05; steps(w, b, .06);
-        arms(w, -2.5 + Math.sin(b * Math.PI / 2) * .12, -.2, -.2, .75, -.15, 0);
-        const q = b * Math.PI / 4 + ph, mx2 = Math.cos(q) * .95, mz2 = Math.sin(q) * .95;
-        m.g.position.set(mx2, Math.abs(Math.sin(b * Math.PI)) * .04, mz2); m.g.rotation.y = Math.atan2(-mx2, -mz2);
-        m.tor.rotation.x = .18; steps(m, b, .35);
-        const inHand = Math.floor(b / 8 + ph) % 2 === 1;
-        m.hat.visible = !inHand; m.h2.visible = inHand;
-        arms(m, -.15, .5, -1.2, .3, inHand ? -2.2 + Math.sin(b * Math.PI) * .4 : -1.1, inHand ? -.3 : -.2);
-      });
-      mus.forEach((r, i) => { const h = Math.abs(Math.sin(b * Math.PI * (i ? 2 : 1))); arms(r, .25, -.75, -.9 + h * .6, -.25, -.75, -.9 + (1 - h) * .6); r.body.rotation.z = Math.sin(b * Math.PI) * .04; });
-      atMouth(gai); gai.tor.rotation.z = Math.sin(b * Math.PI / 2) * .08;
-    });
-  }
-
-  /* 3. Salsa: paso de 1-2-3, pausa en 4; rueda de parejas, vueltas, flecos, guayabera y fedora; congas, timbales y metales */
-  {
-    const S = stages[2];
-    flat(DS, 90, M(0x3a0d16, 25), S, 0);
-    for (let k = 0; k < 24; k++) add(BX(.44, 5.2, .2), M(k % 2 ? 0x8a0f24 : 0xa8142e), -5.06 + k * .44, 2.6, -6.6, S);
-    add(BX(10, .5, 2.8), M(0x220810), 0, .25, -5, S); add(BX(10, .06, .06), M(0xf2b632, 100), 0, .5, -3.6, S);
-    const pl = [new T.PointLight(0x40e0d0, 1, 16), new T.PointLight(0xff3355, 1.1, 16)]; pl[0].position.set(-4, 6, -1); pl[1].position.set(4, 6, -1); S.add(pl[0], pl[1]);
-    const mo = (x, i, top, hatC) => person({skin: SK[i], top: top || 0xf3ead2, leg: 0x1b1b2a, hat: 'fedora', hatC: hatC || 0x1a1a1a, shoeC: 0x111111, y: .5}, S, x, -5);
-    const cong = mo(-3, 1); add(CY(.17, .13, .75, 16), M(0xb5562b, 60), -.2, .38, .45, cong.g); add(CY(.15, .12, .7, 16), M(0x9c4422, 60), .2, .35, .5, cong.g);
-    const tim = mo(-1.4, 4); add(CY(.02, .02, 1, 6), M(0x999999, 80), 0, .5, .45, tim.g); add(CY(.2, .2, .2, 18), M(0xd8dde6, 120), -.22, 1.05, .45, tim.g); add(CY(.17, .17, .2, 18), M(0xd8dde6, 120), .22, 1.05, .45, tim.g); add(BX(.08, .14, .06), M(0x333333, 80), 0, 1.25, .4, tim.g);
-    const tp = mo(.4, 2, 0x1a1a2e, 0xf3ead2); horn(tp, .38);
-    const tb = mo(2, 0); horn(tb, .6); add(CY(.014, .014, .55, 8), gold, 0, -.18, .48, tb.head).rotation.x = Math.PI / 2;
-    const tp2 = mo(3.4, 5); horn(tp2, .38);
-    const rueda = new T.Group(); rueda.position.z = 1; S.add(rueda);
-    const couples = [0, 1, 2].map(i => {
-      const a = i / 3 * Math.PI * 2 + .5, c = new T.Group(); c.position.set(Math.cos(a) * 2.7, 0, Math.sin(a) * 2.1); rueda.add(c);
-      const dc = ['#e0233b', '#f2b632', '#1fb5b0'][i];
-      const w = person({skin: SK[(i + 1) % 6], top: parseInt(dc.slice(1), 16), shine: 80, sleeveless: true, bare: true, skirt: {r: .3, h: .42, m: fringe(dc)}, hair: 0x1a0f0a, tail: true, shoeC: 0xf2b632}, c, 0, .42, Math.PI);
-      const m = person(i === 1 ? {skin: SK[(i + 3) % 6], top: 0x1a1a2e, leg: 0x1a1a2e, longSleeve: true, hat: 'fedora', hatC: 0xf3ead2, shoeC: 0x111111} : {skin: SK[(i + 3) % 6], top: 0xf6f1e3, leg: 0x23233a, hat: 'fedora', hatC: 0x1a1a1a, shoeC: 0x111111}, c, 0, -.42, 0);
-      return {c, w, m, ph: i * 4};
-    });
-    const BASIC = [.16, .05, 0, 0, -.16, -.05, 0, 0];
-    anim[2].push((b, t, L) => {
-      rueda.rotation.y = b * Math.PI / 48;
-      couples.forEach(({c, w, m, ph}) => {
-        c.rotation.y = -rueda.rotation.y + Math.sin(b * Math.PI / 16 + ph) * .5;
-        const bb = b + ph, n = Math.floor(bb) % 8, f = bb - Math.floor(bb), e = f * f * (3 - 2 * f);
-        const dz = BASIC[n] + (BASIC[(n + 1) % 8] - BASIC[n]) * e;
-        m.g.position.z = -.42 + dz; w.g.position.z = .42 + dz;
-        const cyc = bb % 16, spin = cyc >= 8 && cyc < 11 ? (cyc - 8) / 3 : -1, sp = spin >= 0 ? spin * spin * (3 - 2 * spin) : 0, fl = spin >= 0 ? Math.sin(spin * Math.PI) : 0;
-        w.g.rotation.y = Math.PI + sp * Math.PI * 2;
-        w.skirt.scale.set(1 + fl * .7, 1 - fl * .25, 1 + fl * .7); w.skirt.rotation.y = -sp * 2;
-        [m, w].forEach(r => { r.body.rotation.z = Math.sin(bb * Math.PI) * .08; steps(r, n % 4 === 3 ? 0 : bb, .18); });
-        arms(m, -.15, spin >= 0 ? -2.6 : -.7, spin >= 0 ? 0 : -.6, .15, -.7, -.6);
-        arms(w, -.15, -.7, -.6, .15, spin >= 0 ? -2.6 : -.7, spin >= 0 ? 0 : -.6);
-      });
-      const h = Math.abs(Math.sin(b * Math.PI * 2));
-      arms(cong, -.2, -.9, -.5 + h * .5, .2, -.9, -.5 + (1 - h) * .5);
-      arms(tim, -.3, -1, -.6 + h * .4, .3, -1, -.6 + (1 - h) * .4);
-      [tp, tb, tp2].forEach((r, i) => { atMouth(r); r.tor.rotation.z = Math.sin(b * Math.PI / 2 + i) * .06; });
-      pl[0].intensity = .9 + L.pulse * .5; pl[1].intensity = .9 + L.pulse * .5;
-    });
-  }
-
-  /* 4. Banda: texana, camisa de color o a cuadros, cinto y botas; pareja muy cerca, brinquitos, giros y una quebrada; papel picado y banda sinaloense */
-  {
-    const S = stages[3];
-    const wood = tex(64, 256, (x, w, h) => { for (let i = 0; i < 4; i++) { x.fillStyle = i % 2 ? '#6b3f20' : '#86552e'; x.fillRect(i * 16, 0, 16, h); x.fillStyle = '#3d2210'; x.fillRect(i * 16 + 15, 0, 1, h); x.fillRect(i * 16, (i * 97) % h, 16, 1); } }, 7, 22);
-    flat(DS, 90, new T.MeshPhongMaterial({map: wood, shininess: 40}), S, 0);
-    add(BX(10, .5, 2.8), M(0x4a2a14), 0, .25, -5, S);
-    const pic = tex(64, 80, (x, w, h) => { x.fillStyle = '#fff'; x.fillRect(0, 0, w, h); x.globalCompositeOperation = 'destination-out'; for (let yy = 14; yy < 66; yy += 16) for (let xx = 8 + (yy / 16 % 2) * 8; xx < w - 4; xx += 16) { x.beginPath(); x.moveTo(xx, yy - 5); x.lineTo(xx + 5, yy); x.lineTo(xx, yy + 5); x.lineTo(xx - 5, yy); x.fill(); } for (let xx = 0; xx < w; xx += 8) { x.beginPath(); x.moveTo(xx, h); x.lineTo(xx + 4, h - 7); x.lineTo(xx + 8, h); x.fill(); } });
-    const pg = new T.PlaneGeometry(.5, .62); pg.translate(0, -.31, 0);
-    const pcs = [0xff4f9a, 0xffd23f, 0x22c55e, 0x3b82f6, 0xff8a3d, 0xa855f7].map(c => new T.Color(c));
-    const NF = 16, rows = [-2.4, -.6, 1.2, 3], flags = new T.InstancedMesh(pg, new T.MeshBasicMaterial({map: pic, alphaTest: .5, side: T.DoubleSide}), NF * rows.length), fo = new T.Object3D();
-    rows.forEach((z, ri) => { add(BX(13, .012, .012), M(0xffffff), 0, 4.75, z, S); for (let k = 0; k < NF; k++) flags.setColorAt(ri * NF + k, pcs[(k + ri) % 6]); });
-    S.add(flags);
-    const sway = t => { rows.forEach((z, ri) => { for (let k = 0; k < NF; k++) { fo.position.set(-6 + k * .8, 4.75, z); fo.rotation.set(Math.sin(t * 2 + k * .7 + ri) * .3, 0, 0); fo.updateMatrix(); flags.setMatrixAt(ri * NF + k, fo.matrix); } }); flags.instanceMatrix.needsUpdate = true; };
-    sway(0);
-    const pl = new T.PointLight(0xffc070, 1.3, 18); pl.position.set(0, 4, 3); S.add(pl);
-    const bm = (x, i) => person({skin: SK[i], top: 0x7a1530, longSleeve: true, leg: 0x111111, hat: 'texana', hatC: 0x111111, shoe: 'boots', shoeC: 0x2a1a10, buckle: true, y: .5}, S, x, -5);
-    const tuba = bm(-3.2, 1);
-    add(new T.LatheGeometry([[.04, 0], [.06, .3], [.1, .48], [.2, .6], [.3, .66]].map(([a, c]) => new T.Vector2(a, c)), 24), gold, -.2, .55, -.05, tuba.tor).rotation.x = .25;
-    add(new T.TorusGeometry(.2, .045, 8, 22), gold, 0, .3, .12, tuba.tor);
-    const tam = bm(-1.7, 4);
-    add(CY(.36, .36, .3, 22), M(0xb91c1c), 0, 1.0, .5, tam.g).rotation.z = Math.PI / 2;
-    [-.16, .16].forEach(x => add(CY(.365, .365, .02, 22), M(0xf1e7cf), x, 1.0, .5, tam.g).rotation.z = Math.PI / 2);
-    add(CY(.18, .18, .012, 20), gold, 0, 1.39, .5, tam.g);
-    const cl = bm(-.2, 2); add(CY(.016, .026, .6, 8), M(0x111111, 60), 0, -.32, .29, cl.head).rotation.x = -.5;
-    const tp = bm(1.3, 0); horn(tp, .38);
-    const tb = bm(2.8, 5); horn(tb, .62); add(CY(.014, .014, .6, 8), gold, 0, -.18, .5, tb.head).rotation.x = Math.PI / 2;
-    const shirts = [M(0xd7263d), plaid('#2563eb'), M(0xf5c518)], hatsC = [0xf0e2c0, 0x2a1a10, 0x8b5a2b];
-    const wo = [{top: 0xff4f9a, leg: 0x2b4c7e, hat: 'texana', hatC: 0xffffff}, {top: 0x19b5a5, sleeveless: true, bare: true, skirt: {r: .38, h: .55, m: M(0x19b5a5, 30, true)}}, {top: 0xffffff, leg: 0x2b4c7e}];
-    const pairs = [[-3, .8], [0, 2], [3, .8]].map(([x, z], i) => {
-      const c = new T.Group(); c.position.set(x, 0, z); S.add(c);
-      const m = person({skin: SK[(i + 1) % 6], topM: shirts[i], longSleeve: true, leg: 0x2b4c7e, hat: 'texana', hatC: hatsC[i], shoe: 'boots', shoeC: 0x6b3a1e, buckle: true}, c, 0, -.2);
-      const w = person(Object.assign({skin: SK[(i + 3) % 6], hair: 0x1a0f0a, tail: true, shoe: 'boots', shoeC: 0x8b4a22}, wo[i]), c, 0, .2, Math.PI);
-      return {c, m, w, ph: i * 5};
-    });
-    anim[3].push((b, t, L) => {
-      sway(t);
-      pairs.forEach(({c, m, w, ph}) => {
-        const bb = b + ph, cyc = bb % 16, dip = cyc >= 12 ? Math.sin((cyc - 12) / 4 * Math.PI) : 0, hop = Math.abs(Math.sin(bb * Math.PI)) * .08 * (1 - dip);
-        c.rotation.y = -bb * Math.PI / 4 * (1 - dip * .8);
-        m.g.position.y = hop; w.g.position.y = hop;
-        m.g.rotation.set(dip * .3, 0, 0); w.g.rotation.set(dip * .75, Math.PI, 0);
-        [m, w].forEach(r => steps(r, bb, .3));
-        arms(m, -1.1, -.6, -.7, .25, -.9, -1.3);
-        arms(w, .25, -1.4, -.5, 1.1, -.6, -.7);
-      });
-      [tuba, cl].forEach(r => { r.g.position.y = .5 + Math.abs(Math.sin(b * Math.PI)) * .03; });
-      arms(tuba, .3, -.9, -1.2, -.3, -.9, -1.2); tuba.tor.rotation.z = Math.sin(b * Math.PI / 2) * .06;
-      const h = Math.abs(Math.sin(b * Math.PI));
-      arms(tam, -.4, -1.1 + h * .5, -.6, .4, -.9, -.8);
-      arms(cl, .3, -.9, -1.1, -.3, -.9, -1.1);
-      [tp, tb].forEach((r, i) => { atMouth(r); r.tor.rotation.z = Math.sin(b * Math.PI / 2 + i) * .06; });
-      pl.intensity = 1.1 + L.pulse * .5;
-    });
-  }
-
-  const st = {p: 0, k: 0};
-  let e = 0;
-  return {
-    sc, st, BG,
-    update(now) {
-      const t = now / 1000, b = beatAt(t), L = levels(now, b);
-      stages.forEach((g, i) => { if (g.visible) anim[i].forEach(f => f(b, t, L)); });
-    },
-    place(cam, r) {
-      st.k += (st.p - st.k) * .08;
-      const u = Math.min(2.9999, st.k * 3), seg = Math.floor(u), f = Math.min(1, Math.max(0, (u - seg - .2) / .6)), s = f * f * (3 - 2 * f), lift = Math.sin(Math.PI * s);
-      e = seg + s;
-      const X = e * DS;
-      const dist = Math.min(15, 9.4 * Math.max(1, 1.35 / cam.aspect));
-      cam.position.set(X + mx * .6, 3.1 - my * .3 + lift * 1.6 + (dist - 9.4) * .25, dist + lift * 2.5);
-      cam.lookAt(X, 1.5, 0);
-      col.copy(bgc[seg]).lerp(bgc[Math.min(3, seg + 1)], s);
-      sc.fog.color.copy(col); r.setClearColor(col, 1);
-      stages.forEach((g, i) => { g.visible = Math.abs(i - e) < .999; });
-      return Math.round(e);
-    }
-  };
-}
-
-const fig = $('fig');
-try {
-  if (!window.THREE) throw 0;
-  const W = world(), T = THREE;
-  const hero = view($('scene'), fig, (cam, t) => {
-    const p = Math.min(1, Math.max(0, scrollY / (fig.offsetTop + fig.offsetHeight)));
-    hero.cx += (mx * 1.6 - hero.cx) * .05; hero.cy += (-my * .6 - hero.cy) * .05;
-    cam.position.set(hero.cx, 3.6 + hero.cy + p * 1.8, 10.5 - p * 4);
-    cam.lookAt(0, 1.7 + p * .9, -1);
-  });
-  hero.cx = 0; hero.cy = 0;
-  const V = (x, y, z) => new T.Vector3(x, y, z);
-  const pathP = new T.CatmullRomCurve3([V(0, 3.6, 10.5), V(5.5, 3.3, 8), V(9.2, 2.4, 3.8), V(0, 7.5, 7.5), V(-10.5, 2.8, 1.8)]);
-  const pathL = new T.CatmullRomCurve3([V(0, 1.7, -1), V(8, 1.7, 0), V(15.5, 2.1, -.6), V(0, 1, -2), V(-30, 4, -2)]);
-  const tour = {p: 0, k: 0};
-  const steps = [...document.querySelectorAll('#recorrido .step')];
-  const look = new T.Vector3();
-  const tv = view($('tourcv'), document.querySelector('#recorrido .stick'), cam => {
-    tour.k += (tour.p - tour.k) * .08;
-    const u = Math.min(1.9999, tour.k * 2), seg = Math.floor(u), f = Math.min(1, Math.max(0, (u - seg - .2) / .6));
-    const e = (seg + f * f * (3 - 2 * f)) / 2;
-    cam.position.copy(pathP.getPoint(e)); cam.position.x += mx * .4; cam.position.y -= my * .25;
-    cam.lookAt(pathL.getPoint(e, look));
-  });
-  const cap = $('cap'); let capA = -1;
-  const setP = p => { tour.p = p; const a = p < .3 ? 0 : p < .7 ? 1 : 2; steps.forEach((s, i) => s.classList.toggle('on', i === a)); if (a !== capA) { capA = a; cap.replaceChildren(...[...steps[a].children].map(n => n.cloneNode(true))); } };
-  setP(0);
-  if (window.gsap && window.ScrollTrigger) {
-    gsap.registerPlugin(ScrollTrigger);
-    ScrollTrigger.create({trigger: '#recorrido', start: 'top top', end: 'bottom bottom', scrub: true, onUpdate: st => setP(st.progress)});
+/* Bailarines: figuras planas; cada brazo gira desde el hombro */
+const SK = ['#7A4A32', '#5C3423', '#9A6340', '#6B3D2A'];
+const dancers = [];
+function person(g, o) {
+  const p = el('g', {}, g);
+  if (o.skirt) {
+    el('path', {d: `M-18 -128 C -30 -100 -${o.skirt} -60 -${o.skirt + 6} -40 Q 0 -26 ${o.skirt + 6} -40 C ${o.skirt} -60 30 -100 18 -128Z`, fill: o.dress}, p);
+    if (o.band) el('path', {d: `M-${o.skirt - 2} -58 Q 0 -44 ${o.skirt - 2} -58 L ${o.skirt + 6} -40 Q 0 -26 -${o.skirt + 6} -40Z`, fill: o.band}, p);
+    [-9, 9].forEach(x => el('line', {x1: x, y1: -40, x2: x * 1.3, y2: -6, stroke: o.skin, 'stroke-width': 11, 'stroke-linecap': 'round'}, p));
   } else {
-    const sec = $('recorrido');
-    addEventListener('scroll', () => { const r = sec.getBoundingClientRect(); setP(Math.min(1, Math.max(0, -r.top / (r.height - innerHeight)))); }, {passive: true});
+    [-10, 10].forEach(x => el('line', {x1: x, y1: -122, x2: x * 1.35, y2: -8, stroke: o.pants, 'stroke-width': 16, 'stroke-linecap': 'round'}, p));
   }
-  tv.cam.layers.enable(1);
-  if (RM) tour.k = tour.p;
-  const D = dances(), dsec = $('ritmos'), dsteps = [...dsec.querySelectorAll('.step')], dcap = $('dcap');
-  let dA = 0;
-  dcap.replaceChildren(...[...dsteps[0].children].map(n => n.cloneNode(true)));
-  const dv = view($('dancecv'), $('dstick'), (cam, now) => {
-    if (RM) D.st.k = D.st.p;
-    D.update(now);
-    const a = D.place(cam, dv.r);
-    if (a !== dA) { dA = a; dsteps.forEach((s, i) => s.classList.toggle('on', i === a)); dcap.replaceChildren(...[...dsteps[a].children].map(n => n.cloneNode(true))); dsec.style.setProperty('--dbg', D.BG[a]); }
-  });
-  dv.scene = D.sc;
-  if (window.gsap && window.ScrollTrigger) ScrollTrigger.create({trigger: '#ritmos', start: 'top top', end: 'bottom bottom', scrub: true, onUpdate: st => { D.st.p = st.progress; }});
-  else addEventListener('scroll', () => { const r = dsec.getBoundingClientRect(); D.st.p = Math.min(1, Math.max(0, -r.top / (r.height - innerHeight))); }, {passive: true});
-  const views = [hero, tv, dv];
-  const t3 = $('t3d');
-  let tx = 0, ty = 0, running = false;
-  function frame(now) {
-    if (hero.vis || tv.vis) W.update(now);
-    for (const v of views) if (v.vis) { v.place(v.cam, now); v.r.render(v.scene || W.sc, v.cam); }
-    if (hero.vis && !RM) {
-      tx += (mx - tx) * .06; ty += (my - ty) * .06;
-      t3.style.setProperty('--ry', (tx * 14).toFixed(2) + 'deg'); t3.style.setProperty('--rx', (-ty * 10).toFixed(2) + 'deg');
-      t3.style.setProperty('--sx', (50 + tx * 45 + Math.sin(now / 1800) * 8).toFixed(1) + '%');
+  el('path', {d: 'M-25 -186 Q 0 -194 25 -186 L 19 -122 L -19 -122Z', fill: o.top}, p);
+  const arms = [-1, 1].map(s => { const a = el('g', {}, p); el('line', {x1: 24 * s, y1: -182, x2: 24 * s, y2: -112, stroke: o.sleeve || o.skin, 'stroke-width': 12, 'stroke-linecap': 'round'}, a); return a; });
+  el('circle', {cx: 0, cy: -208, r: 17, fill: o.skin}, p);
+  if (o.hair) el('path', {d: 'M-17 -210 A 17 17 0 0 1 17 -210 Q 0 -218 -17 -210Z', fill: o.hair}, p);
+  if (o.bun) el('circle', {cx: 0, cy: -228, r: 9, fill: o.hair}, p);
+  if (o.flower) el('circle', {cx: 13, cy: -222, r: 6, fill: o.flower}, p);
+  if (o.hat) { el('path', {d: 'M-15 -222 Q -14 -244 0 -242 Q 14 -244 15 -222Z', fill: o.hat}, p); el('ellipse', {cx: 0, cy: -222, rx: 36, ry: 7, fill: o.hat}, p); }
+  return {p, aL: arms[0], aR: arms[1]};
+}
+const dg = $('dancers');
+function group(x, kind, people) {
+  const g = el('g', {class: 'dancer'}, dg), at = el('g', {transform: `translate(${x} 968)`}, g), inner = el('g', {}, at);
+  const ps = people.map(([dx, o]) => { const r = person(inner, o); r.dx = dx; r.p.setAttribute('transform', `translate(${dx} 0)`); return r; });
+  dancers.push({g, inner, x, kind, ps, ph: dancers.length * 1.7});
+}
+group(800, 'spin', [[0, {skin: SK[0], dress: '#F2336B', band: '#FFB31A', skirt: 62, top: '#FFF4E0', hair: '#1E0F14', bun: true, flower: '#FFB31A'}]]);
+group(640, 'banda', [[-26, {skin: SK[1], top: '#FFB31A', sleeve: '#FFB31A', pants: '#3D4BA8', hat: '#FFF4E0'}], [26, {skin: SK[2], dress: '#FFF4E0', skirt: 34, top: '#22B5A8', hair: '#1E0F14'}]]);
+group(965, 'salsa', [[-30, {skin: SK[3], top: '#FFF4E0', sleeve: '#FFF4E0', pants: '#0A0930', hat: '#0A0930'}], [30, {skin: SK[0], dress: '#FFB31A', skirt: 40, top: '#FFB31A', hair: '#1E0F14'}]]);
+group(420, 'point', [[0, {skin: SK[2], top: '#22B5A8', sleeve: '#22B5A8', pants: '#FFF4E0', hair: '#1E0F14'}]]);
+group(1185, 'arms', [[0, {skin: SK[1], dress: '#22B5A8', skirt: 38, top: '#F2336B', hair: '#1E0F14', hat: '#FFF4E0'}]]);
+
+const rot = (g, a, s) => g.setAttribute('transform', `rotate(${a.toFixed(1)} ${24 * s} -182)`);
+function pose(t) {
+  const b = t * 2;
+  dancers.forEach(d => {
+    const q = b * Math.PI + d.ph, bob = Math.abs(Math.sin(q)) * 7;
+    if (d.kind === 'spin') {
+      const sx = Math.cos(b * Math.PI / 4 + d.ph);
+      d.inner.setAttribute('transform', `translate(0 ${-bob}) scale(${(Math.sign(sx) * Math.max(.22, Math.abs(sx))).toFixed(3)} 1)`);
+      rot(d.ps[0].aL, 150 + Math.sin(q) * 14, -1); rot(d.ps[0].aR, -55 - Math.sin(q) * 10, 1);
+    } else if (d.kind === 'banda') {
+      d.inner.setAttribute('transform', `translate(${(Math.sin(q / 2) * 14).toFixed(1)} ${-bob}) rotate(${(Math.sin(q / 2) * 3).toFixed(1)})`);
+      rot(d.ps[0].aL, 40, -1); rot(d.ps[0].aR, -78, 1); rot(d.ps[1].aL, 78, -1); rot(d.ps[1].aR, -40, 1);
+    } else if (d.kind === 'salsa') {
+      d.inner.setAttribute('transform', `translate(0 ${-bob * .6})`);
+      const m = d.ps[0], w = d.ps[1], sx = Math.cos(b * Math.PI / 3 + d.ph);
+      w.p.setAttribute('transform', `translate(${w.dx} 0) scale(${(Math.sign(sx) * Math.max(.22, Math.abs(sx))).toFixed(3)} 1)`);
+      rot(m.aR, -165 + Math.sin(q) * 8, 1); rot(m.aL, 30, -1); rot(w.aL, 160, -1); rot(w.aR, -30, 1);
+    } else if (d.kind === 'point') {
+      const up = Math.sin(b * Math.PI / 2) > 0;
+      d.inner.setAttribute('transform', `translate(0 ${-bob}) rotate(${(Math.sin(q) * 3).toFixed(1)})`);
+      rot(d.ps[0].aR, up ? -150 : 30, 1); rot(d.ps[0].aL, 35, -1);
+    } else {
+      d.inner.setAttribute('transform', `translate(0 ${-bob})`);
+      rot(d.ps[0].aL, 140 + Math.sin(q) * 25, -1); rot(d.ps[0].aR, -140 - Math.sin(q + 1) * 25, 1);
     }
-  }
-  function tick(now) { if (!running) return; frame(now); requestAnimationFrame(tick); }
-  function setRun() {
-    const want = !RM && !document.hidden && views.some(v => v.vis);
-    if (want && !running) { running = true; requestAnimationFrame(tick); } else if (!want) running = false;
-  }
-  views.forEach(v => {
-    const ro = new ResizeObserver(() => { v.size(); if (!running && v.vis) { if (RM) tour.k = tour.p; frame(RM ? 2400 : performance.now()); } });
-    ro.observe(v.host);
-    const io = new IntersectionObserver(es => { v.vis = es[0].isIntersecting; setRun(); if (RM && v.vis) { tour.k = tour.p; frame(2400); } });
-    io.observe(v.host);
   });
-  if (RM) addEventListener('scroll', () => { if (tv.vis || dv.vis) { tour.k = tour.p; frame(2400); } }, {passive: true});
-  document.addEventListener('visibilitychange', setRun);
-} catch (e) {
-  console.error(e);
-  fig.classList.add('nogl'); document.querySelectorAll('.stick').forEach(s => s.classList.add('nogl'));
+}
+
+/* Lugar: boleto, botones y QR */
+const mapsUrl = LUGAR.maps;
+$('go').href = mapsUrl;
+if (LUGAR.nombre) { $('place').textContent = LUGAR.nombre; $('place').hidden = false; }
+if (LUGAR.direccion) { $('addr').textContent = LUGAR.direccion; $('addr').hidden = false; }
+else $('copy').textContent = 'Copiar enlace';
+$('copy').addEventListener('click', async () => {
+  const txt = LUGAR.direccion ? `${LUGAR.nombre ? LUGAR.nombre + ', ' : ''}${LUGAR.direccion}` : mapsUrl;
+  try { await navigator.clipboard.writeText(txt); $('status').textContent = LUGAR.direccion ? 'Dirección copiada.' : 'Enlace copiado.'; }
+  catch (e) { $('status').textContent = 'No se pudo copiar. Cópialo a mano: ' + txt; }
+});
+try { new QRCode($('qr'), {text: mapsUrl, width: 148, height: 148, colorDark: '#17124A', colorLight: '#FFF4E0', correctLevel: QRCode.CorrectLevel.M}); }
+catch (e) { document.querySelector('.t-stub').hidden = true; }
+
+/* Movimiento */
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let live = false;
+const loop = now => { if (!live) return; pose(now / 1000); requestAnimationFrame(loop); };
+const seen = new IntersectionObserver(es => { const v = es[0].isIntersecting && !RM; if (v && !live) { live = true; requestAnimationFrame(loop); } else if (!v) live = false; });
+seen.observe($('escena'));
+pose(1.3);
+
+if (window.gsap && window.ScrollTrigger) {
+  gsap.registerPlugin(ScrollTrigger);
+  gsap.set('#titulo', {xPercent: -50, yPercent: -50, x: 0, y: 0});
+  const NIGHT = {s1: '#0E1048', s2: '#2B2C8F', hills: '#1C1B6B', bld: '#14134A', floor: '#120F45', rail: '#3A3590'};
+  const lit = {color: '#FFE3A0', textShadow: '0 0 18px rgba(255,179,26,.9), 0 0 54px rgba(242,51,107,.55)'};
+  const mm = gsap.matchMedia();
+
+  mm.add('(prefers-reduced-motion: no-preference)', () => {
+    const lenis = window.Lenis ? new Lenis() : null;
+    const tick = t => lenis.raf(t * 1000);
+    if (lenis) { lenis.on('scroll', ScrollTrigger.update); gsap.ticker.add(tick); gsap.ticker.lagSmoothing(0); }
+    gsap.set('.dancer', {y: 480});
+    gsap.set('#lights', {y: -340});
+    gsap.set('#moon', {y: 520});
+    gsap.set('#titulo', {color: '#17124A', textShadow: '0 0 0px rgba(255,179,26,0), 0 0 0px rgba(242,51,107,0)'});
+    const narrow = () => innerWidth < 760;
+    const tl = gsap.timeline({defaults: {ease: 'none'}, scrollTrigger: {trigger: '#escena', start: 'top top', end: () => '+=' + innerHeight * (narrow() ? 2.4 : 3.2), scrub: 1, pin: '.stage', anticipatePin: 1, invalidateOnRefresh: true}});
+    tl.to('.cue', {opacity: 0, duration: .4}, 0)
+      /* Capas a distintas velocidades: el fondo apenas se mueve, el frente más */
+      .to('#back', {y: -30, duration: 10}, 0)
+      .to('#mid', {y: -70, duration: 10}, 0)
+      .to('#leafL', {x: -220, y: 90, duration: 10}, 0)
+      .to('#leafR', {x: 220, y: 90, duration: 10}, 0)
+      /* El sol se pone y el título se hunde con él */
+      .to('#sun', {y: 520, duration: 4.5}, .3)
+      .to('#titulo', {y: () => innerHeight * .2, scale: .9, duration: 3}, .3)
+      .to('#s1', {attr: {'stop-color': NIGHT.s1}, duration: 3.5}, 1.5)
+      .to('#s2', {attr: {'stop-color': NIGHT.s2}, duration: 3.5}, 1.5)
+      .to('#hills', {attr: {fill: NIGHT.hills}, duration: 3.5}, 1.5)
+      .to('.bld', {attr: {fill: NIGHT.bld}, duration: 3.5}, 1.5)
+      .to('#floor', {attr: {fill: NIGHT.floor}, duration: 3.5}, 1.5)
+      .to('#rail', {attr: {fill: NIGHT.rail}, duration: 3.5}, 1.5)
+      .to('#stars', {opacity: 1, duration: 2.5}, 3.5)
+      .to('#moon', {y: 0, duration: 3.5}, 3)
+      .to('.win', {opacity: .9, duration: .5, stagger: {each: .012, from: 'random'}}, 4.2)
+      /* Bajan las guirnaldas y se encienden */
+      .to('#lights', {y: 0, duration: 2.2, ease: 'power2.out'}, 4.8)
+      .to('.bulb', {attr: {fill: '#FFD36B'}, duration: .25, stagger: .05}, 6.4)
+      .to('.glow', {opacity: .4, duration: .25, stagger: .05}, 6.4)
+      /* El título vuelve arriba convertido en letrero */
+      .to('#titulo', {y: () => narrow() ? innerHeight * .05 : 0, scale: () => narrow() ? .6 : .55, duration: 2.2, ease: 'power1.inOut'}, 4.6)
+      .to('#titulo', Object.assign({duration: .9}, lit), 6.2)
+      /* Suben los bailarines */
+      .to('.dancer', {y: 0, duration: 1.8, stagger: .22, ease: 'power2.out'}, 6.6)
+      .to({}, {duration: 1.4});
+    /* Llegada del boleto: el pin cae con peso, el papel se asienta */
+    gsap.from('#ticket', {y: 70, rotation: -3, opacity: 0, duration: .8, ease: 'back.out(1.4)', scrollTrigger: {trigger: '#lugar', start: 'top 70%', once: true}});
+    gsap.from('#pinBody', {y: -220, duration: .9, delay: .25, ease: 'bounce.out', scrollTrigger: {trigger: '#lugar', start: 'top 70%', once: true}});
+    return () => { if (lenis) { gsap.ticker.remove(tick); lenis.destroy(); } };
+  });
+
+  mm.add('(prefers-reduced-motion: reduce)', () => {
+    gsap.set('#s1', {attr: {'stop-color': NIGHT.s1}}); gsap.set('#s2', {attr: {'stop-color': NIGHT.s2}});
+    gsap.set('#hills', {attr: {fill: NIGHT.hills}}); gsap.set('.bld', {attr: {fill: NIGHT.bld}});
+    gsap.set('#floor', {attr: {fill: NIGHT.floor}}); gsap.set('#rail', {attr: {fill: NIGHT.rail}});
+    gsap.set('#sun', {opacity: 0}); gsap.set('#stars', {opacity: 1}); gsap.set('.win', {opacity: .9});
+    gsap.set('.bulb', {attr: {fill: '#FFD36B'}}); gsap.set('.glow', {opacity: .4});
+    gsap.set('#titulo', Object.assign({y: innerWidth < 760 ? innerHeight * .05 : 0, scale: innerWidth < 760 ? .6 : .55}, lit));
+  });
 }
 }
 </script>
