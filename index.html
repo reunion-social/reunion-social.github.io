@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Reunión social</title>
-<meta name="claude:search" content="Invitación web a una reunión social. Empieza con el título enorme sobre un atardecer rosa; al hacer scroll, con efecto parallax por capas, el sol se pone, se encienden las ventanas y el título se vuelve un letrero luminoso; después un carrusel cambia entre gente bailando disco, banda, cumbia y salsa, cada ritmo con sus luces y su vestuario. Termina con la ubicación, el Salón Sermon, en forma de boleto de entrada con una ilustración del salón, un pin animado, botón a Google Maps y código QR para abrir la ruta en el celular.">
+<meta name="claude:search" content="Invitación web a una reunión social. Empieza con el título enorme sobre un atardecer rosa; al hacer scroll, con efecto parallax por capas, el sol se pone, se encienden las ventanas y el título se vuelve un letrero luminoso; después un carrusel cambia entre gente bailando disco, banda, cumbia sonidera y salsa, cada ritmo con sus luces y su vestuario. Termina con la ubicación, el Salón Sermon, en forma de boleto de entrada con una ilustración del salón, un pin animado, botón a Google Maps y código QR para abrir la ruta en el celular.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,600..900,0..100,0..1&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE occasion: an invitation that feels like the evening itself, warm then electric
    IDEA dusk turning into party night on a rooftop; the title sets like the sun and comes back lit as the venue's sign
-   PICTURE layered SVG scene: sky, sun, moon, hills, city, terrace where four dance crews (disco, banda, cumbia, salsa) rotate like a carousel, each with its own lights; leaves in front
+   PICTURE layered SVG scene: sky, sun, moon, hills, city, terrace where four dance crews (disco, banda, cumbia sonidera, salsa) rotate like a carousel, each with its own lights; leaves in front
    COLOUR rosa mexicano #F2336B, cempasúchil #FFB31A, añil #17124A, noche #120F45, crema #FFF4E0
    TYPE Fraunces 900 soft and wonky for the title, Instrument Sans for the few words
    LAYOUT one pinned full-bleed stage (title alone), then one ticket centred on the night ground */
@@ -104,8 +104,8 @@ h2{font-family:Fraunces,Georgia,serif;font-weight:900;font-variation-settings:"S
       <g id="leafR" fill="#0A0930"></g>
     </svg>
     <div class="ritmo" id="ritmo">
-      <p class="genres" aria-live="polite"><span>Disco</span><span>Banda</span><span>Cumbia</span><span>Salsa</span></p>
-      <div class="dots" role="group" aria-label="Elegir ritmo"><button type="button" aria-label="Disco"></button><button type="button" aria-label="Banda"></button><button type="button" aria-label="Cumbia"></button><button type="button" aria-label="Salsa"></button></div>
+      <p class="genres" aria-live="polite"><span>Disco</span><span>Banda</span><span>Cumbia sonidera</span><span>Salsa</span></p>
+      <div class="dots" role="group" aria-label="Elegir ritmo"><button type="button" aria-label="Disco"></button><button type="button" aria-label="Banda"></button><button type="button" aria-label="Cumbia sonidera"></button><button type="button" aria-label="Salsa"></button></div>
     </div>
     <div class="cue" aria-hidden="true"></div>
   </div>
@@ -232,11 +232,13 @@ function person(parent, o) {
   feet.forEach(([fx, fy], i) => {
     const s = i ? 1 : -1, c = o.shoeC || '#1A1626';
     if (o.shoes === 'boot') el('path', {d: `M${fx - 8} ${fy - 20} L${fx + 8} ${fy - 20} L${fx + 8} ${fy + 2} L${fx + s * 17} ${fy + 4} L${fx + s * 17} ${fy + 9} L${fx - s * 9} ${fy + 9}Z`, fill: c}, p);
+    else if (o.shoes === 'sneaker') { el('path', {d: `M${fx - 9} ${fy - 4} L${fx + 7} ${fy - 4} Q ${fx + s * 18} ${fy} ${fx + s * 17} ${fy + 9} L${fx - s * 10} ${fy + 9}Z`, fill: '#FFFFFF'}, p); el('rect', {x: fx - 10, y: fy + 6, width: 20, height: 3, fill: c}, p); }
     else if (o.shoes === 'platform') el('rect', {x: fx - 11, y: fy - 2, width: 22, height: 13, rx: 2, fill: c}, p);
     else el('ellipse', {cx: fx + s * 3, cy: fy + 4, rx: 10, ry: 5, fill: c}, p);
   });
   if (skirt) p.appendChild(skirt);
   el('path', {d: 'M-25 -186 Q 0 -194 25 -186 L 19 -122 L -19 -122Z', fill: o.top}, p);
+  if (o.stripe) { el('path', {d: 'M-24 -170 L24 -170 L23 -156 L-23 -156Z', fill: o.stripe}, p); if (o.num) el('text', {x: 0, y: -132, 'text-anchor': 'middle', 'font-family': 'Instrument Sans, sans-serif', 'font-weight': 700, 'font-size': 20, fill: o.stripe}, p).textContent = o.num; }
   if (o.plaid) {
     for (let x = -15; x <= 15; x += 10) el('line', {x1: x, y1: -188, x2: x * .8, y2: -123, stroke: o.plaid, 'stroke-width': 3, opacity: .6}, p);
     for (let y = -176; y < -124; y += 14) { const h = 25 - (y + 186) * 6 / 64; el('line', {x1: -h, y1: y, x2: h, y2: y, stroke: o.plaid, 'stroke-width': 3, opacity: .6}, p); }
@@ -251,6 +253,7 @@ function person(parent, o) {
     const a = G({}, p);
     el('line', {x1: 24 * s, y1: -182, x2: 24 * s, y2: -114, stroke: sk, 'stroke-width': 11, 'stroke-linecap': 'round'}, a);
     if (o.sleeve) el('line', {x1: 24 * s, y1: -182, x2: 24 * s, y2: o.shortSleeve ? -160 : -124, stroke: o.sleeve, 'stroke-width': 13, 'stroke-linecap': 'round'}, a);
+    if (o.mic === s) { el('rect', {x: 24 * s - 4, y: -112, width: 8, height: 22, rx: 3, fill: '#1A1626'}, a); el('circle', {cx: 24 * s, cy: -86, r: 7, fill: '#9AA3BC'}, a); }
     if (o.candle === s) {
       el('rect', {x: 24 * s - 3, y: -110, width: 6, height: 24, rx: 1, fill: '#FFF4E0'}, a);
       el('circle', {cx: 24 * s, cy: -78, r: 18, fill: '#FFB31A', opacity: .25}, a);
@@ -261,6 +264,8 @@ function person(parent, o) {
   el('circle', {cx: 0, cy: -208, r: 17, fill: sk}, p);
   if (o.hair && o.hair !== 'afro') el('path', {d: 'M-17 -210 A 17 17 0 0 1 17 -210 Q 0 -218 -17 -210Z', fill: o.hc}, p);
   if (o.hair === 'bun') el('circle', {cx: 0, cy: -229, r: 9, fill: o.hc}, p);
+  if (o.hair === 'pony') el('path', {d: 'M14 -222 Q 34 -214 30 -180 Q 24 -200 12 -210Z', fill: o.hc}, p);
+  if (o.hoops) [-1, 1].forEach(s => el('circle', {cx: s * 17, cy: -200, r: 5, fill: 'none', stroke: '#FFD23F', 'stroke-width': 2}, p));
   (o.flowers || []).forEach((c, i) => el('circle', {cx: i ? -13 : 13, cy: i ? -224 : -222, r: i ? 5 : 6.5, fill: c}, p));
   const hc = o.hatC;
   if (o.hat === 'texana') {
@@ -271,19 +276,23 @@ function person(parent, o) {
     el('path', {d: 'M-14 -223 L-12 -243 Q 0 -237 12 -243 L14 -223Z', fill: hc}, p);
     el('rect', {x: -14, y: -230, width: 28, height: 5, fill: '#B3122F'}, p);
     el('ellipse', {cx: 0, cy: -223, rx: 25, ry: 5, fill: hc}, p);
+  } else if (o.hat === 'cap') {
+    el('path', {d: 'M-18 -214 Q -18 -234 0 -234 Q 18 -234 18 -214Z', fill: hc}, p);
+    el('path', {d: o.back ? 'M-18 -216 L-34 -214 L-32 -209 L-17 -210Z' : 'M18 -216 L36 -214 L34 -209 L17 -210Z', fill: o.visor || hc}, p);
   } else if (o.hat === 'vueltiao') {
     el('path', {d: 'M-13 -223 Q -12 -243 0 -243 Q 12 -243 13 -223Z', fill: '#EFE2C0'}, p);
     [-236, -229].forEach(y => el('line', {x1: -12, y1: y, x2: 12, y2: y, stroke: '#1B1410', 'stroke-width': 2.5}, p));
     el('ellipse', {cx: 0, cy: -223, rx: 44, ry: 7, fill: '#EFE2C0'}, p);
     [36, 26].forEach(r => el('ellipse', {cx: 0, cy: -223, rx: r, ry: r / 6.3, fill: 'none', stroke: '#1B1410', 'stroke-width': 2.2}, p));
   }
+  if (o.phones) { el('path', {d: 'M-19 -212 Q -19 -236 0 -236 Q 19 -236 19 -212', stroke: '#1A1626', 'stroke-width': 4, fill: 'none'}, p); [-1, 1].forEach(s => el('rect', {x: s * 19 - 5, y: -216, width: 10, height: 14, rx: 4, fill: '#1A1626'}, p)); }
   return {p, aL: arms[0], aR: arms[1], skirt};
 }
 
 /* Decoración de cada ritmo (luces, objetos) */
 const deco = $('deco'), dg = $('dancers');
 const mk = id => G({id, class: 'deco', style: 'opacity:0'}, deco);
-const FX = {beams: [], facets: [], tiles: [], cones: [], embers: [], spots: []};
+const FX = {beams: [], facets: [], tiles: [], cones: [], spots: [], lasers: [], woofers: [], leds: [], echo: []};
 { /* Disco: bola de espejos, haces de color y piso iluminado */
   const z = mk('dDisco');
   [[860, 44], [1100, 60], [1400, 80]].forEach(([W, h], r) => { const y = 846 + [0, 48, 112][r], n = 12; for (let i = 0; i < n; i++) FX.tiles.push(el('rect', {x: (800 - W / 2 + i * W / n + 3).toFixed(0), y, width: (W / n - 6).toFixed(0), height: h, rx: 3, fill: '#2A1F6B'}, z)); });
@@ -303,10 +312,27 @@ const FX = {beams: [], facets: [], tiles: [], cones: [], embers: [], spots: []};
   let zz = 'M300 40'; for (let x = 300; x < 1300; x += 20) zz += ` L${x + 10} 58 L${x + 20} 40`; el('path', {d: zz, stroke: '#5A4F78', 'stroke-width': 2, fill: 'none'}, z);
   [420, 610, 800, 990, 1180].forEach(x => { el('rect', {x: x - 15, y: 56, width: 30, height: 22, rx: 4, fill: '#1A1626'}, z); el('ellipse', {cx: x, cy: 78, rx: 13, ry: 4, fill: '#FFD58A'}, z); });
 }
-{ /* Cumbia: luz de velas y chispas que suben */
+{ /* Cumbia sonidera: el sonido con su cabina, torres de bocinas, láseres y los saludos del sonidero */
   const z = mk('dCumbia');
-  el('ellipse', {cx: 800, cy: 935, rx: 470, ry: 70, fill: '#FF8A2A', opacity: .2}, z);
-  for (let i = 0; i < 40; i++) { const e = el('circle', {cx: (480 + rnd() * 640).toFixed(0), cy: 0, r: (1.5 + rnd() * 2.5).toFixed(1), fill: '#FFC14D'}, z); e.y0 = rnd(); e.v = .05 + rnd() * .08; e.x0 = +e.getAttribute('cx'); FX.embers.push(e); }
+  el('ellipse', {cx: 800, cy: 940, rx: 470, ry: 66, fill: '#7CFF6B', opacity: .1}, z);
+  const L = G({}, z);
+  [-1, 1].forEach(s => { for (let i = 0; i < 5; i++) { const l = el('line', {x1: 800 + s * 105, y1: 708, x2: 800 + s * 105, y2: -400, stroke: i % 2 ? '#3FE0FF' : '#7CFF6B', 'stroke-width': 2.5, opacity: .4}, L); l.s = s; l.i = i; FX.lasers.push(l); } });
+  const box = (x, y, w, h, r) => { el('rect', {x, y, width: w, height: h, rx: 3, fill: '#14121E', stroke: '#2E2A40', 'stroke-width': 3}, z); el('circle', {cx: x + w / 2, cy: y + h / 2, r, fill: '#2E2A40'}, z); FX.woofers.push(el('circle', {cx: x + w / 2, cy: y + h / 2, r: r * .5, fill: '#0A0910'}, z)); };
+  [-1, 1].forEach(s => {
+    for (let i = 0; i < 3; i++) box(800 + s * 420 - 55, 940 - (i + 1) * 92, 110, 90, 34);
+    for (let i = 0; i < 3; i++) box(800 + s * 105 - 36, 940 - (i + 1) * 72, 72, 70, 24);
+    el('path', {d: `M${800 + s * 105 - 14} 724 L${800 + s * 105 + 14} 724 L${800 + s * 105 + 9} 706 L${800 + s * 105 - 9} 706Z`, fill: '#2E2A40'}, z);
+  });
+  FX.dj = person(G({transform: 'translate(800 930) scale(.8)'}, z), {skin: SK[3], legs: 'pants', pants: '#1A1626', top: '#1A1626', sleeve: '#1A1626', stripe: '#FFD23F', hat: 'cap', hatC: '#F2336B', back: true, phones: true, mic: 1});
+  el('rect', {x: 700, y: 846, width: 200, height: 12, fill: '#2E2A40'}, z);
+  el('rect', {x: 738, y: 834, width: 64, height: 12, rx: 2, fill: '#3A3550'}, z);
+  for (let i = 0; i < 6; i++) FX.leds.push(el('circle', {cx: 745 + i * 10, cy: 840, r: 2.5, fill: '#7CFF6B'}, z));
+  el('path', {d: 'M820 846 L866 846 L872 818 L826 818Z', fill: '#9FE6FF', opacity: .85}, z);
+  el('rect', {x: 708, y: 858, width: 184, height: 82, fill: '#0E0B1A'}, z);
+  el('text', {x: 800, y: 884, 'text-anchor': 'middle', 'font-family': 'Instrument Sans, sans-serif', 'font-weight': 700, 'font-size': 17, 'letter-spacing': 6, fill: '#3FE0FF'}, z).textContent = 'SONIDO';
+  el('text', {x: 800, y: 922, 'text-anchor': 'middle', 'font-family': 'Fraunces, Georgia, serif', 'font-weight': 900, 'font-size': 36, fill: '#FFE14D', stroke: '#F2336B', 'stroke-width': 1.5}, z).textContent = 'REUNIÓN';
+  const hi = G({}, z);
+  [[24, -24, .22], [12, -12, .45], [0, 0, 1]].forEach(([dx, dy, op]) => { const t = el('text', {x: 800 + dx, y: 690 + dy, 'text-anchor': 'middle', 'font-family': 'Fraunces, Georgia, serif', 'font-style': 'italic', 'font-weight': 900, 'font-size': 30, fill: op < 1 ? '#7CFF6B' : '#FFFFFF', opacity: op}, hi); t.textContent = '¡Saludos!'; t.op = op; FX.echo.push(t); });
 }
 { /* Salsa: telón rojo y reflectores rosados que se cruzan */
   const z = mk('dSalsa');
@@ -340,9 +366,8 @@ crew('banda', [
   [120, [[-28, 'bm', {skin: SK[3], legs: 'pants', pants: '#1F2A55', top: '#3D7BD9', sleeve: '#3D7BD9', plaid: '#163068', belt: true, shoes: 'boot', shoeC: '#2A1A12', hat: 'texana', hatC: '#1A1626'}], [28, 'bw', {skin: SK[0], legs: 'pants', pants: '#2E4A8F', top: '#F2336B', hair: 'long', hc: '#3A1E12', belt: true, shoes: 'boot', shoeC: '#F3E7D3'}]]]
 ]);
 crew('cumbia', [
-  [-160, [[0, 'cw', {skin: SK[2], legs: 'skirt', long: true, sw: 62, dress: '#F2336B', bands: ['#FFB31A', '#FFF4E0', '#FFB31A'], top: '#FFFFFF', offsh: true, hair: 'bun', hc: '#1E0F14', flowers: ['#FF4F9A', '#FFB31A'], candle: 1}]]],
-  [0, [[0, 'cm', {skin: SK[1], legs: 'pants', pants: '#FFF4E0', top: '#FFFFFF', sleeve: '#FFFFFF', scarf: true, hat: 'vueltiao', shoeC: '#EFE2C0'}]]],
-  [160, [[0, 'cw', {skin: SK[0], legs: 'skirt', long: true, sw: 62, dress: '#2F6FD6', bands: ['#FFF4E0', '#FFB31A', '#FFF4E0'], top: '#FFFFFF', offsh: true, hair: 'bun', hc: '#1E0F14', flowers: ['#FFF4E0', '#F2336B'], candle: 1}]]]
+  [-135, [[-28, 'sm', {skin: SK[1], legs: 'pants', pants: '#2E4A8F', top: '#FFFFFF', sleeve: '#FFFFFF', stripe: '#1F9D55', num: '10', hat: 'cap', hatC: '#1A1626', visor: '#1F9D55', shoes: 'sneaker', shoeC: '#1F9D55'}], [28, 'sw', {skin: SK[2], legs: 'pants', pants: '#1A1626', top: '#F2336B', hair: 'pony', hc: '#2A1410', hoops: true, shoes: 'sneaker', shoeC: '#F2336B'}]]],
+  [135, [[-28, 'sm', {skin: SK[3], legs: 'pants', pants: '#3A3550', top: '#FFD23F', sleeve: '#FFD23F', hat: 'cap', hatC: '#FFFFFF', back: true, shoes: 'sneaker', shoeC: '#1A1626'}], [28, 'sw', {skin: SK[0], legs: 'pants', pants: '#4A6BD6', top: '#22B5A8', hair: 'long', hc: '#1E0F14', hoops: true, shoes: 'sneaker', shoeC: '#FFFFFF'}]]]
 ]);
 crew('salsa', [
   [-140, [[-30, 'sm', {skin: SK[3], legs: 'pants', pants: '#1A1626', top: '#F3E7D3', sleeve: '#F3E7D3', guay: true, hat: 'fedora', hatC: '#1A1626', shoeC: '#F3E7D3'}], [30, 'sw', {skin: SK[0], legs: 'skirt', sw: 38, dress: '#E11D48', bands: ['#FF6A6A', '#B3122F'], top: '#E11D48', hair: 'long', hc: '#1E0F14', flowers: ['#FFB31A'], shoeC: '#FFB31A'}]]],
@@ -375,17 +400,13 @@ function pose(t, all) {
         u.inner.setAttribute('transform', `translate(${(Math.sin(q / 2) * 12).toFixed(1)} ${(-Math.abs(Math.sin(q)) * 11).toFixed(1)}) scale(${flip(sx).toFixed(3)} 1)`);
         u.ps.forEach(r => { if (r.role === 'bm') { rot(r.aR, -74, 1); rot(r.aL, 62 + Math.sin(q) * 8, -1); } else { rot(r.aL, 74, -1); rot(r.aR, -22, 1); } });
       } else if (c.kind === 'cumbia') {
-        /* Pasos cortos arrastrados; vela en alto y la falda abierta con la otra mano */
-        const r = u.ps[0];
-        if (r.role === 'cw') {
-          u.inner.setAttribute('transform', `translate(${(Math.sin(q / 2) * 12).toFixed(1)} ${(-Math.abs(Math.sin(q)) * 3).toFixed(1)})`);
-          rot(r.aR, -166 + Math.sin(q) * 6, 1); rot(r.aL, 44 + Math.sin(q) * 14, -1);
-          r.skirt.setAttribute('transform', `rotate(${(Math.sin(q) * 6).toFixed(1)} 0 -128)`);
-          r.aR.flame.setAttribute('ry', (8 + Math.random() * 3).toFixed(1));
-        } else {
-          u.inner.setAttribute('transform', `translate(${(Math.sin(q / 2 + 1) * 20).toFixed(1)} ${(-Math.abs(Math.sin(q)) * 4).toFixed(1)}) rotate(${(Math.sin(q / 2) * 4).toFixed(1)})`);
-          rot(r.aR, -112 + Math.sin(q) * 18, 1); rot(r.aL, 14, -1);
-        }
+        /* Cumbia sonidera: tomados de una mano, paso atrás y al frente; ella gira bajo su brazo cada cuatro tiempos */
+        const ph = (B / 4) % 1, spin = ph > .5, sx = spin ? Math.cos((ph - .5) * 2 * 2 * Math.PI) : 1;
+        u.inner.setAttribute('transform', `translate(${(Math.sin(q) * 7).toFixed(1)} ${(-Math.abs(Math.sin(q)) * 4).toFixed(1)})`);
+        u.ps.forEach(r => {
+          if (r.role === 'sm') { rot(r.aR, spin ? -158 : -62, 1); rot(r.aL, 22 + Math.sin(q) * 10, -1); }
+          else { r.w.setAttribute('transform', `translate(${r.dx} 0) scale(${flip(sx).toFixed(3)} 1)`); rot(r.aL, spin ? 158 : 62, -1); rot(r.aR, -26 - Math.sin(q) * 10, 1); }
+        });
       } else {
         /* Salsa: tres pasos y una pausa; ella gira cada ocho tiempos */
         const s4 = B % 4, step = s4 < 3 ? Math.sin(s4 / 3 * Math.PI) : 0, dir = Math.floor(B / 4) % 2 ? 1 : -1;
@@ -406,7 +427,14 @@ function pose(t, all) {
     FX.tiles.forEach((e, i) => e.setAttribute('fill', (i * 7 + k) % 5 === 0 ? '#FF4F9A' : (i * 3 + k) % 4 === 0 ? '#FFD23F' : (i + k) % 6 === 0 ? '#9FE6FF' : '#2A1F6B'));
   }
   if (all || shown(decos[1])) FX.cones.forEach((e, i) => e.setAttribute('transform', `rotate(${(Math.sin(t * .9 + i * 1.1) * 10).toFixed(1)} ${e.x} 78)`));
-  if (all || shown(decos[2])) FX.embers.forEach(e => { const f = (e.y0 + t * e.v) % 1; e.setAttribute('cy', (950 - f * 620).toFixed(0)); e.setAttribute('cx', (e.x0 + Math.sin(t + e.x0) * 14).toFixed(0)); e.setAttribute('opacity', (1 - f).toFixed(2)); });
+  if (all || shown(decos[2])) {
+    const k = Math.exp(-(b % 1) * 5), e4 = (b / 4) % 1;
+    FX.woofers.forEach(w => w.setAttribute('transform', `translate(${w.getAttribute('cx')} ${w.getAttribute('cy')}) scale(${(1 + k * .35).toFixed(3)}) translate(${-w.getAttribute('cx')} ${-w.getAttribute('cy')})`));
+    FX.lasers.forEach(l => l.setAttribute('transform', `rotate(${(l.s * (12 + l.i * 13) + Math.sin(t * 1.6 + l.i) * 14).toFixed(1)} ${l.getAttribute('x1')} 708)`));
+    FX.leds.forEach((d, i) => d.setAttribute('fill', (i + Math.floor(b * 2)) % 3 ? '#7CFF6B' : '#F2336B'));
+    rot(FX.dj.aR, -150 + Math.sin(t * 3) * 10, 1); rot(FX.dj.aL, 40 + Math.sin(t * 2) * 8, -1);
+    FX.echo.forEach(e => e.op < 1 && e.setAttribute('opacity', (e.op * Math.max(0, 1 - e4 * 2.5)).toFixed(2)));
+  }
   if (all || shown(decos[3])) FX.spots.forEach((e, i) => e.setAttribute('transform', `rotate(${(Math.sin(t * .8 + i * 2) * 12).toFixed(1)} ${e.x} -20)`));
 }
 
@@ -439,7 +467,7 @@ if (window.gsap && window.ScrollTrigger) {
 const GEN = [
   {name: 'Disco', s1: '#14093F', s2: '#6A1FA8', glow: 'rgba(255,79,154,.6)'},
   {name: 'Banda', s1: '#1C1030', s2: '#8A3A1C', glow: 'rgba(255,176,74,.6)'},
-  {name: 'Cumbia', s1: '#06203A', s2: '#0F6B6B', glow: 'rgba(63,224,197,.55)'},
+  {name: 'Cumbia sonidera', s1: '#0A0F2A', s2: '#14606B', glow: 'rgba(124,255,107,.5)'},
   {name: 'Salsa', s1: '#22062C', s2: '#A3123F', glow: 'rgba(255,90,138,.6)'}
 ];
   const NIGHT = {s1: '#0E1048', s2: '#2B2C8F', hills: '#1C1B6B', bld: '#14134A', floor: '#120F45', rail: '#3A3590'};

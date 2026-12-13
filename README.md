@@ -6,7 +6,7 @@ Invitación web de una sola página, en tres partes:
 2. **Parallax:** al bajar, las capas se mueven a distinta velocidad. El sol se pone, se encienden las ventanas y el título se convierte en un letrero luminoso. Después, un carrusel cambia de ritmo con el scroll (o con los puntos bajo el título):
    - **Disco:** bola de espejos, haces de colores, piso iluminado, pantalones acampanados, plataformas y el paso de señalar al cielo.
    - **Banda:** luces cálidas de escenario, sombrero texano, camisa a cuadros, cinto con hebilla y botas; parejas abrazadas que brincan y giran.
-   - **Cumbia:** polleras con olanes, blusa blanca, flores en el pelo, velas en alto, pañoleta roja y sombrero vueltiao.
+   - **Cumbia sonidera:** el «sonido» con su cabina y su nombre al frente, torres de bocinas que laten, láseres verdes y azules, y el sonidero con audífonos mandando «¡Saludos!» con eco; parejas en ropa de calle (gorras, jersey, tenis, arracadas) tomadas de una mano, con paso atrás y al frente, y ella girando bajo su brazo.
    - **Salsa:** telón rojo y reflectores, guayabera y fedora, vestidos con olanes; tres pasos, pausa y vueltas.
 3. **Ubicación:** un boleto de entrada con un pin animado, un botón para abrir Google Maps, otro para copiar la dirección y un código QR para abrir la ruta en el celular.
 
