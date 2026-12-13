@@ -2,7 +2,7 @@
 
 Invitación web de una sola página, en tres partes:
 
-1. **Inicio:** solo el título «Reunión social» sobre un atardecer.
+1. **Inicio:** el título «Reunión social» sobre un atardecer y un botón «Ver ubicación» que lleva directo al final.
 2. **Parallax:** al bajar, las capas se mueven a distinta velocidad. El sol se pone, se encienden las ventanas y el título se convierte en un letrero luminoso. Después, un carrusel cambia de ritmo con el scroll (o con los puntos bajo el título):
    - **Disco:** bola de espejos, haces de colores, piso iluminado, pantalones acampanados, plataformas y el paso de señalar al cielo.
    - **Banda:** luces cálidas de escenario, sombrero texano, camisa a cuadros, cinto con hebilla y botas; parejas abrazadas que brincan y giran.
