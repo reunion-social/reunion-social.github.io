@@ -335,7 +335,7 @@ const FX = {beams: [], facets: [], tiles: [], cones: [], spots: [], lasers: [], 
     for (let i = 0; i < 3; i++) box(800 + s * 105 - 36, 940 - (i + 1) * 72, 72, 70, 24);
     el('path', {d: `M${800 + s * 105 - 14} 724 L${800 + s * 105 + 14} 724 L${800 + s * 105 + 9} 706 L${800 + s * 105 - 9} 706Z`, fill: '#2E2A40'}, z);
   });
-  FX.dj = person(G({transform: 'translate(800 930) scale(.8)'}, z), {skin: SK[3], legs: 'pants', pants: '#1A1626', top: '#1A1626', sleeve: '#1A1626', stripe: '#FFD23F', hat: 'cap', hatC: '#F2336B', back: true, phones: true, mic: 1});
+  FX.dj = person(G({transform: 'translate(800 930) scale(.8)'}, z), {skin: SK[3], legs: 'pants', pants: '#1A1626', top: '#FFFFFF', sleeve: '#FFFFFF', tie: '#1A1626', belt: true, hair: 'short', hc: '#1E0F14', phones: true, mic: 1});
   el('rect', {x: 700, y: 846, width: 200, height: 12, fill: '#2E2A40'}, z);
   el('rect', {x: 738, y: 834, width: 64, height: 12, rx: 2, fill: '#3A3550'}, z);
   for (let i = 0; i < 6; i++) FX.leds.push(el('circle', {cx: 745 + i * 10, cy: 840, r: 2.5, fill: '#7CFF6B'}, z));
