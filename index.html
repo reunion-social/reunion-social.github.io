@@ -326,7 +326,7 @@ const FX = {beams: [], facets: [], tiles: [], cones: [], spots: [], lasers: [], 
   let zz = 'M300 40'; for (let x = 300; x < 1300; x += 20) zz += ` L${x + 10} 58 L${x + 20} 40`; el('path', {d: zz, stroke: '#5A4F78', 'stroke-width': 2, fill: 'none'}, z);
   [420, 610, 800, 990, 1180].forEach(x => { el('rect', {x: x - 15, y: 56, width: 30, height: 22, rx: 4, fill: '#1A1626'}, z); el('ellipse', {cx: x, cy: 78, rx: 13, ry: 4, fill: '#FFD58A'}, z); });
 }
-{ /* Cumbia: el sonido con su cabina, torres de bocinas, láseres y los saludos del sonidero */
+{ /* Cumbia: el sonido con su cabina, torres de bocinas, láseres */
   const z = mk('dCumbia');
   el('ellipse', {cx: 800, cy: 940, rx: 470, ry: 66, fill: '#7CFF6B', opacity: .1}, z);
   const L = G({}, z);
@@ -343,10 +343,7 @@ const FX = {beams: [], facets: [], tiles: [], cones: [], spots: [], lasers: [], 
   for (let i = 0; i < 6; i++) FX.leds.push(el('circle', {cx: 745 + i * 10, cy: 840, r: 2.5, fill: '#7CFF6B'}, z));
   el('path', {d: 'M820 846 L866 846 L872 818 L826 818Z', fill: '#9FE6FF', opacity: .85}, z);
   el('rect', {x: 708, y: 858, width: 184, height: 82, fill: '#0E0B1A'}, z);
-  el('text', {x: 800, y: 884, 'text-anchor': 'middle', 'font-family': 'Instrument Sans, sans-serif', 'font-weight': 600, 'font-size': 17, 'letter-spacing': 6, fill: '#3FE0FF'}, z).textContent = 'SONIDO';
-  el('text', {x: 800, y: 922, 'text-anchor': 'middle', 'font-family': 'Fraunces, Georgia, serif', 'font-weight': 900, 'font-size': 36, fill: '#FFE14D', stroke: '#F2336B', 'stroke-width': 1.5}, z).textContent = 'REUNIÓN';
-  const hi = G({}, z);
-  [[24, -24, .22], [12, -12, .45], [0, 0, 1]].forEach(([dx, dy, op]) => { const t = el('text', {x: 800 + dx, y: 690 + dy, 'text-anchor': 'middle', 'font-family': 'Fraunces, Georgia, serif', 'font-style': 'italic', 'font-weight': 900, 'font-size': 30, fill: op < 1 ? '#7CFF6B' : '#FFFFFF', opacity: op}, hi); t.textContent = '¡Saludos!'; t.op = op; FX.echo.push(t); });
+  [880, 918].forEach(y => el('rect', {x: 720, y, width: 160, height: 3, rx: 1.5, fill: y < 900 ? '#3FE0FF' : '#F2336B', opacity: .8}, z));
 }
 { /* Salsa: telón rojo y reflectores rosados que se cruzan */
   const z = mk('dSalsa');
@@ -447,7 +444,6 @@ function pose(t, all) {
     FX.lasers.forEach(l => l.setAttribute('transform', `rotate(${(l.s * (12 + l.i * 13) + Math.sin(t * 1.6 + l.i) * 14).toFixed(1)} ${l.getAttribute('x1')} 708)`));
     FX.leds.forEach((d, i) => d.setAttribute('fill', (i + Math.floor(b * 2)) % 3 ? '#7CFF6B' : '#F2336B'));
     rot(FX.dj.aR, -150 + Math.sin(t * 3) * 10, 1); rot(FX.dj.aL, 40 + Math.sin(t * 2) * 8, -1);
-    FX.echo.forEach(e => e.op < 1 && e.setAttribute('opacity', (e.op * Math.max(0, 1 - e4 * 2.5)).toFixed(2)));
   }
   if (all || shown(decos[3])) FX.spots.forEach((e, i) => e.setAttribute('transform', `rotate(${(Math.sin(t * .8 + i * 2) * 12).toFixed(1)} ${e.x} -20)`));
 }
