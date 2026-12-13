@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Reunión social</title>
-<meta name="claude:search" content="Invitación web a una reunión social. Empieza con el título enorme sobre un atardecer rosa; al hacer scroll, con efecto parallax por capas, el sol se pone, se encienden las ventanas y el título se vuelve un letrero luminoso; después un carrusel cambia entre gente bailando disco, banda, cumbia y salsa, cada ritmo con sus luces y su vestuario. Termina con la ubicación, el Salón Sermon, en forma de boleto de entrada con una ilustración del salón, un pin animado, botón a Google Maps y código QR para abrir la ruta en el celular.">
+<meta name="claude:search" content="Invitación web a una reunión social. Empieza con el título escrito a mano como letrero de neón, sobre un fondo de salón con luces desenfocadas que flotan y reflectores que barren; al hacer scroll, con efecto parallax por capas, sube la ciudad de noche, salen la luna y las estrellas y se encienden las ventanas; después un carrusel cambia entre gente bailando disco, banda, cumbia y salsa, cada ritmo con sus luces y su vestuario. Termina con la ubicación, el Salón Sermon, en forma de boleto de entrada con una ilustración del salón, un pin animado, botón a Google Maps y código QR para abrir la ruta en el celular.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
@@ -12,8 +12,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,144,800..900,100,1;1,144,800,100,1&family=Instrument+Sans:wght@400;600&family=Pacifico&display=swap" rel="stylesheet">
 <style>
 /* VOICE occasion: an invitation that feels like the evening itself, warm then electric
-   IDEA dusk turning into party night on a rooftop; the handwritten title writes itself, sets like the sun and comes back lit as a neon sign
-   PICTURE layered SVG scene: sky, sun, moon, hills, city, terrace where four dance crews (disco, banda, cumbia, salsa) rotate like a carousel, each with its own lights; leaves in front
+   IDEA dusk turning into party night on a rooftop; an elegant dark salon with floating bokeh lights and two sweeping beams; the handwritten neon title writes itself and flickers on; scrolling raises the rooftop venue into view as night falls
+   PICTURE layered SVG scene: salon lights (bokeh + beams), sky, moon, hills, city, terrace where four dance crews (disco, banda, cumbia, salsa) rotate like a carousel, each with its own lights; leaves in front
    COLOUR rosa mexicano #F2336B, cempasúchil #FFB31A, añil #17124A, noche #120F45, crema #FFF4E0
    TYPE Pacifico script for the handwritten title, Fraunces 900 soft and wonky for headings, Instrument Sans for the few words
    LAYOUT one pinned full-bleed stage (title alone), then one ticket centred on the night ground */
@@ -28,12 +28,20 @@ body{background:var(--noche);color:var(--crema);font:17px/1.55 "Instrument Sans"
 .stage svg{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}
 #titulo{position:absolute;left:50%;top:44%;margin:0;width:min(50vw,640px);transform:translate(-50%,-50%);will-change:transform}
 .stage #titulo svg{position:static;inset:auto;display:block;width:100%;height:auto;overflow:visible}
-#titulo text{font-family:Pacifico,cursive;font-size:76px;fill:#17124A;stroke:#17124A;stroke-width:1.6;stroke-dasharray:900}
-#titulo .ul{fill:none;stroke:#17124A;stroke-width:4;stroke-linecap:round;stroke-dasharray:260}
+#titulo{filter:drop-shadow(0 0 5px rgba(255,214,140,.95)) drop-shadow(0 0 18px rgba(242,51,107,.6))}
+#titulo text{font-family:Pacifico,cursive;font-size:76px;fill:#FFE3A0;stroke:#FFE3A0;stroke-width:1.6;stroke-dasharray:900}
+#titulo .ul{fill:none;stroke:#FF4F9A;stroke-width:4;stroke-linecap:round;stroke-dasharray:260}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.cue{position:absolute;left:50%;bottom:28px;width:2px;height:56px;margin-left:-1px;background:rgba(23,18,74,.25);overflow:hidden}
-.cue::after{content:"";position:absolute;left:0;top:-20px;width:2px;height:20px;background:var(--anil);animation:cue 1.8s ease-in-out infinite}
+.cue{position:absolute;left:50%;bottom:28px;width:2px;height:56px;margin-left:-1px;background:rgba(255,244,224,.2);overflow:hidden}
+.cue::after{content:"";position:absolute;left:0;top:-20px;width:2px;height:20px;background:var(--crema);animation:cue 1.8s ease-in-out infinite}
 @keyframes cue{to{transform:translateY(76px)}}
+.bokeh{position:absolute;inset:-10% 0 0;pointer-events:none}
+.bokeh .b{position:absolute;border-radius:50%;will-change:transform;animation:float var(--d) ease-in-out infinite alternate}
+@keyframes float{to{transform:translate(var(--x),var(--y)) scale(1.15)}}
+.beam{position:absolute;bottom:-10%;width:max(160px,24vw);height:130%;background:linear-gradient(rgba(255,255,255,0),rgba(255,227,160,.16));clip-path:polygon(45% 100%,55% 100%,100% 0,0 0);transform-origin:50% 100%;animation:beam 5s ease-in-out infinite alternate;pointer-events:none}
+.beam.l{left:-4%;--r0:-28deg;--r1:-6deg}.beam.r{right:-4%;--r0:28deg;--r1:6deg;animation-delay:-2.5s}
+@keyframes beam{from{transform:rotate(var(--r0))}to{transform:rotate(var(--r1))}}
+.paused .b,.paused .beam{animation-play-state:paused}
 .hero-go{position:absolute;left:50%;bottom:104px;transform:translateX(-50%);box-shadow:0 10px 30px rgba(18,15,69,.35)}
 .stage .hero-go svg{position:static;inset:auto;width:18px;height:18px}
 .hero-go:hover{transform:translateX(-50%) translateY(-2px)}
@@ -83,7 +91,7 @@ h2{font-family:Fraunces,Georgia,serif;font-weight:900;font-variation-settings:"S
   #qr{width:128px;height:128px}
   #qr img,#qr canvas{width:120px!important;height:120px!important}
 }
-@media(prefers-reduced-motion:reduce){.ring{animation:none;opacity:.35;transform:scale(1.1)}.cue{display:none}.btn{transition:none}}
+@media(prefers-reduced-motion:reduce){.bokeh .b,.beam{animation:none}.ring{animation:none;opacity:.35;transform:scale(1.1)}.cue{display:none}.btn{transition:none}}
 </style>
 </head>
 <body>
@@ -91,13 +99,14 @@ h2{font-family:Fraunces,Georgia,serif;font-weight:900;font-variation-settings:"S
 <section id="escena" aria-label="Reunión social">
   <div class="stage">
     <svg id="back" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-      <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop id="s1" offset="0" stop-color="#F2336B"/><stop id="s2" offset="1" stop-color="#FF9A3C"/></linearGradient></defs>
+      <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop id="s1" offset="0" stop-color="#1B0B3A"/><stop id="s2" offset="1" stop-color="#8E1548"/></linearGradient></defs>
       <rect x="-400" y="-300" width="2400" height="1500" fill="url(#sky)"/>
       <g id="stars" opacity="0" fill="#FFF4E0"></g>
       <circle id="moon" cx="1210" cy="210" r="42" fill="#FFF4E0"/>
-      <g id="sun"><circle cx="800" cy="560" r="250" fill="#FFC94D" opacity=".35"/><circle cx="800" cy="560" r="180" fill="#FFC94D"/></g>
       <path id="hills" d="M0 700 C 180 630 360 640 540 690 S 880 630 1060 680 S 1420 640 1600 690 V1400 H0Z" fill="#C51C5E"/>
     </svg>
+    <div class="bokeh" id="bokeh" aria-hidden="true"></div>
+    <div class="beam l" aria-hidden="true"></div><div class="beam r" aria-hidden="true"></div>
     <h1 id="titulo"><span class="sr">Reunión social</span><svg viewBox="0 60 400 210" aria-hidden="true"><text x="200" y="138" text-anchor="middle">Reunión</text><text x="200" y="222" text-anchor="middle">social</text><path class="ul" d="M96 252 C 160 270, 250 236, 312 254"/></svg></h1>
     <svg id="mid" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
       <g id="city"></g>
@@ -473,9 +482,21 @@ seen.observe($('escena'));
 pose(1.3, true);
 if (!window.gsap) crews.forEach((c, i) => { if (i) c.g.style.display = 'none'; else c.deco.style.opacity = 1; });
 
+/* Luces de salón desenfocadas que flotan detrás del título */
+{
+  const bk = $('bokeh'), C = ['#F2336B', '#FFB31A', '#22B5A8', '#FFF4E0', '#7A4BFF'];
+  for (let i = 0; i < 20; i++) {
+    const d = document.createElement('div'), sz = 10 + rnd() * 28, c = C[i % 5];
+    d.className = 'b';
+    d.style.cssText = `left:${(-10 + rnd() * 100).toFixed(0)}%;top:${(-5 + rnd() * 100).toFixed(0)}%;width:${sz.toFixed(0)}vmin;height:${sz.toFixed(0)}vmin;background:radial-gradient(circle,${c} 0 35%,transparent 70%);opacity:${(.25 + rnd() * .35).toFixed(2)};--d:${(5 + rnd() * 6).toFixed(1)}s;--x:${(-12 + rnd() * 24).toFixed(0)}vmin;--y:${(-16 + rnd() * 32).toFixed(0)}vmin;animation-delay:${(-rnd() * 8).toFixed(1)}s`;
+    bk.appendChild(d);
+  }
+  new IntersectionObserver(es => document.querySelector('.stage').classList.toggle('paused', !es[0].isIntersecting)).observe($('escena'));
+}
+
 /* Título escrito a mano: se traza letra por letra al abrir y de noche se enciende como neón */
 const TX = document.querySelectorAll('#titulo text'), UL = document.querySelector('#titulo .ul'), TSVG = document.querySelector('#titulo svg');
-const NEON = {fill: '#FFE3A0', stroke: '#FFE3A0'}, glow = c => `drop-shadow(0 0 5px rgba(255,214,140,.95)) drop-shadow(0 0 18px ${c})`, NOGLOW = 'drop-shadow(0 0 0px rgba(255,214,140,0)) drop-shadow(0 0 0px rgba(242,51,107,0))';
+const NEON = {fill: '#FFE3A0', stroke: '#FFE3A0'}, glow = c => `drop-shadow(0 0 5px rgba(255,214,140,.95)) drop-shadow(0 0 18px ${c})`;
 const flicker = () => gsap.fromTo(TSVG, {opacity: 1}, {keyframes: [{opacity: .25, duration: .06}, {opacity: 1, duration: .08}, {opacity: .4, duration: .05}, {opacity: 1, duration: .1}, {opacity: .7, duration: .05}, {opacity: 1, duration: .12}], overwrite: true});
 function writeTitle() {
   gsap.set(TX, {strokeDashoffset: 900, fillOpacity: 0}); gsap.set(UL, {strokeDashoffset: 260}); gsap.set(TSVG, {opacity: 1});
@@ -483,7 +504,8 @@ function writeTitle() {
     .to(TX[0], {strokeDashoffset: 0, duration: 1.6, ease: 'power1.inOut'})
     .to(TX[1], {strokeDashoffset: 0, duration: 1.3, ease: 'power1.inOut'}, 1.1)
     .to(TX, {fillOpacity: 1, duration: .6}, 2.1)
-    .to(UL, {strokeDashoffset: 0, duration: .6, ease: 'power2.out'}, 2.4);
+    .to(UL, {strokeDashoffset: 0, duration: .6, ease: 'power2.out'}, 2.4)
+    .add(flicker, 3.1);
 }
 
 if (window.gsap && window.ScrollTrigger) {
@@ -509,38 +531,33 @@ const GEN = [
     const jump = e => { if (!lenis) return; e.preventDefault(); lenis.scrollTo('#lugar', {duration: 2.2}); };
     $('toLugar').addEventListener('click', jump);
     if (lenis) { lenis.on('scroll', ScrollTrigger.update); gsap.ticker.add(tick); gsap.ticker.lagSmoothing(0); }
-    gsap.set('#moon', {y: 520});
-    gsap.set('#titulo', {filter: NOGLOW});
+    gsap.set('#moon', {y: 520, opacity: 0});
     gsap.set(TSVG, {opacity: 0});
+    /* El salón (ciudad, terraza y hojas) empieza oculto abajo y sube al deslizar */
+    gsap.set('#hills', {attr: {fill: NIGHT.hills}}); gsap.set('.bld', {attr: {fill: NIGHT.bld}});
+    gsap.set('#floor', {attr: {fill: NIGHT.floor}}); gsap.set('#rail', {attr: {fill: NIGHT.rail}});
     Promise.race([document.fonts.load('76px Pacifico'), new Promise(r => setTimeout(r, 2500))]).then(writeTitle);
     const narrow = () => innerWidth < 760;
     const tl = gsap.timeline({defaults: {ease: 'none'}, scrollTrigger: {trigger: '#escena', start: 'top top', end: () => '+=' + innerHeight * (narrow() ? 5.5 : 6.5), scrub: 1, pin: '.stage', anticipatePin: 1, invalidateOnRefresh: true}});
     tl.to('.cue', {opacity: 0, duration: .4}, 0)
       .to('#toLugar', {autoAlpha: 0, duration: .4}, 0)
-      /* Capas a distintas velocidades: el fondo apenas se mueve, el frente más */
+      /* Capas a distintas velocidades: las luces suben despacio, el salón sube rápido desde abajo */
+      .to('#bokeh', {yPercent: -18, opacity: .5, duration: 5}, 0)
+      .to('#bokeh', {autoAlpha: 0, duration: 1.2}, 5)
+      .to('.beam', {autoAlpha: 0, duration: 2}, .6)
+      .fromTo('#hills', {y: 360}, {y: 0, duration: 4.5, ease: 'power2.out'}, .3)
+      .fromTo('#mid', {y: () => innerHeight * .7}, {y: -40, duration: 5, ease: 'power2.out'}, .3)
+      .fromTo('#leafL', {x: -420, y: 200}, {x: 0, y: 0, duration: 4.5, ease: 'power2.out'}, .8)
+      .fromTo('#leafR', {x: 420, y: 200}, {x: 0, y: 0, duration: 4.5, ease: 'power2.out'}, .8)
       .to('#back', {y: -30, duration: 10}, 0)
-      .to('#mid', {y: -70, duration: 10}, 0)
-      .to('#leafL', {x: -220, y: 90, duration: 10}, 0)
-      .to('#leafR', {x: 220, y: 90, duration: 10}, 0)
-      /* El sol se pone y el título se hunde con él */
-      .to('#sun', {y: 520, duration: 4.5}, .3)
-      .to('#titulo', {y: () => innerHeight * .2, scale: .9, duration: 3}, .3)
+      /* El título sube a su lugar de letrero */
+      .to('#titulo', {y: () => -innerHeight * (narrow() ? .08 : .12), scale: () => narrow() ? .68 : .56, duration: 3, ease: 'power1.inOut'}, .5)
+      /* Del morado del salón a la noche */
       .to('#s1', {attr: {'stop-color': NIGHT.s1}, duration: 3.5}, 1.5)
       .to('#s2', {attr: {'stop-color': NIGHT.s2}, duration: 3.5}, 1.5)
-      .to('#hills', {attr: {fill: NIGHT.hills}, duration: 3.5}, 1.5)
-      .to('.bld', {attr: {fill: NIGHT.bld}, duration: 3.5}, 1.5)
-      .to('#floor', {attr: {fill: NIGHT.floor}, duration: 3.5}, 1.5)
-      .to('#rail', {attr: {fill: NIGHT.rail}, duration: 3.5}, 1.5)
-      .to('#stars', {opacity: 1, duration: 2.5}, 3.5)
-      .to('#moon', {y: 0, duration: 3.5}, 3)
-      .to('.win', {opacity: .9, duration: .5, stagger: {each: .012, from: 'random'}}, 4.2)
-      /* El título vuelve arriba convertido en letrero */
-      .to('#titulo', {y: () => -innerHeight * (narrow() ? .08 : .12), scale: () => narrow() ? .68 : .56, duration: 2.2, ease: 'power1.inOut'}, 4.6)
-      /* Se enciende como letrero de neón, con parpadeo */
-      .to(TX, Object.assign({duration: .5}, NEON), 6.2)
-      .to(UL, {stroke: '#FF4F9A', duration: .5}, 6.2)
-      .to('#titulo', {filter: glow('rgba(242,51,107,.6)'), duration: .6}, 6.2)
-      .call(() => tl.scrollTrigger && tl.scrollTrigger.direction > 0 && flicker(), null, 6.25)
+      .to('#stars', {opacity: 1, duration: 2.5}, 3)
+      .to('#moon', {y: 0, opacity: 1, duration: 3.5}, 2.5)
+      .to('.win', {opacity: .9, duration: .5, stagger: {each: .012, from: 'random'}}, 3.6)
       .to('#ritmo', {opacity: 1, duration: .8}, T0);
     /* Carrusel: entra un ritmo por la derecha y el anterior sale por la izquierda;
        las luces se desplazan más lento que los bailarines (otra capa de parallax) */
@@ -573,7 +590,7 @@ const GEN = [
     gsap.set('#s1', {attr: {'stop-color': NIGHT.s1}}); gsap.set('#s2', {attr: {'stop-color': NIGHT.s2}});
     gsap.set('#hills', {attr: {fill: NIGHT.hills}}); gsap.set('.bld', {attr: {fill: NIGHT.bld}});
     gsap.set('#floor', {attr: {fill: NIGHT.floor}}); gsap.set('#rail', {attr: {fill: NIGHT.rail}});
-    gsap.set('#sun', {opacity: 0}); gsap.set('#stars', {opacity: 1}); gsap.set('.win', {opacity: .9});
+    gsap.set('#stars', {opacity: 1}); gsap.set('.win', {opacity: .9});
     gsap.set('#titulo', {y: -innerHeight * (innerWidth < 760 ? .08 : .12), scale: innerWidth < 760 ? .68 : .56, filter: glow('rgba(242,51,107,.6)')});
     gsap.set(TX, Object.assign({strokeDashoffset: 0, fillOpacity: 1}, NEON)); gsap.set(UL, {strokeDashoffset: 0, stroke: '#FF4F9A'});
     gsap.set('#ritmo', {opacity: 1});

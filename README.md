@@ -2,8 +2,8 @@
 
 Invitación web de una sola página, en tres partes:
 
-1. **Inicio:** el título «Reunión social» se escribe solo, trazo por trazo, en letra manuscrita sobre un atardecer; abajo, un botón «Ver ubicación» lleva directo al final.
-2. **Parallax:** al bajar, las capas se mueven a distinta velocidad. El sol se pone, se encienden las ventanas y el título se enciende como letrero de neón, con parpadeo; su brillo cambia de color con cada ritmo. Después, un carrusel cambia de ritmo con el scroll (o con los puntos bajo el título):
+1. **Inicio:** el título «Reunión social» se escribe solo, trazo por trazo, en letra manuscrita y se enciende como letrero de neón, con parpadeo, sobre un fondo de salón: luces desenfocadas que flotan y dos reflectores que barren; abajo, un botón «Ver ubicación» lleva directo al final.
+2. **Parallax:** al bajar, las capas se mueven a distinta velocidad. Las luces se desvanecen, sube la ciudad de noche, salen la luna y las estrellas y se encienden las ventanas; el brillo del título cambia de color con cada ritmo. Después, un carrusel cambia de ritmo con el scroll (o con los puntos bajo el título):
    - **Disco:** bola de espejos, haces de colores, piso iluminado, pantalones acampanados, plataformas y el paso de señalar al cielo.
    - **Banda:** luces cálidas de escenario, sombrero texano, camisa a cuadros, cinto con hebilla y botas; parejas abrazadas que brincan y giran.
    - **Cumbia:** el «sonido» con su cabina, torres de bocinas que laten, láseres verdes y azules, y el DJ de camisa y corbata con audífonos y micrófono; parejas de vestir (ellos con camisa, corbata y pantalón; ellas con blusa y pantalón o vestido) tomadas de una mano, con paso atrás y al frente, y ella girando bajo su brazo.
