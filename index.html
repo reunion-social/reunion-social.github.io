@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Reunión social</title>
-<meta name="claude:search" content="Invitación web a una reunión social. Empieza con el título enorme sobre un atardecer rosa; al hacer scroll, con efecto parallax por capas, el sol se pone, se encienden las ventanas y las guirnaldas, suben bailarines y el título se vuelve un letrero luminoso. Termina con la ubicación en forma de boleto de entrada, con un pin animado, botón a Google Maps y código QR para abrir la ruta en el celular.">
+<meta name="claude:search" content="Invitación web a una reunión social. Empieza con el título enorme sobre un atardecer rosa; al hacer scroll, con efecto parallax por capas, el sol se pone, se encienden las ventanas y las guirnaldas, suben bailarines y el título se vuelve un letrero luminoso. Termina con la ubicación, el Salón Sermon, en forma de boleto de entrada con una ilustración del salón, un pin animado, botón a Google Maps y código QR para abrir la ruta en el celular.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,600..900,0..100,0..1&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
@@ -31,15 +31,15 @@ body{background:var(--noche);color:var(--crema);font:17px/1.55 "Instrument Sans"
 @keyframes cue{to{transform:translateY(76px)}}
 #lugar{background:var(--noche);padding:clamp(72px,12vw,160px) max(5vw,16px) clamp(80px,12vw,150px)}
 .ticket{position:relative;max-width:1060px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) 260px;border-radius:22px;color:var(--anil);will-change:transform}
-.t-main{background:var(--cempa);border-radius:22px 0 0 22px;padding:clamp(28px,4vw,52px);display:grid;grid-template-columns:150px minmax(0,1fr);gap:8px 36px;align-items:center}
-.pin{grid-row:1/span 2;position:relative;width:150px;height:190px}
-.pin svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.t-main{background:var(--cempa);border-radius:22px 0 0 22px;padding:clamp(28px,4vw,52px);display:grid;grid-template-columns:280px minmax(0,1fr);gap:8px 40px;align-items:center}
+.venue{width:100%}
+.venue svg{display:block;width:100%;height:auto;overflow:visible}
 .ring{fill:none;stroke:var(--anil);stroke-width:3;transform-box:fill-box;transform-origin:center;animation:ring 2.4s cubic-bezier(.2,.6,.3,1) infinite;opacity:0}
 .ring.r2{animation-delay:.8s}.ring.r3{animation-delay:1.6s}
 @keyframes ring{0%{transform:scale(.3);opacity:.7}100%{transform:scale(1.6);opacity:0}}
 h2{font-family:Fraunces,Georgia,serif;font-weight:900;font-variation-settings:"SOFT" 100,"WONK" 1;font-size:clamp(40px,5.4vw,64px);line-height:1;letter-spacing:-.02em;margin:0;text-wrap:balance}
 .info p{margin:0}
-.place{font-size:22px;font-weight:600;margin-top:14px!important}
+.place{font-family:Fraunces,Georgia,serif;font-weight:800;font-variation-settings:"SOFT" 100,"WONK" 1;font-size:clamp(26px,3vw,34px);line-height:1.1;margin-top:14px!important}
 .addr{font-size:18px;max-width:40ch}
 .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;border:2px solid var(--anil);font:600 16px "Instrument Sans",sans-serif;text-decoration:none;cursor:pointer;transition:transform .15s}
@@ -60,7 +60,7 @@ h2{font-family:Fraunces,Georgia,serif;font-weight:900;font-variation-settings:"S
   #titulo span{display:block}
   .ticket{grid-template-columns:minmax(0,1fr)}
   .t-main{border-radius:22px 22px 0 0;grid-template-columns:minmax(0,1fr)}
-  .pin{grid-row:auto;width:110px;height:140px}
+  .venue{max-width:300px;margin:0 auto 8px}
   .t-stub{border-radius:0 0 22px 22px;border-left:0;border-top:3px dashed rgba(23,18,74,.35);grid-template-columns:auto minmax(0,1fr);text-align:left;justify-items:start;align-items:center}
   .t-stub::before,.t-stub::after{top:-17px;left:auto}
   .t-stub::before{left:-16px}.t-stub::after{right:-16px;bottom:auto}
@@ -101,11 +101,30 @@ h2{font-family:Fraunces,Georgia,serif;font-weight:900;font-variation-settings:"S
 <section id="lugar" aria-labelledby="lt">
   <article class="ticket" id="ticket">
     <div class="t-main">
-      <div class="pin" aria-hidden="true">
-        <svg viewBox="0 0 150 190">
-          <ellipse cx="75" cy="176" rx="34" ry="9" fill="rgba(23,18,74,.25)"/>
-          <circle class="ring" cx="75" cy="176" r="40"/><circle class="ring r2" cx="75" cy="176" r="40"/><circle class="ring r3" cx="75" cy="176" r="40"/>
-          <g id="pinBody"><path d="M75 176 C 52 138 22 112 22 72 A 53 53 0 1 1 128 72 C 128 112 98 138 75 176Z" fill="#F2336B"/><path d="M75 30 A 42 42 0 0 1 117 72" stroke="#FF7BA0" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="75" cy="72" r="22" fill="#FFF4E0"/><circle cx="75" cy="72" r="9" fill="#17124A"/></g>
+      <div class="venue" aria-hidden="true">
+        <svg viewBox="0 -50 300 300">
+          <defs>
+            <pattern id="brick" width="18" height="10" patternUnits="userSpaceOnUse"><rect width="18" height="10" fill="#B4532E"/><path d="M0 .5H18M0 5.5H18M.5 0V5M9.5 5V10" stroke="#8A3A1E" stroke-width="1.2"/></pattern>
+            <clipPath id="roofClip"><path d="M26 150 Q150 10 274 150Z"/></clipPath>
+          </defs>
+          <ellipse cx="150" cy="238" rx="140" ry="10" fill="rgba(23,18,74,.22)"/>
+          <rect x="38" y="152" width="224" height="80" fill="url(#brick)"/>
+          <path d="M26 150 Q150 10 274 150Z" fill="#DCE0EA"/>
+          <g clip-path="url(#roofClip)" stroke="#A9B0C2" stroke-width="3.5">
+            <path d="M33 40V150M45 40V150M57 40V150M69 40V150M81 40V150M93 40V150M105 40V150M117 40V150M129 40V150M141 40V150M153 40V150M165 40V150M177 40V150M189 40V150M201 40V150M213 40V150M225 40V150M237 40V150M249 40V150M261 40V150M273 40V150"/>
+          </g>
+          <rect x="22" y="148" width="256" height="6" rx="2" fill="#5E6478"/>
+          <rect x="38" y="154" width="224" height="15" fill="#F3E7D3"/>
+          <text x="150" y="165" text-anchor="middle" font-family="Instrument Sans, sans-serif" font-weight="700" font-size="8.4" letter-spacing=".3" fill="#17124A">SALÓN DE EVENTOS SOCIALES SERMON</text>
+          <rect x="106" y="180" width="88" height="34" fill="#6E1F14"/>
+          <rect x="110" y="184" width="80" height="26" fill="#1E1A4F"/>
+          <rect x="149" y="184" width="2" height="26" fill="#6E1F14"/>
+          <circle cx="130" cy="197" r="4" fill="#FFD36B"/><circle cx="170" cy="197" r="4" fill="#FFD36B"/>
+          <rect x="60" y="184" width="6" height="10" rx="1" fill="#2A2530"/><rect x="234" y="184" width="6" height="10" rx="1" fill="#2A2530"/>
+          <rect x="38" y="222" width="224" height="12" fill="#8C8784"/>
+          <path d="M38 222H262M60 222V234M92 222V234M128 222V234M170 222V234M208 222V234M240 222V234" stroke="#6F6A68" stroke-width="1.2"/>
+          <ellipse class="ring" cx="150" cy="78" rx="44" ry="13"/><ellipse class="ring r2" cx="150" cy="78" rx="44" ry="13"/><ellipse class="ring r3" cx="150" cy="78" rx="44" ry="13"/>
+          <g transform="translate(112.5 -10) scale(.5)"><g id="pinBody"><path d="M75 176 C 52 138 22 112 22 72 A 53 53 0 1 1 128 72 C 128 112 98 138 75 176Z" fill="#F2336B"/><path d="M75 30 A 42 42 0 0 1 117 72" stroke="#FF7BA0" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="75" cy="72" r="22" fill="#FFF4E0"/><circle cx="75" cy="72" r="9" fill="#17124A"/></g></g>
         </svg>
       </div>
       <div class="info">
@@ -114,7 +133,7 @@ h2{font-family:Fraunces,Georgia,serif;font-weight:900;font-variation-settings:"S
         <p class="addr" id="addr" hidden></p>
         <div class="acts">
           <a class="btn go" id="go" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Abrir en Google Maps</a>
-          <button class="btn copy" id="copy" type="button">Copiar dirección</button>
+          <button class="btn copy" id="copy" type="button">Copiar ubicación</button>
         </div>
         <p class="status" id="status" role="status"></p>
       </div>
@@ -135,8 +154,8 @@ h2{font-family:Fraunces,Georgia,serif;font-weight:900;font-variation-settings:"S
 {
 /* Datos del lugar: escribe aquí el nombre y la dirección para que aparezcan en el boleto */
 const LUGAR = {
-  nombre: '',
-  direccion: '',
+  nombre: 'Salón Sermon',
+  direccion: 'Calle Xicoténcatl',
   maps: 'https://maps.app.goo.gl/7X7f14GGmyM3djoJ9'
 };
 
@@ -246,10 +265,10 @@ const mapsUrl = LUGAR.maps;
 $('go').href = mapsUrl;
 if (LUGAR.nombre) { $('place').textContent = LUGAR.nombre; $('place').hidden = false; }
 if (LUGAR.direccion) { $('addr').textContent = LUGAR.direccion; $('addr').hidden = false; }
-else $('copy').textContent = 'Copiar enlace';
+
 $('copy').addEventListener('click', async () => {
-  const txt = LUGAR.direccion ? `${LUGAR.nombre ? LUGAR.nombre + ', ' : ''}${LUGAR.direccion}` : mapsUrl;
-  try { await navigator.clipboard.writeText(txt); $('status').textContent = LUGAR.direccion ? 'Dirección copiada.' : 'Enlace copiado.'; }
+  const txt = [LUGAR.nombre, LUGAR.direccion].filter(Boolean).join(', ') + (LUGAR.nombre || LUGAR.direccion ? '\n' : '') + mapsUrl;
+  try { await navigator.clipboard.writeText(txt); $('status').textContent = 'Ubicación copiada. Pégala en WhatsApp o donde quieras.'; }
   catch (e) { $('status').textContent = 'No se pudo copiar. Cópialo a mano: ' + txt; }
 });
 try { new QRCode($('qr'), {text: mapsUrl, width: 148, height: 148, colorDark: '#17124A', colorLight: '#FFF4E0', correctLevel: QRCode.CorrectLevel.M}); }
