@@ -9,13 +9,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,144,800..900,100,1;1,144,800,100,1&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,144,800..900,100,1;1,144,800,100,1&family=Instrument+Sans:wght@400;600&family=Pacifico&display=swap" rel="stylesheet">
 <style>
 /* VOICE occasion: an invitation that feels like the evening itself, warm then electric
-   IDEA dusk turning into party night on a rooftop; the title sets like the sun and comes back lit as the venue's sign
+   IDEA dusk turning into party night on a rooftop; the handwritten title writes itself, sets like the sun and comes back lit as a neon sign
    PICTURE layered SVG scene: sky, sun, moon, hills, city, terrace where four dance crews (disco, banda, cumbia, salsa) rotate like a carousel, each with its own lights; leaves in front
    COLOUR rosa mexicano #F2336B, cempasúchil #FFB31A, añil #17124A, noche #120F45, crema #FFF4E0
-   TYPE Fraunces 900 soft and wonky for the title, Instrument Sans for the few words
+   TYPE Pacifico script for the handwritten title, Fraunces 900 soft and wonky for headings, Instrument Sans for the few words
    LAYOUT one pinned full-bleed stage (title alone), then one ticket centred on the night ground */
 :root{color-scheme:dark;--rosa:#F2336B;--cempa:#FFB31A;--anil:#17124A;--noche:#120F45;--crema:#FFF4E0}
 *{box-sizing:border-box;min-width:0}
@@ -26,15 +26,18 @@ body{background:var(--noche);color:var(--crema);font:17px/1.55 "Instrument Sans"
 #escena{position:relative;background:var(--noche)}
 .stage{position:relative;height:100svh;min-height:520px;overflow:hidden;background:var(--noche)}
 .stage svg{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}
-#titulo{position:absolute;left:50%;top:44%;margin:0;transform:translate(-50%,-50%);font-family:Fraunces,Georgia,serif;font-weight:900;font-variation-settings:"SOFT" 100,"WONK" 1,"opsz" 144;font-size:min(10.4vw,200px);line-height:.9;letter-spacing:-.02em;color:var(--anil);white-space:nowrap;text-align:center;will-change:transform}
-#titulo span{display:inline-block}
+#titulo{position:absolute;left:50%;top:44%;margin:0;width:min(50vw,640px);transform:translate(-50%,-50%);will-change:transform}
+.stage #titulo svg{position:static;inset:auto;display:block;width:100%;height:auto;overflow:visible}
+#titulo text{font-family:Pacifico,cursive;font-size:76px;fill:#17124A;stroke:#17124A;stroke-width:1.6;stroke-dasharray:900}
+#titulo .ul{fill:none;stroke:#17124A;stroke-width:4;stroke-linecap:round;stroke-dasharray:260}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .cue{position:absolute;left:50%;bottom:28px;width:2px;height:56px;margin-left:-1px;background:rgba(23,18,74,.25);overflow:hidden}
 .cue::after{content:"";position:absolute;left:0;top:-20px;width:2px;height:20px;background:var(--anil);animation:cue 1.8s ease-in-out infinite}
 @keyframes cue{to{transform:translateY(76px)}}
 .hero-go{position:absolute;left:50%;bottom:104px;transform:translateX(-50%);box-shadow:0 10px 30px rgba(18,15,69,.35)}
 .stage .hero-go svg{position:static;inset:auto;width:18px;height:18px}
 .hero-go:hover{transform:translateX(-50%) translateY(-2px)}
-.ritmo{position:absolute;left:0;right:0;top:40%;text-align:center;opacity:0;pointer-events:none}
+.ritmo{position:absolute;left:0;right:0;top:44%;text-align:center;opacity:0;pointer-events:none}
 .genres{position:relative;height:1.15em;margin:0;font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:800;font-variation-settings:"SOFT" 100,"WONK" 1;font-size:clamp(30px,3.6vw,46px);line-height:1.15;color:var(--crema)}
 .genres span{position:absolute;left:0;right:0;top:0;opacity:0}
 .dots{display:flex;justify-content:center;gap:4px;margin-top:10px;pointer-events:auto}
@@ -69,8 +72,7 @@ h2{font-family:Fraunces,Georgia,serif;font-weight:900;font-variation-settings:"S
 #qr img,#qr canvas{display:block;width:148px!important;height:148px!important}
 .t-stub p{margin:0;font-size:15px;max-width:22ch}
 @media(max-width:760px){
-  #titulo{font-size:min(21vw,130px);white-space:normal}
-  #titulo span{display:block}
+  #titulo{width:86vw}
   .ritmo{top:47%}
   .ticket{grid-template-columns:minmax(0,1fr)}
   .t-main{border-radius:22px 22px 0 0;grid-template-columns:minmax(0,1fr)}
@@ -96,7 +98,7 @@ h2{font-family:Fraunces,Georgia,serif;font-weight:900;font-variation-settings:"S
       <g id="sun"><circle cx="800" cy="560" r="250" fill="#FFC94D" opacity=".35"/><circle cx="800" cy="560" r="180" fill="#FFC94D"/></g>
       <path id="hills" d="M0 700 C 180 630 360 640 540 690 S 880 630 1060 680 S 1420 640 1600 690 V1400 H0Z" fill="#C51C5E"/>
     </svg>
-    <h1 id="titulo"><span>Reunión</span> <span>social</span></h1>
+    <h1 id="titulo"><span class="sr">Reunión social</span><svg viewBox="0 60 400 210" aria-hidden="true"><text x="200" y="138" text-anchor="middle">Reunión</text><text x="200" y="222" text-anchor="middle">social</text><path class="ul" d="M96 252 C 160 270, 250 236, 312 254"/></svg></h1>
     <svg id="mid" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
       <g id="city"></g>
       <rect id="floor" x="-400" y="820" width="2400" height="600" fill="#7A1450"/>
@@ -475,6 +477,19 @@ seen.observe($('escena'));
 pose(1.3, true);
 if (!window.gsap) crews.forEach((c, i) => { if (i) c.g.style.display = 'none'; else c.deco.style.opacity = 1; });
 
+/* Título escrito a mano: se traza letra por letra al abrir y de noche se enciende como neón */
+const TX = document.querySelectorAll('#titulo text'), UL = document.querySelector('#titulo .ul'), TSVG = document.querySelector('#titulo svg');
+const NEON = {fill: '#FFE3A0', stroke: '#FFE3A0'}, glow = c => `drop-shadow(0 0 5px rgba(255,214,140,.95)) drop-shadow(0 0 18px ${c})`, NOGLOW = 'drop-shadow(0 0 0px rgba(255,214,140,0)) drop-shadow(0 0 0px rgba(242,51,107,0))';
+const flicker = () => gsap.fromTo(TSVG, {opacity: 1}, {keyframes: [{opacity: .25, duration: .06}, {opacity: 1, duration: .08}, {opacity: .4, duration: .05}, {opacity: 1, duration: .1}, {opacity: .7, duration: .05}, {opacity: 1, duration: .12}], overwrite: true});
+function writeTitle() {
+  gsap.set(TX, {strokeDashoffset: 900, fillOpacity: 0}); gsap.set(UL, {strokeDashoffset: 260}); gsap.set(TSVG, {opacity: 1});
+  gsap.timeline({delay: .2})
+    .to(TX[0], {strokeDashoffset: 0, duration: 1.6, ease: 'power1.inOut'})
+    .to(TX[1], {strokeDashoffset: 0, duration: 1.3, ease: 'power1.inOut'}, 1.1)
+    .to(TX, {fillOpacity: 1, duration: .6}, 2.1)
+    .to(UL, {strokeDashoffset: 0, duration: .6, ease: 'power2.out'}, 2.4);
+}
+
 if (window.gsap && window.ScrollTrigger) {
   gsap.registerPlugin(ScrollTrigger);
   gsap.set('#titulo', {xPercent: -50, yPercent: -50, x: 0, y: 0});
@@ -485,7 +500,6 @@ const GEN = [
   {name: 'Salsa', s1: '#22062C', s2: '#A3123F', glow: 'rgba(255,90,138,.6)'}
 ];
   const NIGHT = {s1: '#0E1048', s2: '#2B2C8F', hills: '#1C1B6B', bld: '#14134A', floor: '#120F45', rail: '#3A3590'};
-  const lit = {color: '#FFE3A0', textShadow: '0 0 18px rgba(255,179,26,.9), 0 0 54px rgba(242,51,107,.55)'};
   const T0 = 6.4, STEP = 3.2, genres = gsap.utils.toArray('.genres span'), dots = gsap.utils.toArray('.dots button');
   let goTo = () => {};
   const mark = i => dots.forEach((d, k) => d.setAttribute('aria-current', k === i ? 'true' : 'false'));
@@ -500,7 +514,9 @@ const GEN = [
     $('toLugar').addEventListener('click', jump);
     if (lenis) { lenis.on('scroll', ScrollTrigger.update); gsap.ticker.add(tick); gsap.ticker.lagSmoothing(0); }
     gsap.set('#moon', {y: 520});
-    gsap.set('#titulo', {color: '#17124A', textShadow: '0 0 0px rgba(255,179,26,0), 0 0 0px rgba(242,51,107,0)'});
+    gsap.set('#titulo', {filter: NOGLOW});
+    gsap.set(TSVG, {opacity: 0});
+    Promise.race([document.fonts.load('76px Pacifico'), new Promise(r => setTimeout(r, 2500))]).then(writeTitle);
     const narrow = () => innerWidth < 760;
     const tl = gsap.timeline({defaults: {ease: 'none'}, scrollTrigger: {trigger: '#escena', start: 'top top', end: () => '+=' + innerHeight * (narrow() ? 5.5 : 6.5), scrub: 1, pin: '.stage', anticipatePin: 1, invalidateOnRefresh: true}});
     tl.to('.cue', {opacity: 0, duration: .4}, 0)
@@ -523,8 +539,12 @@ const GEN = [
       .to('#moon', {y: 0, duration: 3.5}, 3)
       .to('.win', {opacity: .9, duration: .5, stagger: {each: .012, from: 'random'}}, 4.2)
       /* El título vuelve arriba convertido en letrero */
-      .to('#titulo', {y: () => -innerHeight * (narrow() ? .08 : .1), scale: () => narrow() ? .6 : .55, duration: 2.2, ease: 'power1.inOut'}, 4.6)
-      .to('#titulo', Object.assign({duration: .9}, lit), 6.2)
+      .to('#titulo', {y: () => -innerHeight * (narrow() ? .08 : .12), scale: () => narrow() ? .68 : .56, duration: 2.2, ease: 'power1.inOut'}, 4.6)
+      /* Se enciende como letrero de neón, con parpadeo */
+      .to(TX, Object.assign({duration: .5}, NEON), 6.2)
+      .to(UL, {stroke: '#FF4F9A', duration: .5}, 6.2)
+      .to('#titulo', {filter: glow('rgba(242,51,107,.6)'), duration: .6}, 6.2)
+      .call(() => tl.scrollTrigger && tl.scrollTrigger.direction > 0 && flicker(), null, 6.25)
       .to('#ritmo', {opacity: 1, duration: .8}, T0);
     /* Carrusel: entra un ritmo por la derecha y el anterior sale por la izquierda;
        las luces se desplazan más lento que los bailarines (otra capa de parallax) */
@@ -535,7 +555,7 @@ const GEN = [
         .fromTo(genres[i], {opacity: 0, yPercent: 70}, {opacity: 1, yPercent: 0, duration: .8}, t + .6)
         .to('#s1', {attr: {'stop-color': g.s1}, duration: 1.6}, t)
         .to('#s2', {attr: {'stop-color': g.s2}, duration: 1.6}, t)
-        .to('#titulo', {textShadow: `0 0 18px rgba(255,179,26,.9), 0 0 54px ${g.glow}`, duration: 1.6}, t)
+        .to('#titulo', {filter: glow(g.glow), duration: 1.6}, t)
         .addLabel('r' + i, t + 1.6);
       if (i) {
         const pc = crews[i - 1];
@@ -558,7 +578,8 @@ const GEN = [
     gsap.set('#hills', {attr: {fill: NIGHT.hills}}); gsap.set('.bld', {attr: {fill: NIGHT.bld}});
     gsap.set('#floor', {attr: {fill: NIGHT.floor}}); gsap.set('#rail', {attr: {fill: NIGHT.rail}});
     gsap.set('#sun', {opacity: 0}); gsap.set('#stars', {opacity: 1}); gsap.set('.win', {opacity: .9});
-    gsap.set('#titulo', Object.assign({y: -innerHeight * (innerWidth < 760 ? .08 : .1), scale: innerWidth < 760 ? .6 : .55}, lit));
+    gsap.set('#titulo', {y: -innerHeight * (innerWidth < 760 ? .08 : .12), scale: innerWidth < 760 ? .68 : .56, filter: glow('rgba(242,51,107,.6)')});
+    gsap.set(TX, Object.assign({strokeDashoffset: 0, fillOpacity: 1}, NEON)); gsap.set(UL, {strokeDashoffset: 0, stroke: '#FF4F9A'});
     gsap.set('#ritmo', {opacity: 1});
     gsap.set('#toLugar', {autoAlpha: 0});
     goTo = i => {
