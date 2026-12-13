@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Reunión social</title>
-<meta name="claude:search" content="Invitación web a una reunión social. Empieza con el título enorme sobre un atardecer rosa; al hacer scroll, con efecto parallax por capas, el sol se pone, se encienden las ventanas y el título se vuelve un letrero luminoso; después un carrusel cambia entre gente bailando disco, banda, cumbia sonidera y salsa, cada ritmo con sus luces y su vestuario. Termina con la ubicación, el Salón Sermon, en forma de boleto de entrada con una ilustración del salón, un pin animado, botón a Google Maps y código QR para abrir la ruta en el celular.">
+<meta name="claude:search" content="Invitación web a una reunión social. Empieza con el título enorme sobre un atardecer rosa; al hacer scroll, con efecto parallax por capas, el sol se pone, se encienden las ventanas y el título se vuelve un letrero luminoso; después un carrusel cambia entre gente bailando disco, banda, cumbia y salsa, cada ritmo con sus luces y su vestuario. Termina con la ubicación, el Salón Sermon, en forma de boleto de entrada con una ilustración del salón, un pin animado, botón a Google Maps y código QR para abrir la ruta en el celular.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,600..900,0..100,0..1&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE occasion: an invitation that feels like the evening itself, warm then electric
    IDEA dusk turning into party night on a rooftop; the title sets like the sun and comes back lit as the venue's sign
-   PICTURE layered SVG scene: sky, sun, moon, hills, city, terrace where four dance crews (disco, banda, cumbia sonidera, salsa) rotate like a carousel, each with its own lights; leaves in front
+   PICTURE layered SVG scene: sky, sun, moon, hills, city, terrace where four dance crews (disco, banda, cumbia, salsa) rotate like a carousel, each with its own lights; leaves in front
    COLOUR rosa mexicano #F2336B, cempasúchil #FFB31A, añil #17124A, noche #120F45, crema #FFF4E0
    TYPE Fraunces 900 soft and wonky for the title, Instrument Sans for the few words
    LAYOUT one pinned full-bleed stage (title alone), then one ticket centred on the night ground */
@@ -104,8 +104,8 @@ h2{font-family:Fraunces,Georgia,serif;font-weight:900;font-variation-settings:"S
       <g id="leafR" fill="#0A0930"></g>
     </svg>
     <div class="ritmo" id="ritmo">
-      <p class="genres" aria-live="polite"><span>Disco</span><span>Banda</span><span>Cumbia sonidera</span><span>Salsa</span></p>
-      <div class="dots" role="group" aria-label="Elegir ritmo"><button type="button" aria-label="Disco"></button><button type="button" aria-label="Banda"></button><button type="button" aria-label="Cumbia sonidera"></button><button type="button" aria-label="Salsa"></button></div>
+      <p class="genres" aria-live="polite"><span>Disco</span><span>Banda</span><span>Cumbia</span><span>Salsa</span></p>
+      <div class="dots" role="group" aria-label="Elegir ritmo"><button type="button" aria-label="Disco"></button><button type="button" aria-label="Banda"></button><button type="button" aria-label="Cumbia"></button><button type="button" aria-label="Salsa"></button></div>
     </div>
     <div class="cue" aria-hidden="true"></div>
   </div>
@@ -246,6 +246,12 @@ function person(parent, o) {
   if (o.guay) { [-9, 9].forEach(x => el('line', {x1: x, y1: -184, x2: x, y2: -124, stroke: 'rgba(0,0,0,.18)', 'stroke-width': 2}, p)); [-1, 1].forEach(s => el('rect', {x: s > 0 ? 3 : -14, y: -146, width: 11, height: 10, rx: 1, fill: 'none', stroke: 'rgba(0,0,0,.18)', 'stroke-width': 2}, p)); }
   if (o.collar) { el('path', {d: 'M-7 -190 L0 -170 L7 -190Z', fill: sk}, p); [-1, 1].forEach(s => el('path', {d: `M${s * 5} -191 L${s * 28} -168 L${s * 4} -178Z`, fill: o.collar}, p)); }
   if (o.offsh) el('path', {d: 'M-31 -186 Q 0 -176 31 -186 L 28 -172 Q 0 -160 -28 -172Z', fill: '#FFFFFF'}, p);
+  if (o.tie) {
+    [-1, 1].forEach(k => el('path', {d: `M0 -190 L${k * 14} -192 L${k * 9} -178Z`, fill: o.collarC || '#FFFFFF'}, p));
+    el('path', {d: 'M-4 -189 L4 -189 L3 -183 L-3 -183Z', fill: o.tie}, p);
+    el('path', {d: 'M-3 -183 L3 -183 L7 -140 L0 -132 L-7 -140Z', fill: o.tie}, p);
+    el('line', {x1: 0, y1: -180, x2: 0, y2: -124, stroke: 'rgba(0,0,0,.15)', 'stroke-width': 1.5}, p);
+  }
   if (o.scarf) el('path', {d: 'M-13 -191 L13 -191 L0 -166Z', fill: '#D7263D'}, p);
   if (o.belt) { el('rect', {x: -20, y: -128, width: 40, height: 6, fill: '#3A2416'}, p); el('rect', {x: -7, y: -131, width: 14, height: 11, rx: 2, fill: '#E8C35A'}, p); }
   if (o.sparkle) for (let i = 0; i < 9; i++) el('circle', {cx: (rnd() * 34 - 17).toFixed(1), cy: (-182 + rnd() * 120).toFixed(1), r: 1.8, fill: '#FFFFFF', opacity: .85}, p);
@@ -312,7 +318,7 @@ const FX = {beams: [], facets: [], tiles: [], cones: [], spots: [], lasers: [], 
   let zz = 'M300 40'; for (let x = 300; x < 1300; x += 20) zz += ` L${x + 10} 58 L${x + 20} 40`; el('path', {d: zz, stroke: '#5A4F78', 'stroke-width': 2, fill: 'none'}, z);
   [420, 610, 800, 990, 1180].forEach(x => { el('rect', {x: x - 15, y: 56, width: 30, height: 22, rx: 4, fill: '#1A1626'}, z); el('ellipse', {cx: x, cy: 78, rx: 13, ry: 4, fill: '#FFD58A'}, z); });
 }
-{ /* Cumbia sonidera: el sonido con su cabina, torres de bocinas, láseres y los saludos del sonidero */
+{ /* Cumbia: el sonido con su cabina, torres de bocinas, láseres y los saludos del sonidero */
   const z = mk('dCumbia');
   el('ellipse', {cx: 800, cy: 940, rx: 470, ry: 66, fill: '#7CFF6B', opacity: .1}, z);
   const L = G({}, z);
@@ -366,8 +372,8 @@ crew('banda', [
   [120, [[-28, 'bm', {skin: SK[3], legs: 'pants', pants: '#1F2A55', top: '#3D7BD9', sleeve: '#3D7BD9', plaid: '#163068', belt: true, shoes: 'boot', shoeC: '#2A1A12', hat: 'texana', hatC: '#1A1626'}], [28, 'bw', {skin: SK[0], legs: 'pants', pants: '#2E4A8F', top: '#F2336B', hair: 'long', hc: '#3A1E12', belt: true, shoes: 'boot', shoeC: '#F3E7D3'}]]]
 ]);
 crew('cumbia', [
-  [-135, [[-28, 'sm', {skin: SK[1], legs: 'pants', pants: '#2E4A8F', top: '#FFFFFF', sleeve: '#FFFFFF', stripe: '#1F9D55', num: '10', hat: 'cap', hatC: '#1A1626', visor: '#1F9D55', shoes: 'sneaker', shoeC: '#1F9D55'}], [28, 'sw', {skin: SK[2], legs: 'pants', pants: '#1A1626', top: '#F2336B', hair: 'pony', hc: '#2A1410', hoops: true, shoes: 'sneaker', shoeC: '#F2336B'}]]],
-  [135, [[-28, 'sm', {skin: SK[3], legs: 'pants', pants: '#3A3550', top: '#FFD23F', sleeve: '#FFD23F', hat: 'cap', hatC: '#FFFFFF', back: true, shoes: 'sneaker', shoeC: '#1A1626'}], [28, 'sw', {skin: SK[0], legs: 'pants', pants: '#4A6BD6', top: '#22B5A8', hair: 'long', hc: '#1E0F14', hoops: true, shoes: 'sneaker', shoeC: '#FFFFFF'}]]]
+  [-135, [[-28, 'sm', {skin: SK[1], legs: 'pants', pants: '#26243A', top: '#FFFFFF', sleeve: '#FFFFFF', tie: '#B3122F', belt: true, hair: 'short', hc: '#1E0F14', shoeC: '#0E0B14'}], [28, 'sw', {skin: SK[2], legs: 'pants', pants: '#1A1626', top: '#F2336B', sleeve: '#F2336B', hair: 'bun', hc: '#2A1410', hoops: true, shoeC: '#1A1626'}]]],
+  [135, [[-28, 'sm', {skin: SK[3], legs: 'pants', pants: '#1F2A55', top: '#BFD9F2', sleeve: '#BFD9F2', tie: '#1F2A55', belt: true, hair: 'short', hc: '#1E0F14', shoeC: '#3A2416'}], [28, 'sw', {skin: SK[0], legs: 'skirt', sw: 34, dress: '#1F9D7A', top: '#1F9D7A', hair: 'long', hc: '#1E0F14', hoops: true, shoeC: '#FFD23F'}]]]
 ]);
 crew('salsa', [
   [-140, [[-30, 'sm', {skin: SK[3], legs: 'pants', pants: '#1A1626', top: '#F3E7D3', sleeve: '#F3E7D3', guay: true, hat: 'fedora', hatC: '#1A1626', shoeC: '#F3E7D3'}], [30, 'sw', {skin: SK[0], legs: 'skirt', sw: 38, dress: '#E11D48', bands: ['#FF6A6A', '#B3122F'], top: '#E11D48', hair: 'long', hc: '#1E0F14', flowers: ['#FFB31A'], shoeC: '#FFB31A'}]]],
@@ -400,7 +406,7 @@ function pose(t, all) {
         u.inner.setAttribute('transform', `translate(${(Math.sin(q / 2) * 12).toFixed(1)} ${(-Math.abs(Math.sin(q)) * 11).toFixed(1)}) scale(${flip(sx).toFixed(3)} 1)`);
         u.ps.forEach(r => { if (r.role === 'bm') { rot(r.aR, -74, 1); rot(r.aL, 62 + Math.sin(q) * 8, -1); } else { rot(r.aL, 74, -1); rot(r.aR, -22, 1); } });
       } else if (c.kind === 'cumbia') {
-        /* Cumbia sonidera: tomados de una mano, paso atrás y al frente; ella gira bajo su brazo cada cuatro tiempos */
+        /* Cumbia: tomados de una mano, paso atrás y al frente; ella gira bajo su brazo cada cuatro tiempos */
         const ph = (B / 4) % 1, spin = ph > .5, sx = spin ? Math.cos((ph - .5) * 2 * 2 * Math.PI) : 1;
         u.inner.setAttribute('transform', `translate(${(Math.sin(q) * 7).toFixed(1)} ${(-Math.abs(Math.sin(q)) * 4).toFixed(1)})`);
         u.ps.forEach(r => {
@@ -467,7 +473,7 @@ if (window.gsap && window.ScrollTrigger) {
 const GEN = [
   {name: 'Disco', s1: '#14093F', s2: '#6A1FA8', glow: 'rgba(255,79,154,.6)'},
   {name: 'Banda', s1: '#1C1030', s2: '#8A3A1C', glow: 'rgba(255,176,74,.6)'},
-  {name: 'Cumbia sonidera', s1: '#0A0F2A', s2: '#14606B', glow: 'rgba(124,255,107,.5)'},
+  {name: 'Cumbia', s1: '#0A0F2A', s2: '#14606B', glow: 'rgba(124,255,107,.5)'},
   {name: 'Salsa', s1: '#22062C', s2: '#A3123F', glow: 'rgba(255,90,138,.6)'}
 ];
   const NIGHT = {s1: '#0E1048', s2: '#2B2C8F', hills: '#1C1B6B', bld: '#14134A', floor: '#120F45', rail: '#3A3590'};
