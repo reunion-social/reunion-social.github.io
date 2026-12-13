@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Reunión social</title>
-<meta name="claude:search" content="Invitación web a una reunión social. Empieza con el título enorme sobre un atardecer rosa; al hacer scroll, con efecto parallax por capas, el sol se pone, se encienden las ventanas y las guirnaldas, suben bailarines y el título se vuelve un letrero luminoso. Termina con la ubicación, el Salón Sermon, en forma de boleto de entrada con una ilustración del salón, un pin animado, botón a Google Maps y código QR para abrir la ruta en el celular.">
+<meta name="claude:search" content="Invitación web a una reunión social. Empieza con el título enorme sobre un atardecer rosa; al hacer scroll, con efecto parallax por capas, el sol se pone, se encienden las ventanas y el título se vuelve un letrero luminoso; después un carrusel cambia entre gente bailando disco, banda, cumbia y salsa, cada ritmo con sus luces y su vestuario. Termina con la ubicación, el Salón Sermon, en forma de boleto de entrada con una ilustración del salón, un pin animado, botón a Google Maps y código QR para abrir la ruta en el celular.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,600..900,0..100,0..1&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE occasion: an invitation that feels like the evening itself, warm then electric
    IDEA dusk turning into party night on a rooftop; the title sets like the sun and comes back lit as the venue's sign
-   PICTURE layered SVG scene: sky, sun, moon, hills, city, terrace with dancers, garlands and leaves in front
+   PICTURE layered SVG scene: sky, sun, moon, hills, city, terrace where four dance crews (disco, banda, cumbia, salsa) rotate like a carousel, each with its own lights; leaves in front
    COLOUR rosa mexicano #F2336B, cempasúchil #FFB31A, añil #17124A, noche #120F45, crema #FFF4E0
    TYPE Fraunces 900 soft and wonky for the title, Instrument Sans for the few words
    LAYOUT one pinned full-bleed stage (title alone), then one ticket centred on the night ground */
@@ -29,6 +29,14 @@ body{background:var(--noche);color:var(--crema);font:17px/1.55 "Instrument Sans"
 .cue{position:absolute;left:50%;bottom:28px;width:2px;height:56px;margin-left:-1px;background:rgba(23,18,74,.25);overflow:hidden}
 .cue::after{content:"";position:absolute;left:0;top:-20px;width:2px;height:20px;background:var(--anil);animation:cue 1.8s ease-in-out infinite}
 @keyframes cue{to{transform:translateY(76px)}}
+.ritmo{position:absolute;left:0;right:0;top:40%;text-align:center;opacity:0;pointer-events:none}
+.genres{position:relative;height:1.15em;margin:0;font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:800;font-variation-settings:"SOFT" 100,"WONK" 1;font-size:clamp(30px,3.6vw,46px);line-height:1.15;color:var(--crema)}
+.genres span{position:absolute;left:0;right:0;top:0;opacity:0}
+.dots{display:flex;justify-content:center;gap:4px;margin-top:10px;pointer-events:auto}
+.dots button{width:30px;height:30px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+.dots button::before{content:"";width:10px;height:10px;border-radius:50%;border:2px solid var(--crema);transition:background .2s,transform .2s}
+.dots button[aria-current="true"]::before{background:var(--crema);transform:scale(1.15)}
+.dots button:focus-visible{outline:2px solid var(--cempa);border-radius:50%}
 #lugar{background:var(--noche);padding:clamp(72px,12vw,160px) max(5vw,16px) clamp(80px,12vw,150px)}
 .ticket{position:relative;max-width:1060px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) 260px;border-radius:22px;color:var(--anil);will-change:transform}
 .t-main{background:var(--cempa);border-radius:22px 0 0 22px;padding:clamp(28px,4vw,52px);display:grid;grid-template-columns:280px minmax(0,1fr);gap:8px 40px;align-items:center}
@@ -58,6 +66,7 @@ h2{font-family:Fraunces,Georgia,serif;font-weight:900;font-variation-settings:"S
 @media(max-width:760px){
   #titulo{font-size:min(21vw,130px);white-space:normal}
   #titulo span{display:block}
+  .ritmo{top:47%}
   .ticket{grid-template-columns:minmax(0,1fr)}
   .t-main{border-radius:22px 22px 0 0;grid-template-columns:minmax(0,1fr)}
   .venue{max-width:300px;margin:0 auto 8px}
@@ -87,13 +96,17 @@ h2{font-family:Fraunces,Georgia,serif;font-weight:900;font-variation-settings:"S
       <g id="city"></g>
       <rect id="floor" x="-400" y="820" width="2400" height="600" fill="#7A1450"/>
       <g id="rail" fill="#F6C9A8"><rect x="-400" y="776" width="2400" height="7"/></g>
+      <g id="deco"></g>
       <g id="dancers"></g>
     </svg>
     <svg id="front" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-      <g id="lights"></g>
       <g id="leafL" fill="#0A0930"></g>
       <g id="leafR" fill="#0A0930"></g>
     </svg>
+    <div class="ritmo" id="ritmo">
+      <p class="genres" aria-live="polite"><span>Disco</span><span>Banda</span><span>Cumbia</span><span>Salsa</span></p>
+      <div class="dots" role="group" aria-label="Elegir ritmo"><button type="button" aria-label="Disco"></button><button type="button" aria-label="Banda"></button><button type="button" aria-label="Cumbia"></button><button type="button" aria-label="Salsa"></button></div>
+    </div>
     <div class="cue" aria-hidden="true"></div>
   </div>
 </section>
@@ -178,19 +191,6 @@ for (let x = -20; x < 1620;) {
 }
 for (let x = 10; x < 1600; x += 64) el('rect', {x, y: 783, width: 6, height: 37}, $('rail'));
 
-/* Guirnaldas de focos */
-const lights = $('lights');
-[[-20, 30, 260, 15, 0], [-20, -10, 170, 13, .5]].forEach(([x0, y0, sag, n, off]) => {
-  const p = t => { const u = 1 - t; return [u * u * x0 + 2 * u * t * 800 + t * t * 1620, u * u * y0 + 2 * u * t * (y0 + sag * 2) + t * t * y0]; };
-  el('path', {d: `M${x0} ${y0} Q 800 ${y0 + sag * 2} 1620 ${y0}`, stroke: '#0A0930', 'stroke-width': 3, fill: 'none'}, lights);
-  for (let i = 0; i < n; i++) {
-    const [x, y] = p((i + .5 + off) / (n + off));
-    el('line', {x1: x, y1: y, x2: x, y2: y + 16, stroke: '#0A0930', 'stroke-width': 3}, lights);
-    el('circle', {class: 'glow', cx: x, cy: y + 28, r: 30, fill: '#FFB31A', opacity: 0}, lights);
-    el('circle', {class: 'bulb', cx: x, cy: y + 28, r: 11, fill: '#4A3A40'}, lights);
-  }
-});
-
 /* Hojas en primer plano, en las esquinas */
 const frond = 'M0 0 C 70 -46 240 -70 400 -26 C 250 -8 90 14 0 0Z';
 [-62, -44, -26, -10, 6].forEach((a, i) => {
@@ -199,65 +199,215 @@ const frond = 'M0 0 C 70 -46 240 -70 400 -26 C 250 -8 90 14 0 0Z';
   el('path', {d: frond, transform: `translate(1630 1030) scale(-1 1) rotate(${a}) scale(${s})`}, $('leafR'));
 });
 
-/* Bailarines: figuras planas; cada brazo gira desde el hombro */
-const SK = ['#7A4A32', '#5C3423', '#9A6340', '#6B3D2A'];
-const dancers = [];
-function person(g, o) {
-  const p = el('g', {}, g);
-  if (o.skirt) {
-    el('path', {d: `M-18 -128 C -30 -100 -${o.skirt} -60 -${o.skirt + 6} -40 Q 0 -26 ${o.skirt + 6} -40 C ${o.skirt} -60 30 -100 18 -128Z`, fill: o.dress}, p);
-    if (o.band) el('path', {d: `M-${o.skirt - 2} -58 Q 0 -44 ${o.skirt - 2} -58 L ${o.skirt + 6} -40 Q 0 -26 -${o.skirt + 6} -40Z`, fill: o.band}, p);
-    [-9, 9].forEach(x => el('line', {x1: x, y1: -40, x2: x * 1.3, y2: -6, stroke: o.skin, 'stroke-width': 11, 'stroke-linecap': 'round'}, p));
+/* Cuatro ritmos en carrusel: disco, banda, cumbia y salsa */
+const SK = ['#9A6340', '#5C3423', '#B57B4E', '#6B3D2A'];
+const G = (attrs, parent) => el('g', attrs || {}, parent);
+let uid = 0;
+
+/* Una persona plana: pies en y 0, hombros en y -182; cada brazo gira desde el hombro */
+function person(parent, o) {
+  const p = G({}, parent), sk = o.skin;
+  if (o.hair === 'long') el('path', {d: 'M-19 -214 Q -23 -178 -25 -158 L 25 -158 Q 23 -178 19 -214Z', fill: o.hc}, p);
+  if (o.hair === 'afro') el('circle', {cx: 0, cy: -214, r: 31, fill: o.hc}, p);
+  let feet, skirt = null;
+  if (o.legs === 'skirt') {
+    const w = o.sw || 40, bot = o.long ? -8 : -46, W = w + 6;
+    feet = [[-11, -6], [11, -6]];
+    [-9, 9].forEach(x => el('line', {x1: x, y1: bot, x2: x * 1.25, y2: -6, stroke: sk, 'stroke-width': 10, 'stroke-linecap': 'round'}, p));
+    skirt = G({}, p);
+    const d = `M-18 -128 C -26 -100 ${-w} ${bot - 34} ${-W} ${bot} Q 0 ${bot + 12} ${W} ${bot} C ${w} ${bot - 34} 26 -100 18 -128Z`;
+    el('path', {d, fill: o.dress}, skirt);
+    if (o.bands) {
+      const id = 'sk' + (++uid), cp = el('clipPath', {id}, skirt); el('path', {d}, cp);
+      const bg = G({'clip-path': `url(#${id})`}, skirt);
+      o.bands.forEach((c, i) => { const y = bot - i * 17; el('path', {d: `M-90 ${y - 12} Q 0 ${y} 90 ${y - 12} L 90 ${y + 20} L -90 ${y + 20}Z`, fill: c}, bg); el('path', {d: `M-90 ${y - 12} Q 0 ${y} 90 ${y - 12}`, stroke: 'rgba(255,255,255,.35)', 'stroke-width': 2, fill: 'none'}, bg); });
+    }
+  } else if (o.legs === 'flare') {
+    feet = [[-14, -4], [14, -4]];
+    [-1, 1].forEach(s => el('path', {d: `M${s} -124 L${s * 19} -124 L${s * 17} -66 L${s * 28} -4 L${s * -1} -4 L${s * 4} -66Z`, fill: o.pants}, p));
   } else {
-    [-10, 10].forEach(x => el('line', {x1: x, y1: -122, x2: x * 1.35, y2: -8, stroke: o.pants, 'stroke-width': 16, 'stroke-linecap': 'round'}, p));
+    feet = [[-13, -8], [13, -8]];
+    [-10, 10].forEach(x => el('line', {x1: x, y1: -122, x2: x * 1.3, y2: -10, stroke: o.pants, 'stroke-width': 16, 'stroke-linecap': 'round'}, p));
   }
+  feet.forEach(([fx, fy], i) => {
+    const s = i ? 1 : -1, c = o.shoeC || '#1A1626';
+    if (o.shoes === 'boot') el('path', {d: `M${fx - 8} ${fy - 20} L${fx + 8} ${fy - 20} L${fx + 8} ${fy + 2} L${fx + s * 17} ${fy + 4} L${fx + s * 17} ${fy + 9} L${fx - s * 9} ${fy + 9}Z`, fill: c}, p);
+    else if (o.shoes === 'platform') el('rect', {x: fx - 11, y: fy - 2, width: 22, height: 13, rx: 2, fill: c}, p);
+    else el('ellipse', {cx: fx + s * 3, cy: fy + 4, rx: 10, ry: 5, fill: c}, p);
+  });
+  if (skirt) p.appendChild(skirt);
   el('path', {d: 'M-25 -186 Q 0 -194 25 -186 L 19 -122 L -19 -122Z', fill: o.top}, p);
-  const arms = [-1, 1].map(s => { const a = el('g', {}, p); el('line', {x1: 24 * s, y1: -182, x2: 24 * s, y2: -112, stroke: o.sleeve || o.skin, 'stroke-width': 12, 'stroke-linecap': 'round'}, a); return a; });
-  el('circle', {cx: 0, cy: -208, r: 17, fill: o.skin}, p);
-  if (o.hair) el('path', {d: 'M-17 -210 A 17 17 0 0 1 17 -210 Q 0 -218 -17 -210Z', fill: o.hair}, p);
-  if (o.bun) el('circle', {cx: 0, cy: -228, r: 9, fill: o.hair}, p);
-  if (o.flower) el('circle', {cx: 13, cy: -222, r: 6, fill: o.flower}, p);
-  if (o.hat) { el('path', {d: 'M-15 -222 Q -14 -244 0 -242 Q 14 -244 15 -222Z', fill: o.hat}, p); el('ellipse', {cx: 0, cy: -222, rx: 36, ry: 7, fill: o.hat}, p); }
-  return {p, aL: arms[0], aR: arms[1]};
+  if (o.plaid) {
+    for (let x = -15; x <= 15; x += 10) el('line', {x1: x, y1: -188, x2: x * .8, y2: -123, stroke: o.plaid, 'stroke-width': 3, opacity: .6}, p);
+    for (let y = -176; y < -124; y += 14) { const h = 25 - (y + 186) * 6 / 64; el('line', {x1: -h, y1: y, x2: h, y2: y, stroke: o.plaid, 'stroke-width': 3, opacity: .6}, p); }
+  }
+  if (o.guay) { [-9, 9].forEach(x => el('line', {x1: x, y1: -184, x2: x, y2: -124, stroke: 'rgba(0,0,0,.18)', 'stroke-width': 2}, p)); [-1, 1].forEach(s => el('rect', {x: s > 0 ? 3 : -14, y: -146, width: 11, height: 10, rx: 1, fill: 'none', stroke: 'rgba(0,0,0,.18)', 'stroke-width': 2}, p)); }
+  if (o.collar) { el('path', {d: 'M-7 -190 L0 -170 L7 -190Z', fill: sk}, p); [-1, 1].forEach(s => el('path', {d: `M${s * 5} -191 L${s * 28} -168 L${s * 4} -178Z`, fill: o.collar}, p)); }
+  if (o.offsh) el('path', {d: 'M-31 -186 Q 0 -176 31 -186 L 28 -172 Q 0 -160 -28 -172Z', fill: '#FFFFFF'}, p);
+  if (o.scarf) el('path', {d: 'M-13 -191 L13 -191 L0 -166Z', fill: '#D7263D'}, p);
+  if (o.belt) { el('rect', {x: -20, y: -128, width: 40, height: 6, fill: '#3A2416'}, p); el('rect', {x: -7, y: -131, width: 14, height: 11, rx: 2, fill: '#E8C35A'}, p); }
+  if (o.sparkle) for (let i = 0; i < 9; i++) el('circle', {cx: (rnd() * 34 - 17).toFixed(1), cy: (-182 + rnd() * 120).toFixed(1), r: 1.8, fill: '#FFFFFF', opacity: .85}, p);
+  const arms = [-1, 1].map(s => {
+    const a = G({}, p);
+    el('line', {x1: 24 * s, y1: -182, x2: 24 * s, y2: -114, stroke: sk, 'stroke-width': 11, 'stroke-linecap': 'round'}, a);
+    if (o.sleeve) el('line', {x1: 24 * s, y1: -182, x2: 24 * s, y2: o.shortSleeve ? -160 : -124, stroke: o.sleeve, 'stroke-width': 13, 'stroke-linecap': 'round'}, a);
+    if (o.candle === s) {
+      el('rect', {x: 24 * s - 3, y: -110, width: 6, height: 24, rx: 1, fill: '#FFF4E0'}, a);
+      el('circle', {cx: 24 * s, cy: -78, r: 18, fill: '#FFB31A', opacity: .25}, a);
+      a.flame = el('ellipse', {cx: 24 * s, cy: -78, rx: 5, ry: 9, fill: '#FFD36B'}, a);
+    }
+    return a;
+  });
+  el('circle', {cx: 0, cy: -208, r: 17, fill: sk}, p);
+  if (o.hair && o.hair !== 'afro') el('path', {d: 'M-17 -210 A 17 17 0 0 1 17 -210 Q 0 -218 -17 -210Z', fill: o.hc}, p);
+  if (o.hair === 'bun') el('circle', {cx: 0, cy: -229, r: 9, fill: o.hc}, p);
+  (o.flowers || []).forEach((c, i) => el('circle', {cx: i ? -13 : 13, cy: i ? -224 : -222, r: i ? 5 : 6.5, fill: c}, p));
+  const hc = o.hatC;
+  if (o.hat === 'texana') {
+    el('path', {d: 'M-15 -224 L-14 -246 Q -7 -240 0 -244 Q 7 -240 14 -246 L15 -224Z', fill: hc}, p);
+    el('rect', {x: -15, y: -230, width: 30, height: 4, fill: 'rgba(0,0,0,.3)'}, p);
+    el('path', {d: 'M-36 -232 Q -38 -224 -28 -223 Q 0 -218 28 -223 Q 38 -224 36 -232 Q 28 -226 0 -226 Q -28 -226 -36 -232Z', fill: hc}, p);
+  } else if (o.hat === 'fedora') {
+    el('path', {d: 'M-14 -223 L-12 -243 Q 0 -237 12 -243 L14 -223Z', fill: hc}, p);
+    el('rect', {x: -14, y: -230, width: 28, height: 5, fill: '#B3122F'}, p);
+    el('ellipse', {cx: 0, cy: -223, rx: 25, ry: 5, fill: hc}, p);
+  } else if (o.hat === 'vueltiao') {
+    el('path', {d: 'M-13 -223 Q -12 -243 0 -243 Q 12 -243 13 -223Z', fill: '#EFE2C0'}, p);
+    [-236, -229].forEach(y => el('line', {x1: -12, y1: y, x2: 12, y2: y, stroke: '#1B1410', 'stroke-width': 2.5}, p));
+    el('ellipse', {cx: 0, cy: -223, rx: 44, ry: 7, fill: '#EFE2C0'}, p);
+    [36, 26].forEach(r => el('ellipse', {cx: 0, cy: -223, rx: r, ry: r / 6.3, fill: 'none', stroke: '#1B1410', 'stroke-width': 2.2}, p));
+  }
+  return {p, aL: arms[0], aR: arms[1], skirt};
 }
-const dg = $('dancers');
-function group(x, kind, people) {
-  const g = el('g', {class: 'dancer'}, dg), at = el('g', {transform: `translate(${x} 968)`}, g), inner = el('g', {}, at);
-  const ps = people.map(([dx, o]) => { const r = person(inner, o); r.dx = dx; r.p.setAttribute('transform', `translate(${dx} 0)`); return r; });
-  dancers.push({g, inner, x, kind, ps, ph: dancers.length * 1.7});
+
+/* Decoración de cada ritmo (luces, objetos) */
+const deco = $('deco'), dg = $('dancers');
+const mk = id => G({id, class: 'deco', style: 'opacity:0'}, deco);
+const FX = {beams: [], facets: [], tiles: [], cones: [], embers: [], spots: []};
+{ /* Disco: bola de espejos, haces de color y piso iluminado */
+  const z = mk('dDisco');
+  [[860, 44], [1100, 60], [1400, 80]].forEach(([W, h], r) => { const y = 846 + [0, 48, 112][r], n = 12; for (let i = 0; i < n; i++) FX.tiles.push(el('rect', {x: (800 - W / 2 + i * W / n + 3).toFixed(0), y, width: (W / n - 6).toFixed(0), height: h, rx: 3, fill: '#2A1F6B'}, z)); });
+  ['#FF4F9A', '#FFD23F', '#9FE6FF', '#FF4F9A', '#9FE6FF'].forEach((c, i) => { const b = el('path', {d: 'M800 170 L730 1000 L870 1000Z', fill: c, opacity: .17}, z); b.a0 = -44 + i * 22; FX.beams.push(b); });
+  el('line', {x1: 800, y1: -300, x2: 800, y2: 112, stroke: '#C9D1E6', 'stroke-width': 3}, z);
+  const cp = el('clipPath', {id: 'ballClip'}, z); el('circle', {cx: 800, cy: 170, r: 58}, cp);
+  el('circle', {cx: 800, cy: 170, r: 58, fill: '#8C94AE'}, z);
+  const fg = G({'clip-path': 'url(#ballClip)'}, z);
+  for (let y = 112; y < 228; y += 12) for (let x = 742; x < 858; x += 12) FX.facets.push(el('rect', {x, y, width: 10.5, height: 10.5, fill: ['#E7ECF7', '#B8C1D9', '#9AA3BC'][Math.floor(rnd() * 3)]}, fg));
+  el('circle', {cx: 780, cy: 150, r: 14, fill: '#FFFFFF', opacity: .7}, z);
 }
-group(800, 'spin', [[0, {skin: SK[0], dress: '#F2336B', band: '#FFB31A', skirt: 62, top: '#FFF4E0', hair: '#1E0F14', bun: true, flower: '#FFB31A'}]]);
-group(640, 'banda', [[-26, {skin: SK[1], top: '#FFB31A', sleeve: '#FFB31A', pants: '#3D4BA8', hat: '#FFF4E0'}], [26, {skin: SK[2], dress: '#FFF4E0', skirt: 34, top: '#22B5A8', hair: '#1E0F14'}]]);
-group(965, 'salsa', [[-30, {skin: SK[3], top: '#FFF4E0', sleeve: '#FFF4E0', pants: '#0A0930', hat: '#0A0930'}], [30, {skin: SK[0], dress: '#FFB31A', skirt: 40, top: '#FFB31A', hair: '#1E0F14'}]]);
-group(420, 'point', [[0, {skin: SK[2], top: '#22B5A8', sleeve: '#22B5A8', pants: '#FFF4E0', hair: '#1E0F14'}]]);
-group(1185, 'arms', [[0, {skin: SK[1], dress: '#22B5A8', skirt: 38, top: '#F2336B', hair: '#1E0F14', hat: '#FFF4E0'}]]);
+{ /* Banda: estructura de luces cálidas sobre el escenario */
+  const z = mk('dBanda');
+  [420, 610, 800, 990, 1180].forEach(x => { const c = el('path', {d: `M${x} 78 L${x - 150} 1000 L${x + 150} 1000Z`, fill: '#FFB04A', opacity: .14}, z); c.x = x; FX.cones.push(c); });
+  [330, 1270].forEach(x => el('line', {x1: x, y1: -300, x2: x, y2: 42, stroke: '#4A4060', 'stroke-width': 4}, z));
+  el('rect', {x: 300, y: 40, width: 1000, height: 18, fill: '#2A2340'}, z);
+  let zz = 'M300 40'; for (let x = 300; x < 1300; x += 20) zz += ` L${x + 10} 58 L${x + 20} 40`; el('path', {d: zz, stroke: '#5A4F78', 'stroke-width': 2, fill: 'none'}, z);
+  [420, 610, 800, 990, 1180].forEach(x => { el('rect', {x: x - 15, y: 56, width: 30, height: 22, rx: 4, fill: '#1A1626'}, z); el('ellipse', {cx: x, cy: 78, rx: 13, ry: 4, fill: '#FFD58A'}, z); });
+}
+{ /* Cumbia: luz de velas y chispas que suben */
+  const z = mk('dCumbia');
+  el('ellipse', {cx: 800, cy: 935, rx: 470, ry: 70, fill: '#FF8A2A', opacity: .2}, z);
+  for (let i = 0; i < 40; i++) { const e = el('circle', {cx: (480 + rnd() * 640).toFixed(0), cy: 0, r: (1.5 + rnd() * 2.5).toFixed(1), fill: '#FFC14D'}, z); e.y0 = rnd(); e.v = .05 + rnd() * .08; e.x0 = +e.getAttribute('cx'); FX.embers.push(e); }
+}
+{ /* Salsa: telón rojo y reflectores rosados que se cruzan */
+  const z = mk('dSalsa');
+  [[380, 940], [1220, 660]].forEach(([x, tx]) => { const s = el('path', {d: `M${x} -20 L${tx - 120} 1000 L${tx + 120} 1000Z`, fill: '#FF5A8A', opacity: .16}, z); s.x = x; FX.spots.push(s); });
+  [1, -1].forEach(s => {
+    const g = G({transform: s > 0 ? '' : 'translate(1600 0) scale(-1 1)'}, z);
+    el('path', {d: 'M-200 -300 L690 -300 L690 -20 Q 600 70 470 40 Q 330 150 170 120 Q 40 230 -200 330Z', fill: '#9E0F2E'}, g);
+    [120, 280, 450, 600].forEach(x => el('path', {d: `M${x} -300 L${x} ${-20 + (690 - x) * .25}`, stroke: '#7A0A22', 'stroke-width': 6}, g));
+    el('path', {d: 'M690 -20 Q 600 70 470 40 Q 330 150 170 120 Q 40 230 -200 330', stroke: '#E8B04A', 'stroke-width': 7, fill: 'none'}, g);
+  });
+}
+
+/* Los bailarines de cada ritmo */
+const crews = [];
+function crew(kind, units) {
+  const g = G({class: 'crew'}, dg), at = G({transform: 'translate(800 968)'}, g);
+  const us = units.map(([x, people], i) => {
+    const u = G({transform: `translate(${x} 0)`}, at), inner = G({}, u);
+    const ps = people.map(([dx, role, o]) => { const w = G({transform: `translate(${dx} 0)`}, inner), r = person(w, o); return Object.assign(r, {w, dx, role}); });
+    return {inner, ps, ph: i * 1.37};
+  });
+  crews.push({kind, g, us, at});
+}
+crew('disco', [
+  [-175, [[0, 'point', {skin: SK[1], legs: 'flare', pants: '#FFF4E0', top: '#FF4F9A', sleeve: '#FF4F9A', collar: '#FFF4E0', hair: 'afro', hc: '#1E0F14', shoes: 'platform', shoeC: '#FFD23F'}]]],
+  [0, [[0, 'roll', {skin: SK[2], legs: 'flare', pants: '#FFD23F', top: '#FFD23F', sparkle: true, hair: 'long', hc: '#2A1410', shoes: 'platform', shoeC: '#FFF4E0'}]]],
+  [175, [[0, 'point', {skin: SK[0], legs: 'flare', pants: '#22B5A8', top: '#9FE6FF', sleeve: '#9FE6FF', collar: '#22B5A8', hair: 'short', hc: '#1E0F14', shoes: 'platform', shoeC: '#1A1626'}]]]
+]);
+crew('banda', [
+  [-120, [[-28, 'bm', {skin: SK[1], legs: 'pants', pants: '#2E4A8F', top: '#C8323A', sleeve: '#C8323A', plaid: '#6E0F18', belt: true, shoes: 'boot', shoeC: '#6B3A1E', hat: 'texana', hatC: '#F3E7D3'}], [28, 'bw', {skin: SK[2], legs: 'skirt', sw: 30, dress: '#22B5A8', top: '#FFF4E0', hair: 'long', hc: '#1E0F14', shoes: 'boot', shoeC: '#6B3A1E'}]]],
+  [120, [[-28, 'bm', {skin: SK[3], legs: 'pants', pants: '#1F2A55', top: '#3D7BD9', sleeve: '#3D7BD9', plaid: '#163068', belt: true, shoes: 'boot', shoeC: '#2A1A12', hat: 'texana', hatC: '#1A1626'}], [28, 'bw', {skin: SK[0], legs: 'pants', pants: '#2E4A8F', top: '#F2336B', hair: 'long', hc: '#3A1E12', belt: true, shoes: 'boot', shoeC: '#F3E7D3'}]]]
+]);
+crew('cumbia', [
+  [-160, [[0, 'cw', {skin: SK[2], legs: 'skirt', long: true, sw: 62, dress: '#F2336B', bands: ['#FFB31A', '#FFF4E0', '#FFB31A'], top: '#FFFFFF', offsh: true, hair: 'bun', hc: '#1E0F14', flowers: ['#FF4F9A', '#FFB31A'], candle: 1}]]],
+  [0, [[0, 'cm', {skin: SK[1], legs: 'pants', pants: '#FFF4E0', top: '#FFFFFF', sleeve: '#FFFFFF', scarf: true, hat: 'vueltiao', shoeC: '#EFE2C0'}]]],
+  [160, [[0, 'cw', {skin: SK[0], legs: 'skirt', long: true, sw: 62, dress: '#2F6FD6', bands: ['#FFF4E0', '#FFB31A', '#FFF4E0'], top: '#FFFFFF', offsh: true, hair: 'bun', hc: '#1E0F14', flowers: ['#FFF4E0', '#F2336B'], candle: 1}]]]
+]);
+crew('salsa', [
+  [-140, [[-30, 'sm', {skin: SK[3], legs: 'pants', pants: '#1A1626', top: '#F3E7D3', sleeve: '#F3E7D3', guay: true, hat: 'fedora', hatC: '#1A1626', shoeC: '#F3E7D3'}], [30, 'sw', {skin: SK[0], legs: 'skirt', sw: 38, dress: '#E11D48', bands: ['#FF6A6A', '#B3122F'], top: '#E11D48', hair: 'long', hc: '#1E0F14', flowers: ['#FFB31A'], shoeC: '#FFB31A'}]]],
+  [140, [[-30, 'sm', {skin: SK[2], legs: 'pants', pants: '#F3E7D3', top: '#1A1626', sleeve: '#1A1626', hat: 'fedora', hatC: '#F3E7D3', shoeC: '#1A1626'}], [30, 'sw', {skin: SK[1], legs: 'skirt', sw: 38, dress: '#FFB31A', bands: ['#FFD36B', '#E08A00'], top: '#FFB31A', hair: 'long', hc: '#2A1410', shoeC: '#E11D48'}]]]
+]);
+/* En pantallas anchas los bailarines se ven más grandes */
+const fit = () => crews.forEach(c => c.at.setAttribute('transform', `translate(800 968) scale(${innerWidth >= 760 ? 1.3 : 1})`));
+fit(); addEventListener('resize', fit);
+const decos = ['dDisco', 'dBanda', 'dCumbia', 'dSalsa'].map($);
+crews.forEach((c, i) => c.deco = decos[i]);
 
 const rot = (g, a, s) => g.setAttribute('transform', `rotate(${a.toFixed(1)} ${24 * s} -182)`);
-function pose(t) {
-  const b = t * 2;
-  dancers.forEach(d => {
-    const q = b * Math.PI + d.ph, bob = Math.abs(Math.sin(q)) * 7;
-    if (d.kind === 'spin') {
-      const sx = Math.cos(b * Math.PI / 4 + d.ph);
-      d.inner.setAttribute('transform', `translate(0 ${-bob}) scale(${(Math.sign(sx) * Math.max(.22, Math.abs(sx))).toFixed(3)} 1)`);
-      rot(d.ps[0].aL, 150 + Math.sin(q) * 14, -1); rot(d.ps[0].aR, -55 - Math.sin(q) * 10, 1);
-    } else if (d.kind === 'banda') {
-      d.inner.setAttribute('transform', `translate(${(Math.sin(q / 2) * 14).toFixed(1)} ${-bob}) rotate(${(Math.sin(q / 2) * 3).toFixed(1)})`);
-      rot(d.ps[0].aL, 40, -1); rot(d.ps[0].aR, -78, 1); rot(d.ps[1].aL, 78, -1); rot(d.ps[1].aR, -40, 1);
-    } else if (d.kind === 'salsa') {
-      d.inner.setAttribute('transform', `translate(0 ${-bob * .6})`);
-      const m = d.ps[0], w = d.ps[1], sx = Math.cos(b * Math.PI / 3 + d.ph);
-      w.p.setAttribute('transform', `translate(${w.dx} 0) scale(${(Math.sign(sx) * Math.max(.22, Math.abs(sx))).toFixed(3)} 1)`);
-      rot(m.aR, -165 + Math.sin(q) * 8, 1); rot(m.aL, 30, -1); rot(w.aL, 160, -1); rot(w.aR, -30, 1);
-    } else if (d.kind === 'point') {
-      const up = Math.sin(b * Math.PI / 2) > 0;
-      d.inner.setAttribute('transform', `translate(0 ${-bob}) rotate(${(Math.sin(q) * 3).toFixed(1)})`);
-      rot(d.ps[0].aR, up ? -150 : 30, 1); rot(d.ps[0].aL, 35, -1);
-    } else {
-      d.inner.setAttribute('transform', `translate(0 ${-bob})`);
-      rot(d.ps[0].aL, 140 + Math.sin(q) * 25, -1); rot(d.ps[0].aR, -140 - Math.sin(q + 1) * 25, 1);
-    }
+const flip = v => (Math.sign(v) || 1) * Math.max(.2, Math.abs(v));
+const shown = n => !window.gsap || Math.abs(gsap.getProperty(n, 'x')) < 1150 && +gsap.getProperty(n, 'opacity') > .01;
+function pose(t, all) {
+  const b = t * 2; /* pulsos */
+  crews.forEach(c => {
+    if (!all && !shown(c.g)) return;
+    c.us.forEach(u => {
+      const B = b + u.ph, q = B * Math.PI;
+      if (c.kind === 'disco') {
+        /* «The point»: el brazo arriba en diagonal y luego cruzado; golpe de cadera */
+        const up = Math.floor(B) % 2 === 0, r = u.ps[0];
+        u.inner.setAttribute('transform', `translate(0 ${(-Math.abs(Math.sin(q)) * 6).toFixed(1)}) rotate(${(Math.sin(q) * 5).toFixed(1)})`);
+        if (r.role === 'point') { rot(r.aR, up ? -150 : 28, 1); rot(r.aL, 24, -1); }
+        else { rot(r.aL, 80 + Math.sin(q * 2) * 22, -1); rot(r.aR, -80 + Math.sin(q * 2 + 1.4) * 22, 1); }
+      } else if (c.kind === 'banda') {
+        /* Pareja abrazada, brinquitos y una vuelta cada ocho tiempos */
+        const ph = (B / 8) % 1, sx = ph > .75 ? Math.cos((ph - .75) * 4 * 2 * Math.PI) : 1;
+        u.inner.setAttribute('transform', `translate(${(Math.sin(q / 2) * 12).toFixed(1)} ${(-Math.abs(Math.sin(q)) * 11).toFixed(1)}) scale(${flip(sx).toFixed(3)} 1)`);
+        u.ps.forEach(r => { if (r.role === 'bm') { rot(r.aR, -74, 1); rot(r.aL, 62 + Math.sin(q) * 8, -1); } else { rot(r.aL, 74, -1); rot(r.aR, -22, 1); } });
+      } else if (c.kind === 'cumbia') {
+        /* Pasos cortos arrastrados; vela en alto y la falda abierta con la otra mano */
+        const r = u.ps[0];
+        if (r.role === 'cw') {
+          u.inner.setAttribute('transform', `translate(${(Math.sin(q / 2) * 12).toFixed(1)} ${(-Math.abs(Math.sin(q)) * 3).toFixed(1)})`);
+          rot(r.aR, -166 + Math.sin(q) * 6, 1); rot(r.aL, 44 + Math.sin(q) * 14, -1);
+          r.skirt.setAttribute('transform', `rotate(${(Math.sin(q) * 6).toFixed(1)} 0 -128)`);
+          r.aR.flame.setAttribute('ry', (8 + Math.random() * 3).toFixed(1));
+        } else {
+          u.inner.setAttribute('transform', `translate(${(Math.sin(q / 2 + 1) * 20).toFixed(1)} ${(-Math.abs(Math.sin(q)) * 4).toFixed(1)}) rotate(${(Math.sin(q / 2) * 4).toFixed(1)})`);
+          rot(r.aR, -112 + Math.sin(q) * 18, 1); rot(r.aL, 14, -1);
+        }
+      } else {
+        /* Salsa: tres pasos y una pausa; ella gira cada ocho tiempos */
+        const s4 = B % 4, step = s4 < 3 ? Math.sin(s4 / 3 * Math.PI) : 0, dir = Math.floor(B / 4) % 2 ? 1 : -1;
+        const ph = (B / 8) % 1, spin = ph > .5 && ph < .75, sx = spin ? Math.cos((ph - .5) * 4 * 2 * Math.PI) : 1;
+        u.inner.setAttribute('transform', `translate(${(dir * step * 10).toFixed(1)} ${(-step * 4).toFixed(1)})`);
+        u.ps.forEach(r => {
+          if (r.role === 'sm') { rot(r.aR, spin ? -168 : -66, 1); rot(r.aL, 26, -1); }
+          else { r.w.setAttribute('transform', `translate(${r.dx} 0) scale(${flip(sx).toFixed(3)} 1)`); rot(r.aL, spin ? 168 : 66, -1); rot(r.aR, -40 - step * 24, 1); }
+        });
+      }
+    });
   });
+  /* Luces de cada ritmo */
+  if (all || shown(decos[0])) {
+    FX.beams.forEach((e, i) => e.setAttribute('transform', `rotate(${(e.a0 + Math.sin(t * 1.3 + i) * 16).toFixed(1)} 800 170)`));
+    for (let i = 0; i < 6; i++) FX.facets[Math.floor(Math.random() * FX.facets.length)].setAttribute('fill', ['#FFFFFF', '#E7ECF7', '#9AA3BC', '#FF9AC6', '#9FE6FF'][Math.floor(Math.random() * 5)]);
+    const k = Math.floor(b);
+    FX.tiles.forEach((e, i) => e.setAttribute('fill', (i * 7 + k) % 5 === 0 ? '#FF4F9A' : (i * 3 + k) % 4 === 0 ? '#FFD23F' : (i + k) % 6 === 0 ? '#9FE6FF' : '#2A1F6B'));
+  }
+  if (all || shown(decos[1])) FX.cones.forEach((e, i) => e.setAttribute('transform', `rotate(${(Math.sin(t * .9 + i * 1.1) * 10).toFixed(1)} ${e.x} 78)`));
+  if (all || shown(decos[2])) FX.embers.forEach(e => { const f = (e.y0 + t * e.v) % 1; e.setAttribute('cy', (950 - f * 620).toFixed(0)); e.setAttribute('cx', (e.x0 + Math.sin(t + e.x0) * 14).toFixed(0)); e.setAttribute('opacity', (1 - f).toFixed(2)); });
+  if (all || shown(decos[3])) FX.spots.forEach((e, i) => e.setAttribute('transform', `rotate(${(Math.sin(t * .8 + i * 2) * 12).toFixed(1)} ${e.x} -20)`));
 }
 
 /* Lugar: boleto, botones y QR */
@@ -280,25 +430,34 @@ let live = false;
 const loop = now => { if (!live) return; pose(now / 1000); requestAnimationFrame(loop); };
 const seen = new IntersectionObserver(es => { const v = es[0].isIntersecting && !RM; if (v && !live) { live = true; requestAnimationFrame(loop); } else if (!v) live = false; });
 seen.observe($('escena'));
-pose(1.3);
+pose(1.3, true);
+if (!window.gsap) crews.forEach((c, i) => { if (i) c.g.style.display = 'none'; else c.deco.style.opacity = 1; });
 
 if (window.gsap && window.ScrollTrigger) {
   gsap.registerPlugin(ScrollTrigger);
   gsap.set('#titulo', {xPercent: -50, yPercent: -50, x: 0, y: 0});
+const GEN = [
+  {name: 'Disco', s1: '#14093F', s2: '#6A1FA8', glow: 'rgba(255,79,154,.6)'},
+  {name: 'Banda', s1: '#1C1030', s2: '#8A3A1C', glow: 'rgba(255,176,74,.6)'},
+  {name: 'Cumbia', s1: '#06203A', s2: '#0F6B6B', glow: 'rgba(63,224,197,.55)'},
+  {name: 'Salsa', s1: '#22062C', s2: '#A3123F', glow: 'rgba(255,90,138,.6)'}
+];
   const NIGHT = {s1: '#0E1048', s2: '#2B2C8F', hills: '#1C1B6B', bld: '#14134A', floor: '#120F45', rail: '#3A3590'};
   const lit = {color: '#FFE3A0', textShadow: '0 0 18px rgba(255,179,26,.9), 0 0 54px rgba(242,51,107,.55)'};
+  const T0 = 6.4, STEP = 3.2, genres = gsap.utils.toArray('.genres span'), dots = gsap.utils.toArray('.dots button');
+  let goTo = () => {};
+  const mark = i => dots.forEach((d, k) => d.setAttribute('aria-current', k === i ? 'true' : 'false'));
+  dots.forEach((d, i) => d.addEventListener('click', () => goTo(i)));
   const mm = gsap.matchMedia();
 
   mm.add('(prefers-reduced-motion: no-preference)', () => {
     const lenis = window.Lenis ? new Lenis() : null;
     const tick = t => lenis.raf(t * 1000);
     if (lenis) { lenis.on('scroll', ScrollTrigger.update); gsap.ticker.add(tick); gsap.ticker.lagSmoothing(0); }
-    gsap.set('.dancer', {y: 480});
-    gsap.set('#lights', {y: -340});
     gsap.set('#moon', {y: 520});
     gsap.set('#titulo', {color: '#17124A', textShadow: '0 0 0px rgba(255,179,26,0), 0 0 0px rgba(242,51,107,0)'});
     const narrow = () => innerWidth < 760;
-    const tl = gsap.timeline({defaults: {ease: 'none'}, scrollTrigger: {trigger: '#escena', start: 'top top', end: () => '+=' + innerHeight * (narrow() ? 2.4 : 3.2), scrub: 1, pin: '.stage', anticipatePin: 1, invalidateOnRefresh: true}});
+    const tl = gsap.timeline({defaults: {ease: 'none'}, scrollTrigger: {trigger: '#escena', start: 'top top', end: () => '+=' + innerHeight * (narrow() ? 5.5 : 6.5), scrub: 1, pin: '.stage', anticipatePin: 1, invalidateOnRefresh: true}});
     tl.to('.cue', {opacity: 0, duration: .4}, 0)
       /* Capas a distintas velocidades: el fondo apenas se mueve, el frente más */
       .to('#back', {y: -30, duration: 10}, 0)
@@ -317,16 +476,31 @@ if (window.gsap && window.ScrollTrigger) {
       .to('#stars', {opacity: 1, duration: 2.5}, 3.5)
       .to('#moon', {y: 0, duration: 3.5}, 3)
       .to('.win', {opacity: .9, duration: .5, stagger: {each: .012, from: 'random'}}, 4.2)
-      /* Bajan las guirnaldas y se encienden */
-      .to('#lights', {y: 0, duration: 2.2, ease: 'power2.out'}, 4.8)
-      .to('.bulb', {attr: {fill: '#FFD36B'}, duration: .25, stagger: .05}, 6.4)
-      .to('.glow', {opacity: .4, duration: .25, stagger: .05}, 6.4)
       /* El título vuelve arriba convertido en letrero */
-      .to('#titulo', {y: () => narrow() ? innerHeight * .05 : 0, scale: () => narrow() ? .6 : .55, duration: 2.2, ease: 'power1.inOut'}, 4.6)
+      .to('#titulo', {y: () => -innerHeight * (narrow() ? .08 : .1), scale: () => narrow() ? .6 : .55, duration: 2.2, ease: 'power1.inOut'}, 4.6)
       .to('#titulo', Object.assign({duration: .9}, lit), 6.2)
-      /* Suben los bailarines */
-      .to('.dancer', {y: 0, duration: 1.8, stagger: .22, ease: 'power2.out'}, 6.6)
-      .to({}, {duration: 1.4});
+      .to('#ritmo', {opacity: 1, duration: .8}, T0);
+    /* Carrusel: entra un ritmo por la derecha y el anterior sale por la izquierda;
+       las luces se desplazan más lento que los bailarines (otra capa de parallax) */
+    GEN.forEach((g, i) => {
+      const t = T0 + i * STEP, c = crews[i];
+      tl.fromTo(c.g, {x: 1250}, {x: 0, duration: 1.6, ease: 'power1.inOut'}, t)
+        .fromTo(c.deco, {opacity: 0, x: 420}, {opacity: 1, x: 0, duration: 1.6, ease: 'power1.inOut'}, t)
+        .fromTo(genres[i], {opacity: 0, yPercent: 70}, {opacity: 1, yPercent: 0, duration: .8}, t + .6)
+        .to('#s1', {attr: {'stop-color': g.s1}, duration: 1.6}, t)
+        .to('#s2', {attr: {'stop-color': g.s2}, duration: 1.6}, t)
+        .to('#titulo', {textShadow: `0 0 18px rgba(255,179,26,.9), 0 0 54px ${g.glow}`, duration: 1.6}, t)
+        .addLabel('r' + i, t + 1.6);
+      if (i) {
+        const pc = crews[i - 1];
+        tl.to(pc.g, {x: -1250, duration: 1.6, ease: 'power1.inOut'}, t)
+          .to(pc.deco, {opacity: 0, x: -420, duration: 1.4, ease: 'power1.inOut'}, t)
+          .to(genres[i - 1], {opacity: 0, yPercent: -70, duration: .6}, t);
+      }
+    });
+    tl.to({}, {duration: 1.6});
+    tl.eventCallback('onUpdate', () => mark(Math.max(0, Math.min(3, Math.floor((tl.time() - T0 - .8) / STEP)))));
+    goTo = i => { const st = tl.scrollTrigger, y = st.start + (st.end - st.start) * tl.labels['r' + i] / tl.duration(); lenis ? lenis.scrollTo(y, {duration: 1.4}) : scrollTo({top: y, behavior: 'smooth'}); };
     /* Llegada del boleto: el pin cae con peso, el papel se asienta */
     gsap.from('#ticket', {y: 70, rotation: -3, opacity: 0, duration: .8, ease: 'back.out(1.4)', scrollTrigger: {trigger: '#lugar', start: 'top 70%', once: true}});
     gsap.from('#pinBody', {y: -220, duration: .9, delay: .25, ease: 'bounce.out', scrollTrigger: {trigger: '#lugar', start: 'top 70%', once: true}});
@@ -338,8 +512,14 @@ if (window.gsap && window.ScrollTrigger) {
     gsap.set('#hills', {attr: {fill: NIGHT.hills}}); gsap.set('.bld', {attr: {fill: NIGHT.bld}});
     gsap.set('#floor', {attr: {fill: NIGHT.floor}}); gsap.set('#rail', {attr: {fill: NIGHT.rail}});
     gsap.set('#sun', {opacity: 0}); gsap.set('#stars', {opacity: 1}); gsap.set('.win', {opacity: .9});
-    gsap.set('.bulb', {attr: {fill: '#FFD36B'}}); gsap.set('.glow', {opacity: .4});
-    gsap.set('#titulo', Object.assign({y: innerWidth < 760 ? innerHeight * .05 : 0, scale: innerWidth < 760 ? .6 : .55}, lit));
+    gsap.set('#titulo', Object.assign({y: -innerHeight * (innerWidth < 760 ? .08 : .1), scale: innerWidth < 760 ? .6 : .55}, lit));
+    gsap.set('#ritmo', {opacity: 1});
+    goTo = i => {
+      crews.forEach((c, k) => { gsap.set(c.g, {x: k === i ? 0 : 1250}); gsap.set(c.deco, {opacity: k === i ? 1 : 0, x: 0}); gsap.set(genres[k], {opacity: k === i ? 1 : 0, yPercent: 0}); });
+      gsap.set('#s1', {attr: {'stop-color': GEN[i].s1}}); gsap.set('#s2', {attr: {'stop-color': GEN[i].s2}});
+      pose(1.3, true); mark(i);
+    };
+    goTo(0);
   });
 }
 }

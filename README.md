@@ -3,7 +3,11 @@
 Invitación web de una sola página, en tres partes:
 
 1. **Inicio:** solo el título «Reunión social» sobre un atardecer.
-2. **Parallax:** al bajar, las capas se mueven a distinta velocidad. El sol se pone, se encienden las ventanas de la ciudad, bajan las guirnaldas de focos, aparecen los bailarines y el título se convierte en un letrero luminoso.
+2. **Parallax:** al bajar, las capas se mueven a distinta velocidad. El sol se pone, se encienden las ventanas y el título se convierte en un letrero luminoso. Después, un carrusel cambia de ritmo con el scroll (o con los puntos bajo el título):
+   - **Disco:** bola de espejos, haces de colores, piso iluminado, pantalones acampanados, plataformas y el paso de señalar al cielo.
+   - **Banda:** luces cálidas de escenario, sombrero texano, camisa a cuadros, cinto con hebilla y botas; parejas abrazadas que brincan y giran.
+   - **Cumbia:** polleras con olanes, blusa blanca, flores en el pelo, velas en alto, pañoleta roja y sombrero vueltiao.
+   - **Salsa:** telón rojo y reflectores, guayabera y fedora, vestidos con olanes; tres pasos, pausa y vueltas.
 3. **Ubicación:** un boleto de entrada con un pin animado, un botón para abrir Google Maps, otro para copiar la dirección y un código QR para abrir la ruta en el celular.
 
 Está hecha con HTML, CSS y SVG, más tres librerías por CDN: GSAP + ScrollTrigger (animación con el scroll), Lenis (scroll suave) y qrcodejs (el QR). No hay que compilar nada.
