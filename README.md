@@ -37,3 +37,7 @@ Otras opciones gratuitas: Netlify, Cloudflare Pages o Vercel (arrastrar la carpe
 ## Accesibilidad
 
 Con «reducir movimiento» activado en el sistema, la página muestra directamente la escena de noche, sin animaciones de scroll.
+
+## Vista previa al compartir
+
+Al compartir el enlace por WhatsApp, Facebook u otras apps se muestra la imagen `preview.jpg` (1200×630) con el título y la descripción de las etiquetas `og:` del `<head>`. Si cambias la imagen, cambia también su nombre (por ejemplo `preview2.jpg`) en `og:image`, porque WhatsApp guarda en caché las vistas previas.
