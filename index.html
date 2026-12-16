@@ -267,7 +267,8 @@ function person(parent, o) {
   if (o.hair === 'afro') el('circle', {cx: 0, cy: -214, r: 31, fill: o.hc}, p);
   let feet, skirt = null;
   if (o.legs === 'skirt') {
-    const w = o.sw || 40, bot = o.len === 'long' ? -8 : o.len === 'midi' ? -30 : o.len === 'knee' ? -44 : -46, W = w + 6;
+    const w = o.sw || 40, base = o.len === 'long' ? -8 : o.len === 'midi' ? -30 : o.len === 'knee' ? -44 : -46, W = w + 6;
+    const bot = -128 + (base + 128) * .9; /* todas las faldas un 10% más cortas */
     feet = [[-11, -6], [11, -6]];
     [-9, 9].forEach(x => el('line', {x1: x, y1: bot, x2: x * 1.25, y2: -6, stroke: sk, 'stroke-width': 10, 'stroke-linecap': 'round'}, p));
     skirt = G({}, p);
