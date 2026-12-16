@@ -21,6 +21,7 @@ Al inicio del `<script>` en `index.html`:
 const LUGAR = {
   nombre: 'Salón Los Arcos',           // opcional
   direccion: 'Av. Ejemplo 123, Col. Centro',  // opcional
+  entrada: 'Entrada a partir de las 5:00 p. m.',  // opcional: se muestra en el boleto y se copia con la ubicación
   maps: 'https://maps.app.goo.gl/...'  // enlace de Google Maps
 };
 ```

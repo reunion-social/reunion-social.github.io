@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Reunión social</title>
-<meta name="description" content="Te invitamos a una noche de música y baile: disco, banda, cumbia y salsa. Salón Sermon, San José Teacalco, Tlax. Toca para ver la invitación y la ubicación.">
+<meta name="description" content="Te invitamos a una noche de música y baile: disco, banda, cumbia y salsa. Salón Sermon, San José Teacalco, Tlax. Entrada a partir de las 5:00 p. m. Toca para ver la invitación y la ubicación.">
 <meta name="theme-color" content="#1B0B3A">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_MX">
 <meta property="og:url" content="https://reunion-social.github.io/">
 <meta property="og:site_name" content="Reunión social">
 <meta property="og:title" content="✨ Reunión social ✨">
-<meta property="og:description" content="Te invitamos a una noche de música y baile: disco, banda, cumbia y salsa. Salón Sermon, San José Teacalco, Tlax. Toca para ver la invitación y la ubicación.">
+<meta property="og:description" content="Te invitamos a una noche de música y baile: disco, banda, cumbia y salsa. Salón Sermon, San José Teacalco, Tlax. Entrada a partir de las 5:00 p. m. Toca para ver la invitación y la ubicación.">
 <meta property="og:image" content="https://reunion-social.github.io/preview2.jpg">
 <meta property="og:image:secure_url" content="https://reunion-social.github.io/preview2.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -19,7 +19,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Letrero de neón «Reunión social» sobre gente bailando disco en una terraza de noche">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="claude:search" content="Invitación web a una reunión social. Empieza con el título escrito a mano como letrero de neón y, debajo, la frase «baila, aunque no tengas ni idea del paso que viene después…» en neón rosa y crema con corazones que laten, sobre un fondo de salón con luces desenfocadas que flotan y reflectores que barren; al hacer scroll, con efecto parallax por capas, sube la ciudad de noche, salen la luna y las estrellas y se encienden las ventanas; después un carrusel cambia entre gente bailando disco, banda, cumbia y salsa, cada ritmo con sus luces; todos visten formal: ellos con camisa, corbata y pantalón de vestir, ellas con vestidos modestos de falda larga que se mece al bailar. Termina con la ubicación, el Salón Sermon, en forma de boleto de entrada con una ilustración del salón, un pin animado, botón a Google Maps y código QR para abrir la ruta en el celular.">
+<meta name="claude:search" content="Invitación web a una reunión social. Empieza con el título escrito a mano como letrero de neón y, debajo, la frase «baila, aunque no tengas ni idea del paso que viene después…» en neón rosa y crema con corazones que laten, sobre un fondo de salón con luces desenfocadas que flotan y reflectores que barren; al hacer scroll, con efecto parallax por capas, sube la ciudad de noche, salen la luna y las estrellas y se encienden las ventanas; después un carrusel cambia entre gente bailando disco, banda, cumbia y salsa, cada ritmo con sus luces; todos visten formal: ellos con camisa, corbata y pantalón de vestir, ellas con vestidos modestos de falda larga que se mece al bailar. Termina con la ubicación y la hora de entrada (a partir de las 5:00 p. m.), el Salón Sermon, en forma de boleto de entrada con una ilustración del salón, un pin animado, botón a Google Maps y código QR para abrir la ruta en el celular.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
@@ -101,6 +101,10 @@ h2{font-family:Fraunces,Georgia,serif;font-weight:900;font-variation-settings:"S
 .info p{margin:0}
 .place{font-family:Fraunces,Georgia,serif;font-weight:800;font-variation-settings:"SOFT" 100,"WONK" 1;font-size:clamp(26px,3vw,34px);line-height:1.1;margin-top:14px!important}
 .addr{font-size:18px;max-width:40ch}
+.info .hora{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:7px 14px 7px 10px;border-radius:999px;background:var(--anil);color:#FFE3A0;font-weight:600;font-size:16px}
+.hora svg{width:20px;height:20px;flex:none}
+@media(max-width:420px){.info .hora{font-size:15px;padding:7px 12px 7px 9px;gap:7px}}
+.hora[hidden]{display:none}
 .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
 .btn{display:inline-flex;white-space:nowrap;align-items:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;border:2px solid var(--anil);font:600 16px "Instrument Sans",sans-serif;text-decoration:none;cursor:pointer;transition:transform .15s}
 .btn:hover{transform:translateY(-2px)}
@@ -200,6 +204,7 @@ h2{font-family:Fraunces,Georgia,serif;font-weight:900;font-variation-settings:"S
         <h2 id="lt">Aquí nos vemos</h2>
         <p class="place" id="place" hidden></p>
         <p class="addr" id="addr" hidden></p>
+        <p class="hora" id="hora" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 6.5V12l3.6 2.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span></span></p>
         <div class="acts">
           <a class="btn go" id="go" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Abrir en Google Maps</a>
           <button class="btn copy" id="copy" type="button">Copiar ubicación</button>
@@ -225,6 +230,7 @@ h2{font-family:Fraunces,Georgia,serif;font-weight:900;font-variation-settings:"S
 const LUGAR = {
   nombre: 'Salón Sermon',
   direccion: 'Calle Xicoténcatl, 2da sección, 90495 San José Teacalco, Tlax.',
+  entrada: 'Entrada a partir de las 5:00\u00a0p.\u00a0m.',
   maps: 'https://maps.app.goo.gl/7X7f14GGmyM3djoJ9'
 };
 
@@ -527,9 +533,10 @@ const mapsUrl = LUGAR.maps;
 $('go').href = mapsUrl;
 if (LUGAR.nombre) { $('place').textContent = LUGAR.nombre; $('place').hidden = false; }
 if (LUGAR.direccion) { $('addr').textContent = LUGAR.direccion; $('addr').hidden = false; }
+if (LUGAR.entrada) { $('hora').querySelector('span').textContent = LUGAR.entrada; $('hora').hidden = false; }
 
 $('copy').addEventListener('click', async () => {
-  const txt = [LUGAR.nombre, LUGAR.direccion].filter(Boolean).join(', ') + (LUGAR.nombre || LUGAR.direccion ? '\n' : '') + mapsUrl;
+  const txt = [LUGAR.nombre, LUGAR.direccion].filter(Boolean).join(', ') + (LUGAR.nombre || LUGAR.direccion ? '\n' : '') + (LUGAR.entrada ? LUGAR.entrada + '\n' : '') + mapsUrl;
   try { await navigator.clipboard.writeText(txt); $('status').textContent = 'Ubicación copiada. Pégala en WhatsApp o donde quieras.'; }
   catch (e) { $('status').textContent = 'No se pudo copiar. Cópialo a mano: ' + txt; }
 });
