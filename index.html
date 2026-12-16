@@ -19,7 +19,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Letrero de neón «Reunión social» sobre gente bailando disco en una terraza de noche">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="claude:search" content="Invitación web a una reunión social. Empieza con el título escrito a mano como letrero de neón y, debajo, la frase «baila, aunque no tengas ni idea del paso que viene después…» en neón rosa y crema con corazones que laten, sobre un fondo de salón con luces desenfocadas que flotan y reflectores que barren; al hacer scroll, con efecto parallax por capas, sube la ciudad de noche, salen la luna y las estrellas y se encienden las ventanas; después un carrusel cambia entre gente bailando disco, banda, cumbia y salsa, cada ritmo con sus luces; todos visten formal: ellos con camisa, corbata y pantalón de vestir, ellas con vestidos modestos de falda larga que se mece al bailar. Termina con la ubicación y la hora de entrada (a partir de las 5:00 p. m.), el Salón Sermon, en forma de boleto de entrada con una ilustración del salón, un pin animado, botón a Google Maps y código QR para abrir la ruta en el celular.">
+<meta name="claude:search" content="Invitación web a una reunión social. Empieza con el título escrito a mano como letrero de neón y, debajo, la frase «baila, aunque no tengas ni idea del paso que viene después…» en neón rosa y crema con un corazón que late, sobre un fondo de salón con luces desenfocadas que flotan y reflectores que barren; al hacer scroll, con efecto parallax por capas, sube la ciudad de noche, salen la luna y las estrellas y se encienden las ventanas; después un carrusel cambia entre gente bailando disco, banda, cumbia y salsa, cada ritmo con sus luces; todos visten formal: ellos con camisa, corbata y pantalón de vestir, ellas con vestidos modestos de falda larga que se mece al bailar. Termina con la ubicación y la hora de entrada (a partir de las 5:00 p. m.), el Salón Sermon, en forma de boleto de entrada con una ilustración del salón, un pin animado, botón a Google Maps y código QR para abrir la ruta en el celular.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
@@ -67,7 +67,7 @@ body{background:var(--noche);color:var(--crema);font:17px/1.55 "Instrument Sans"
 .frase .sw{fill:none;stroke:#FFD0E2;stroke-width:3.2;stroke-linecap:round}
 .frase .f-top{filter:drop-shadow(0 0 3px rgba(255,92,162,.95)) drop-shadow(0 0 12px rgba(255,92,162,.6))}
 .frase .hp{fill:rgba(255,77,109,.38);stroke:#FF8FA6;stroke-width:2.6;stroke-linejoin:round}
-.frase .f-big,.frase .f-heart{filter:drop-shadow(0 0 3px rgba(255,61,96,.95)) drop-shadow(0 0 10px rgba(255,61,96,.6))}
+.frase .f-heart{filter:drop-shadow(0 0 3px rgba(255,61,96,.95)) drop-shadow(0 0 10px rgba(255,61,96,.6))}
 .frase .beat{transform-origin:50% 60%;will-change:transform;animation:beat 1.6s ease-in-out infinite}
 .f-hw{display:block;width:max-content;margin:0 auto}
 @keyframes beat{0%,60%,100%{transform:scale(1)}15%{transform:scale(1.16)}30%{transform:scale(1)}45%{transform:scale(1.1)}}
@@ -75,7 +75,6 @@ body{background:var(--noche);color:var(--crema);font:17px/1.55 "Instrument Sans"
 .f-txt .ln{display:block}
 .f-txt .w,.f-txt .dot{display:inline-block}
 .stage .frase .f-heart{width:11cqw;margin-top:.35em}
-.stage .frase .f-big{width:12cqw;margin-bottom:-1cqw}
 .f-float{position:absolute;inset:0;pointer-events:none}
 .f-float svg{position:absolute!important;right:auto!important;bottom:auto!important;width:22px!important;height:22px!important;opacity:0}
 .hero-go{position:absolute;left:50%;bottom:104px;transform:translateX(-50%);box-shadow:0 10px 30px rgba(18,15,69,.35)}
@@ -149,7 +148,7 @@ h2{font-family:Fraunces,Georgia,serif;font-weight:900;font-variation-settings:"S
     <div class="bokeh" id="bokeh" aria-hidden="true"></div>
     <div class="beam l" aria-hidden="true"></div><div class="beam r" aria-hidden="true"></div>
     <h1 id="titulo"><span class="sr">Reunión social</span><svg viewBox="0 60 400 210" aria-hidden="true"><text x="200" y="138" text-anchor="middle">Reunión</text><text x="200" y="222" text-anchor="middle">social</text><path class="ul" d="M96 252 C 160 270, 250 236, 312 254"/></svg></h1>
-    <p class="frase" id="frase"><span class="sr">Baila, aunque no tengas ni idea del paso que viene después…</span><span class="f-hw f-bigw"><svg class="f-big" viewBox="-21 -22 42 40" aria-hidden="true"><path class="hp" d="M0 14 C -6 8 -18 1 -18 -8 C -18 -15 -12.5 -19 -7.5 -19 C -3.5 -19 -1 -16.5 0 -13.5 C 1 -16.5 3.5 -19 7.5 -19 C 12.5 -19 18 -15 18 -8 C 18 1 6 8 0 14Z"/></svg></span><svg class="f-top" viewBox="0 52 400 98" aria-hidden="true"><path class="sw" id="swL" d="M20 100"/><path class="sw" id="swR" d="M380 100"/><text class="baila" x="200" y="124" text-anchor="middle">baila</text></svg><span class="f-txt" aria-hidden="true"><span class="ln"><span class="w">aunque</span> <span class="w">no</span> <span class="w">tengas</span></span><span class="ln"><span class="w">ni</span> <span class="w">idea</span> <span class="w">del</span> <span class="w">paso</span> <span class="w">que</span></span><span class="ln"><span class="w">viene</span> <span class="w">después</span><span class="dot">.</span><span class="dot">.</span><span class="dot">.</span></span></span><span class="f-hw f-smw"><svg class="f-heart" viewBox="-21 -22 42 40" aria-hidden="true"><path class="hp" d="M0 14 C -6 8 -18 1 -18 -8 C -18 -15 -12.5 -19 -7.5 -19 C -3.5 -19 -1 -16.5 0 -13.5 C 1 -16.5 3.5 -19 7.5 -19 C 12.5 -19 18 -15 18 -8 C 18 1 6 8 0 14Z"/></svg></span></p>
+    <p class="frase" id="frase"><span class="sr">Baila, aunque no tengas ni idea del paso que viene después…</span><svg class="f-top" viewBox="0 52 400 98" aria-hidden="true"><path class="sw" id="swL" d="M20 100"/><path class="sw" id="swR" d="M380 100"/><text class="baila" x="200" y="124" text-anchor="middle">baila</text></svg><span class="f-txt" aria-hidden="true"><span class="ln"><span class="w">aunque</span> <span class="w">no</span> <span class="w">tengas</span></span><span class="ln"><span class="w">ni</span> <span class="w">idea</span> <span class="w">del</span> <span class="w">paso</span> <span class="w">que</span></span><span class="ln"><span class="w">viene</span> <span class="w">después</span><span class="dot">.</span><span class="dot">.</span><span class="dot">.</span></span></span><span class="f-hw f-smw"><svg class="f-heart" viewBox="-21 -22 42 40" aria-hidden="true"><path class="hp" d="M0 14 C -6 8 -18 1 -18 -8 C -18 -15 -12.5 -19 -7.5 -19 C -3.5 -19 -1 -16.5 0 -13.5 C 1 -16.5 3.5 -19 7.5 -19 C 12.5 -19 18 -15 18 -8 C 18 1 6 8 0 14Z"/></svg></span></p>
     <div class="f-float" id="fFloat" aria-hidden="true"></div>
     <svg id="mid" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
       <g id="city"></g>
@@ -606,9 +605,8 @@ function hidePhrase() {
 }
 function writePhrase(tl, t) {
   const beat = h => () => h.closest('svg').classList.add('beat');
-  tl.to(HEARTS[0], {strokeDashoffset: 0, duration: .7, ease: 'power1.inOut'}, t)
-    .to(HEARTS[0], {fillOpacity: 1, duration: .3}, t + .6).call(beat(HEARTS[0]), null, t + .9)
-    .add(() => { swashes(); gsap.set(SWL, dash(SWL)); gsap.set(SWR, dash(SWR)); }, t + .3)
+  t -= .3;
+  tl.add(() => { swashes(); gsap.set(SWL, dash(SWL)); gsap.set(SWR, dash(SWR)); }, t + .3)
     .to(SWL, {strokeDashoffset: 0, duration: .5, ease: 'power1.in'}, t + .4)
     .to(BAILA, {strokeDashoffset: 0, duration: 1.3, ease: 'power1.inOut'}, t + .8)
     .to(BAILA, {fillOpacity: 1, duration: .5}, t + 1.8)
@@ -616,8 +614,8 @@ function writePhrase(tl, t) {
     /* Las palabras entran con un pasito de baile */
     .to(WORDS, {opacity: 1, y: 0, rotation: 0, duration: .5, ease: 'back.out(3)', stagger: .13}, t + 2.3)
     .to(DOTS, {opacity: 1, y: 0, duration: .25, ease: 'back.out(4)', stagger: .25}, t + 3.8)
-    .to(HEARTS[1], {strokeDashoffset: 0, duration: .6, ease: 'power1.inOut'}, t + 4.4)
-    .to(HEARTS[1], {fillOpacity: 1, duration: .3}, t + 4.9).call(beat(HEARTS[1]), null, t + 5.2)
+    .to(HEARTS[0], {strokeDashoffset: 0, duration: .6, ease: 'power1.inOut'}, t + 4.4)
+    .to(HEARTS[0], {fillOpacity: 1, duration: .3}, t + 4.9).call(beat(HEARTS[0]), null, t + 5.2)
     /* Cada tanto, las palabras dan un paso en ola */
     .add(() => gsap.timeline({repeat: -1, repeatDelay: 4.5}).to(WORDS, {y: -5, duration: .2, yoyo: true, repeat: 1, stagger: .07, ease: 'sine.inOut'}), t + 7);
 }
@@ -681,8 +679,6 @@ const GEN = [
       /* La frase se despide: las letras se desvanecen y los corazones suben como globitos */
       .to([BAILA, SWL, SWR], {opacity: 0, duration: .8}, .15)
       .to('#frase .f-txt', {opacity: 0, y: -30, duration: .9}, .1)
-      .to('#frase .f-bigw', {y: () => -innerHeight * .4, x: 26, rotation: 14, duration: 2.6, ease: 'power1.in'}, .2)
-      .to('#frase .f-bigw', {opacity: 0, duration: .8}, 2)
       .to('#frase .f-smw', {y: () => -innerHeight * .55, x: -24, rotation: -12, duration: 2.6, ease: 'power1.in'}, .3)
       .to('#frase .f-smw', {opacity: 0, duration: .8}, 2.1)
       /* Del morado del salón a la noche */
