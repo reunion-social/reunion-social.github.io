@@ -3,6 +3,7 @@
 Invitación web de una sola página, en tres partes:
 
 1. **Inicio:** el título «Reunión social» se escribe solo, trazo por trazo, en letra manuscrita y se enciende como letrero de neón, con parpadeo, sobre un fondo de salón: luces desenfocadas que flotan y dos reflectores que barren; abajo, un botón «Ver ubicación» lleva directo al final.
+   Debajo se escribe la frase «baila, aunque no tengas ni idea del paso que viene después…»: «baila» en cursiva rosa neón con sus trazos de adorno, el resto en mayúsculas escritas a mano color crema que entran palabra por palabra, y dos corazones que se dibujan y laten. Un velo oscuro detrás asegura que se lea sobre las luces (contraste mínimo medido de 6.5:1). Al bajar, la frase se desvanece y los corazones suben como globitos.
 2. **Parallax:** al bajar, las capas se mueven a distinta velocidad. Las luces se desvanecen, sube la ciudad de noche, salen la luna y las estrellas y se encienden las ventanas; el brillo del título cambia de color con cada ritmo. Después, un carrusel cambia de ritmo con el scroll (o con los puntos bajo el título):
    - **Disco:** bola de espejos, haces de colores, piso iluminado, pantalones acampanados, plataformas y el paso de señalar al cielo.
    - **Banda:** luces cálidas de escenario, sombrero texano, camisa a cuadros, cinto con hebilla y botas; parejas abrazadas que brincan y giran.
@@ -40,4 +41,8 @@ Con «reducir movimiento» activado en el sistema, la página muestra directamen
 
 ## Vista previa al compartir
 
-Al compartir el enlace por WhatsApp, Facebook u otras apps se muestra la imagen `preview.jpg` (1200×630) con el título y la descripción de las etiquetas `og:` del `<head>`. Si cambias la imagen, cambia también su nombre (por ejemplo `preview2.jpg`) en `og:image`, porque WhatsApp guarda en caché las vistas previas.
+Al compartir el enlace por WhatsApp, Facebook u otras apps se muestra la imagen `preview2.jpg` (1200×630) con el título y la descripción de las etiquetas `og:` del `<head>`. Si cambias la imagen, cambia también su nombre (por ejemplo `preview3.jpg`) en `og:image`, porque WhatsApp guarda en caché las vistas previas.
+
+## Vestuario
+
+Todos los bailarines visten formal: ellos con camisa, corbata y pantalón de vestir (banda con sombrero texano, salsa con chaleco y fedora, disco con corbata dorada y pañuelo); ellas con vestidos modestos de cuello cerrado, manga 3/4 o larga y falda amplia debajo de la rodilla o hasta el tobillo, que se mece con el paso y se abre al girar.
