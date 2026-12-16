@@ -267,7 +267,7 @@ function person(parent, o) {
   if (o.hair === 'afro') el('circle', {cx: 0, cy: -214, r: 31, fill: o.hc}, p);
   let feet, skirt = null;
   if (o.legs === 'skirt') {
-    const w = o.sw || 40, bot = o.len === 'long' ? -8 : o.len === 'midi' ? -30 : -46, W = w + 6;
+    const w = o.sw || 40, bot = o.len === 'long' ? -8 : o.len === 'midi' ? -30 : o.len === 'knee' ? -44 : -46, W = w + 6;
     feet = [[-11, -6], [11, -6]];
     [-9, 9].forEach(x => el('line', {x1: x, y1: bot, x2: x * 1.25, y2: -6, stroke: sk, 'stroke-width': 10, 'stroke-linecap': 'round'}, p));
     skirt = G({}, p);
@@ -433,21 +433,21 @@ function crew(kind, units) {
    (cuello cerrado, manga 3/4 o larga, falda amplia debajo de la rodilla o hasta el tobillo) */
 const WH = '#FFFFFF';
 crew('disco', [
-  [-155, [[0, 'point', {skin: SK[1], legs: 'skirt', len: 'midi', sw: 34, dress: '#FF4F9A', top: '#FF4F9A', sleeve: '#FF4F9A', sleeveLen: '3/4', cuff: '#FFE9A8', neck: '#FFE9A8', hair: 'afro', hc: '#1E0F14', shoeC: '#FFD23F'}]]],
+  [-155, [[0, 'point', {skin: SK[1], legs: 'skirt', len: 'knee', sw: 32, dress: '#FF4F9A', top: '#FF4F9A', sleeve: '#FF4F9A', sleeveLen: '3/4', cuff: '#FFE9A8', neck: '#FFE9A8', hair: 'afro', hc: '#1E0F14', shoeC: '#FFD23F'}]]],
   [0, [[0, 'roll', {skin: SK[2], legs: 'skirt', len: 'midi', sw: 34, dress: '#FFD23F', top: '#FFD23F', sleeve: '#FFD23F', sleeveLen: '3/4', cuff: '#FFF4E0', neck: '#FFF4E0', hair: 'long', hc: '#2A1410', shoeC: '#FFF4E0'}]]],
   [155, [[0, 'point', {skin: SK[0], legs: 'pants', pants: '#1F2A55', top: '#9FE6FF', sleeve: '#9FE6FF', tie: '#FFD23F', shine: true, pocket: '#FF4F9A', belt: true, hair: 'short', hc: '#1E0F14', shoeC: '#0E0B14'}]]]
 ]);
 crew('banda', [
   [-108, [[-22, 'bm', {skin: SK[1], legs: 'pants', pants: '#1F2A55', top: WH, sleeve: WH, tie: '#C8323A', belt: true, shoes: 'boot', shoeC: '#6B3A1E', hat: 'texana', hatC: '#F3E7D3'}], [22, 'bw', {skin: SK[2], legs: 'skirt', len: 'long', sw: 34, dress: '#22B5A8', top: '#22B5A8', sleeve: '#22B5A8', sash: '#FFF4E0', emb: ['#FF4F9A', '#FFD23F'], hair: 'long', hc: '#1E0F14', shoeC: '#6B3A1E'}]]],
-  [108, [[-22, 'bm', {skin: SK[3], legs: 'pants', pants: '#1A1626', top: '#DCE9FA', sleeve: '#DCE9FA', tie: '#1F2A55', belt: true, shoes: 'boot', shoeC: '#2A1A12', hat: 'texana', hatC: '#1A1626'}], [22, 'bw', {skin: SK[0], legs: 'skirt', len: 'long', sw: 34, dress: '#F2336B', top: '#F2336B', sleeve: '#F2336B', sash: '#FFD23F', emb: [WH, '#22B5A8'], hair: 'long', hc: '#3A1E12', shoeC: '#F3E7D3'}]]]
+  [108, [[-22, 'bm', {skin: SK[3], legs: 'pants', pants: '#1A1626', top: '#DCE9FA', sleeve: '#DCE9FA', tie: '#1F2A55', belt: true, shoes: 'boot', shoeC: '#2A1A12', hat: 'texana', hatC: '#1A1626'}], [22, 'bw', {skin: SK[0], legs: 'skirt', len: 'knee', sw: 30, dress: '#F2336B', top: '#F2336B', sleeve: '#F2336B', sash: '#FFD23F', emb: [WH, '#22B5A8'], hair: 'long', hc: '#3A1E12', shoeC: '#F3E7D3'}]]]
 ]);
 crew('cumbia', [
   [-120, [[-22, 'sm', {skin: SK[1], legs: 'pants', pants: '#26243A', top: WH, sleeve: WH, tie: '#B3122F', belt: true, hair: 'short', hc: '#1E0F14', shoeC: '#0E0B14'}], [22, 'sw', {skin: SK[2], legs: 'skirt', len: 'long', sw: 36, dress: '#26243A', pleats: '#4A4466', top: '#F2336B', sleeve: '#F2336B', neck: '#F2336B', hair: 'bun', hc: '#2A1410', hoops: true, shoeC: '#1A1626'}]]],
-  [120, [[-22, 'sm', {skin: SK[3], legs: 'pants', pants: '#1F2A55', top: '#BFD9F2', sleeve: '#BFD9F2', tie: '#1F2A55', belt: true, hair: 'short', hc: '#1E0F14', shoeC: '#3A2416'}], [22, 'sw', {skin: SK[0], legs: 'skirt', len: 'long', sw: 36, dress: '#1F9D7A', top: '#1F9D7A', sleeve: '#1F9D7A', neck: '#FFF4E0', sash: '#FFF4E0', hair: 'long', hc: '#1E0F14', hoops: true, shoeC: '#FFD23F'}]]]
+  [120, [[-22, 'sm', {skin: SK[3], legs: 'pants', pants: '#1F2A55', top: '#BFD9F2', sleeve: '#BFD9F2', tie: '#1F2A55', belt: true, hair: 'short', hc: '#1E0F14', shoeC: '#3A2416'}], [22, 'sw', {skin: SK[0], legs: 'skirt', len: 'knee', sw: 32, dress: '#1F9D7A', top: '#1F9D7A', sleeve: '#1F9D7A', neck: '#FFF4E0', sash: '#FFF4E0', hair: 'long', hc: '#1E0F14', hoops: true, shoeC: '#FFD23F'}]]]
 ]);
 crew('salsa', [
   [-124, [[-24, 'sm', {skin: SK[3], legs: 'pants', pants: '#1A1626', top: '#F3E7D3', sleeve: '#F3E7D3', tie: '#B3122F', vest: '#1A1626', hat: 'fedora', hatC: '#1A1626', shoeC: '#0E0B14'}], [24, 'sw', {skin: SK[0], legs: 'skirt', len: 'long', sw: 46, dress: '#E11D48', bands: ['#FF6A6A', '#B3122F'], top: '#E11D48', sleeve: '#E11D48', sleeveLen: '3/4', hair: 'long', hc: '#1E0F14', flowers: ['#FFB31A'], shoeC: '#FFB31A'}]]],
-  [124, [[-24, 'sm', {skin: SK[2], legs: 'pants', pants: '#F3E7D3', top: '#1A1626', sleeve: '#1A1626', tie: '#FFB31A', collarC: '#F3E7D3', vest: '#F3E7D3', hat: 'fedora', hatC: '#F3E7D3', shoeC: '#1A1626'}], [24, 'sw', {skin: SK[1], legs: 'skirt', len: 'long', sw: 46, dress: '#FFB31A', bands: ['#FFD36B', '#E08A00'], top: '#FFB31A', sleeve: '#FFB31A', sleeveLen: '3/4', hair: 'long', hc: '#2A1410', shoeC: '#E11D48'}]]]
+  [124, [[-24, 'sm', {skin: SK[2], legs: 'pants', pants: '#F3E7D3', top: '#1A1626', sleeve: '#1A1626', tie: '#FFB31A', collarC: '#F3E7D3', vest: '#F3E7D3', hat: 'fedora', hatC: '#F3E7D3', shoeC: '#1A1626'}], [24, 'sw', {skin: SK[1], legs: 'skirt', len: 'knee', sw: 40, dress: '#FFB31A', bands: ['#FFD36B', '#E08A00'], top: '#FFB31A', sleeve: '#FFB31A', sleeveLen: '3/4', hair: 'long', hc: '#2A1410', shoeC: '#E11D48'}]]]
 ]);
 /* En pantallas anchas los bailarines se ven más grandes */
 // En celulares angostos se reduce un poco a los bailarines para que nadie quede cortado en la orilla
