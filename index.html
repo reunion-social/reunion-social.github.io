@@ -88,6 +88,29 @@ body{background:var(--noche);color:var(--crema);font:17px/1.55 "Instrument Sans"
 .dots button::before{content:"";width:10px;height:10px;border-radius:50%;border:2px solid var(--crema);transition:background .2s,transform .2s}
 .dots button[aria-current="true"]::before{background:var(--crema);transform:scale(1.15)}
 .dots button:focus-visible{outline:2px solid var(--cempa);border-radius:50%}
+/* Canción de la noche: el reproductor de YouTube queda abajo, junto al boleto */
+.cancion{max-width:640px;margin:28px auto 0;display:flex;align-items:center;gap:22px;padding:16px;border-radius:20px;background:rgba(255,244,224,.06);border:1px solid rgba(255,244,224,.14)}
+.yt{width:220px;height:220px;flex:none;border-radius:12px;overflow:hidden;background:#000}
+.yt iframe{display:block;width:100%;height:100%;border:0}
+.c-info p,.c-info h3{margin:0}
+.cancion[hidden]{display:none}
+.c-kick{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#FFB31A;font-weight:600}
+.c-info h3{font:italic 800 clamp(24px,3vw,34px)/1.1 Fraunces,Georgia,serif;font-variation-settings:"SOFT" 100,"WONK" 1;margin:.2em 0}
+.c-art{color:rgba(255,244,224,.8)}
+@media(max-width:520px){.cancion{flex-direction:column;text-align:center}}
+/* Botón de música: aparece al deslizar; si el navegador bloquea el sonido, pide un toque */
+.musica{position:fixed;left:16px;bottom:16px;z-index:20;display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 15px;border-radius:999px;border:2px solid rgba(255,227,160,.35);background:var(--anil);color:#FFE3A0;font:600 15px "Instrument Sans",sans-serif;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.35);transition:opacity .4s,transform .4s}
+.musica.oculto{opacity:0;transform:translateY(24px);pointer-events:none}
+.m-txt{display:none;white-space:nowrap}
+.musica.pide .m-txt{display:inline}
+.musica.pide{animation:llama 1.6s ease-in-out infinite}
+@keyframes llama{0%,100%{box-shadow:0 8px 24px rgba(0,0,0,.35),0 0 0 0 rgba(255,79,154,.55)}50%{box-shadow:0 8px 24px rgba(0,0,0,.35),0 0 0 10px rgba(255,79,154,0)}}
+.eq{display:inline-flex;align-items:flex-end;gap:3px;height:18px}
+.eq i{width:3px;height:6px;border-radius:2px;background:currentColor}
+.musica.sonando .eq i{animation:eq .9s ease-in-out infinite alternate}
+.eq i:nth-child(2){animation-delay:-.3s!important}.eq i:nth-child(3){animation-delay:-.6s!important}.eq i:nth-child(4){animation-delay:-.15s!important}
+@keyframes eq{from{height:4px}to{height:18px}}
+.musica:focus-visible{outline:2px solid var(--cempa);outline-offset:3px}
 #lugar{background:var(--noche);overflow-x:clip;padding:clamp(72px,12vw,160px) max(5vw,16px) clamp(80px,12vw,150px)}
 .ticket{position:relative;max-width:1060px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) 260px;border-radius:22px;color:var(--anil);will-change:transform}
 .t-main{background:var(--cempa);border-radius:22px 0 0 22px;padding:clamp(28px,4vw,52px);display:grid;grid-template-columns:280px minmax(0,1fr);gap:8px 40px;align-items:center}
@@ -131,7 +154,7 @@ h2{font-family:Fraunces,Georgia,serif;font-weight:900;font-variation-settings:"S
   #qr{width:128px;height:128px}
   #qr img,#qr canvas{width:120px!important;height:120px!important}
 }
-@media(prefers-reduced-motion:reduce){.frase,.f-float{display:none}.bokeh .b,.beam{animation:none}.ring{animation:none;opacity:.35;transform:scale(1.1)}.cue{display:none}.btn{transition:none}}
+@media(prefers-reduced-motion:reduce){.musica,.musica .eq i{animation:none!important}.frase,.f-float{display:none}.bokeh .b,.beam{animation:none}.ring{animation:none;opacity:.35;transform:scale(1.1)}.cue{display:none}.btn{transition:none}}
 </style>
 </head>
 <body>
@@ -216,8 +239,17 @@ h2{font-family:Fraunces,Georgia,serif;font-weight:900;font-variation-settings:"S
       <p>Escanéalo con tu celular para abrir la ruta.</p>
     </div>
   </article>
+  <aside class="cancion" aria-labelledby="ct">
+    <div class="yt"><div id="ytPlayer"></div></div>
+    <div class="c-info">
+      <p class="c-kick">La canción de la noche</p>
+      <h3 id="ct">La Cumbia Electroluca</h3>
+      <p class="c-art">Guzens «El Imaginante»</p>
+    </div>
+  </aside>
 </section>
 </main>
+<button class="musica oculto" id="musica" type="button" aria-pressed="false" aria-label="Reproducir música"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="m-txt">Toca para escuchar</span></button>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
@@ -628,6 +660,54 @@ function writeTitle() {
     .to(UL, {strokeDashoffset: 0, duration: .6, ease: 'power2.out'}, 2.4)
     .add(flicker, 3.1);
   writePhrase(tl0, 3.2);
+}
+
+/* Música: «La Cumbia Electroluca» con el reproductor oficial de YouTube.
+   Los navegadores no dejan sonar audio sin un gesto de la persona: se intenta al primer deslizamiento
+   y, si el navegador lo bloquea, el botón de música pide un toque */
+const CANCION = 'Ko5Or8Rl90o';
+{
+  const btn = $('musica');
+  let yt = null, ready = false, want = false, playing = false, userPaused = false, wasPlaying = false, failed = false;
+  const audible = () => { try { return playing && !yt.isMuted(); } catch (e) { return false; } };
+  const ui = () => {
+    const on = audible();
+    btn.classList.toggle('sonando', on); btn.classList.toggle('pide', want && !on && !userPaused);
+    btn.setAttribute('aria-pressed', on); btn.setAttribute('aria-label', on ? 'Pausar música' : 'Reproducir música');
+  };
+  const load = () => { if (load.done) return; load.done = 1; const sc = document.createElement('script'); sc.src = 'https://www.youtube.com/iframe_api'; sc.async = true; document.head.appendChild(sc); };
+  function play() {
+    if (failed) return;
+    want = true; userPaused = false; btn.classList.remove('oculto'); load();
+    if (ready) { try { yt.unMute(); yt.setVolume(80); yt.playVideo(); } catch (e) {} }
+    clearTimeout(play.t); play.t = setTimeout(ui, 1500); ui();
+  }
+  window.onYouTubeIframeAPIReady = () => {
+    yt = new YT.Player('ytPlayer', {
+      videoId: CANCION, host: 'https://www.youtube-nocookie.com', playerVars: {playsinline: 1, rel: 0, controls: 1},
+      events: {
+        onReady: () => { ready = true; if (want && !userPaused) play(); },
+        /* Si YouTube no permite reproducir el video aquí, se quitan la tarjeta y el botón */
+        onError: () => { failed = true; btn.classList.add('oculto'); document.querySelector('.cancion').hidden = true; },
+        onStateChange: e => { playing = e.data === YT.PlayerState.PLAYING; if (e.data === YT.PlayerState.ENDED) { yt.seekTo(0); yt.playVideo(); } ui(); }
+      }
+    });
+  };
+  /* El reproductor se prepara poco después de abrir, para no estorbar la animación del inicio */
+  addEventListener('load', () => setTimeout(load, 1500));
+  /* Primer deslizamiento: empieza la canción */
+  const first = () => { removeEventListener('scroll', first); if (!userPaused && !audible()) play(); };
+  addEventListener('scroll', first, {passive: true});
+  /* Cualquier toque o tecla cuenta como gesto: si todavía no suena, se intenta otra vez */
+  const gesture = e => { if (e.target.closest && e.target.closest('#musica')) return; if (want && !userPaused && !audible()) play(); };
+  ['pointerup', 'touchend', 'keydown'].forEach(t => addEventListener(t, gesture, {passive: true}));
+  btn.addEventListener('click', () => { if (audible()) { userPaused = true; yt.pauseVideo(); ui(); } else play(); });
+  /* Si la persona cambia de app o de pestaña, la música se pausa y vuelve al regresar */
+  document.addEventListener('visibilitychange', () => {
+    if (!ready) return;
+    if (document.hidden) { wasPlaying = audible(); if (wasPlaying) yt.pauseVideo(); }
+    else if (wasPlaying && !userPaused) yt.playVideo();
+  });
 }
 
 if (window.gsap && window.ScrollTrigger) {

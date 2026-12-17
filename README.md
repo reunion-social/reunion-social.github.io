@@ -47,3 +47,9 @@ Al compartir el enlace por WhatsApp, Facebook u otras apps se muestra la imagen 
 ## Vestuario
 
 Todos los bailarines visten formal: ellos con camisa, corbata y pantalón de vestir (banda con sombrero texano, salsa con chaleco y fedora, disco con corbata dorada y pañuelo); ellas con vestidos modestos de cuello cerrado, manga 3/4 o larga y falda amplia debajo de la rodilla o hasta el tobillo, que se mece con el paso y se abre al girar.
+
+## Música
+
+Suena «La Cumbia Electroluca» de Guzens «El Imaginante» con el reproductor oficial de YouTube (video `Ko5Or8Rl90o`, en `const CANCION` del `<script>`). No se copia el audio: se reproduce desde YouTube y el reproductor queda visible en la tarjeta «La canción de la noche», debajo del boleto.
+
+Los navegadores no dejan sonar audio sin un gesto de la persona. La página lo intenta al primer deslizamiento; si el navegador lo bloquea, aparece abajo a la izquierda el botón «Toca para escuchar» y cualquier toque en la pantalla la inicia. El mismo botón pausa y reanuda, y la música se pausa sola al cambiar de app o de pestaña. Si YouTube no permite reproducir el video en otras páginas, la tarjeta y el botón se ocultan solos.
