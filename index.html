@@ -89,6 +89,8 @@ body{background:var(--noche);color:var(--crema);font:17px/1.55 "Instrument Sans"
 .dots button[aria-current="true"]::before{background:var(--crema);transform:scale(1.15)}
 .dots button:focus-visible{outline:2px solid var(--cempa);border-radius:50%}
 /* Música en un disco de vinilo: gira mientras suena; la flechita abre la tarjeta con el reproductor de YouTube */
+/* Sin selección de texto: en Android, tocar un texto abre la búsqueda de Google en vez de dar el toque */
+.vinilo,.stage{-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 .vinilo{position:fixed;left:14px;bottom:14px;z-index:30;display:flex;align-items:center;gap:8px;transition:opacity .4s,transform .4s}
 .vinilo.oculto{opacity:0;transform:translateY(24px);pointer-events:none}
 .disco{position:relative;width:62px;height:62px;padding:0;border:0;border-radius:50%;background:#0B0B10;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.5),0 0 0 2px rgba(255,227,160,.35)}
@@ -111,9 +113,9 @@ body{background:var(--noche);color:var(--crema);font:17px/1.55 "Instrument Sans"
 .abrir{width:34px;height:34px;padding:0;display:grid;place-items:center;border-radius:50%;border:2px solid rgba(255,227,160,.35);background:var(--anil);color:#FFE3A0;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.4)}
 .abrir svg{width:20px;height:20px;fill:currentColor;transition:transform .3s}
 .vinilo.abierto .abrir svg{transform:rotate(180deg)}
-.pide-txt{display:none;padding:8px 13px;border-radius:999px;background:var(--anil);color:#FFE3A0;font:600 14px "Instrument Sans",sans-serif;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.4)}
+.pide-txt{display:none;padding:8px 13px;border:0;border-radius:999px;cursor:pointer;background:var(--anil);color:#FFE3A0;font:600 14px "Instrument Sans",sans-serif;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.4)}
 .vinilo.pide:not(.abierto) .pide-txt{display:block}
-.disco:focus-visible,.abrir:focus-visible,.np button:focus-visible,.np-bar:focus-visible{outline:2px solid var(--cempa);outline-offset:3px}
+.disco:focus-visible,.abrir:focus-visible,.pide-txt:focus-visible,.np button:focus-visible,.np-bar:focus-visible{outline:2px solid var(--cempa);outline-offset:3px}
 .np{position:absolute;left:0;bottom:calc(100% + 12px);width:252px;padding:16px;border-radius:18px;background:rgba(23,18,74,.97);border:1px solid rgba(255,244,224,.18);box-shadow:0 18px 40px rgba(0,0,0,.5);color:var(--crema);transform-origin:30px 100%;transition:opacity .25s,transform .3s;opacity:0;transform:translateY(10px) scale(.94);pointer-events:none}
 .vinilo.abierto .np{opacity:1;transform:none;pointer-events:auto}
 .np p{margin:0}
@@ -277,7 +279,7 @@ h2{font-family:Fraunces,Georgia,serif;font-weight:900;font-variation-settings:"S
   </div>
   <button class="disco" id="musica" type="button" aria-pressed="false" aria-label="Reproducir música"><span class="surcos"></span><span class="etiqueta"></span><span class="brillo"></span><span class="icono" aria-hidden="true"><svg class="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><svg class="i-pausa" viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></span></button>
   <button class="abrir" id="npOpen" type="button" aria-expanded="false" aria-controls="np" aria-label="Ver la canción"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.4 15.4 12 10.8l4.6 4.6L18 14l-6-6-6 6z"/></svg></button>
-  <span class="pide-txt" aria-hidden="true">Toca para escuchar</span>
+  <button class="pide-txt" id="pideTxt" type="button">Toca para escuchar</button>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
@@ -756,6 +758,7 @@ const CANCION = 'Ko5Or8Rl90o';
   const gesture = e => { if (e.target.closest && e.target.closest('#vinilo')) return; if (want && !userPaused && !audible()) play(); };
   ['pointerup', 'touchend', 'keydown'].forEach(t => addEventListener(t, gesture, {passive: true}));
   disco.addEventListener('click', () => { if (audible()) { userPaused = true; ourPause = true; yt.pauseVideo(); ui(); } else play(); });
+  $('pideTxt').addEventListener('click', play);
   abrir.addEventListener('click', () => toggle(!V.classList.contains('abierto')));
   $('npX').addEventListener('click', () => { toggle(false); abrir.focus(); });
   addEventListener('keydown', e => { if (e.key === 'Escape' && V.classList.contains('abierto')) { toggle(false); abrir.focus(); } });
