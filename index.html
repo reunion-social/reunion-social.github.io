@@ -135,6 +135,11 @@ h2{font-family:Fraunces,Georgia,serif;font-weight:900;font-variation-settings:"S
 .btn.go{background:var(--anil);color:var(--cempa)}
 .btn.copy{background:transparent;color:var(--anil)}
 .btn svg{width:18px;height:18px;fill:currentColor;flex:none}
+/* Volver al inicio: al final de la página, sobre el fondo de noche */
+.arriba{text-align:center;margin:40px 0 0}
+.btn.up{background:transparent;color:var(--crema);border-color:rgba(255,244,224,.45)}
+.btn.up:hover{border-color:var(--crema)}
+.btn.up svg{transition:transform .25s}.btn.up:hover svg{transform:translateY(-3px)}
 .status{min-height:1.5em;margin-top:10px!important;font-size:15px}
 .t-stub{position:relative;background:var(--crema);border-radius:0 22px 22px 0;border-left:3px dashed rgba(23,18,74,.35);padding:28px 24px;display:grid;justify-items:center;align-content:center;gap:14px;text-align:center}
 .t-stub::before,.t-stub::after{content:"";position:absolute;left:-17px;width:32px;height:32px;border-radius:50%;background:var(--noche)}
@@ -248,6 +253,7 @@ h2{font-family:Fraunces,Georgia,serif;font-weight:900;font-variation-settings:"S
       <p class="c-art">Guzens «El Imaginante»</p>
     </div>
   </aside>
+  <p class="arriba"><a class="btn up" id="toTop" href="#escena"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l-7 7 1.4 1.4L11 7.8V20h2V7.8l4.6 4.6L19 11z"/></svg>Volver al inicio</a></p>
 </section>
 </main>
 <button class="musica oculto" id="musica" type="button" aria-pressed="false" aria-label="Reproducir música"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="m-txt">Toca para escuchar</span></button>
@@ -733,6 +739,9 @@ const GEN = [
     /* Botón del inicio: viaja rápido hasta la ubicación */
     const jump = e => { if (!lenis) return; e.preventDefault(); lenis.scrollTo('#lugar', {duration: 2.2}); };
     $('toLugar').addEventListener('click', jump);
+    /* Volver al inicio: sube recorriendo la animación al revés */
+    const up = e => { if (!lenis) return; e.preventDefault(); lenis.scrollTo(0, {duration: 2.6}); };
+    $('toTop').addEventListener('click', up);
     if (lenis) { lenis.on('scroll', ScrollTrigger.update); gsap.ticker.add(tick); gsap.ticker.lagSmoothing(0); }
     gsap.set('#moon', {y: 520, opacity: 0});
     gsap.set(TSVG, {opacity: 0});
@@ -804,7 +813,7 @@ const GEN = [
     /* Llegada del boleto: el pin cae con peso, el papel se asienta */
     gsap.from('#ticket', {y: 70, rotation: -3, opacity: 0, duration: .8, ease: 'back.out(1.4)', scrollTrigger: {trigger: '#lugar', start: 'top 70%', once: true}});
     gsap.from('#pinBody', {y: -220, duration: .9, delay: .25, ease: 'bounce.out', scrollTrigger: {trigger: '#lugar', start: 'top 70%', once: true}});
-    return () => { $('toLugar').removeEventListener('click', jump); if (lenis) { gsap.ticker.remove(tick); lenis.destroy(); } };
+    return () => { $('toLugar').removeEventListener('click', jump); $('toTop').removeEventListener('click', up); if (lenis) { gsap.ticker.remove(tick); lenis.destroy(); } };
   });
 
   mm.add('(prefers-reduced-motion: reduce)', () => {
