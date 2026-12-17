@@ -88,30 +88,47 @@ body{background:var(--noche);color:var(--crema);font:17px/1.55 "Instrument Sans"
 .dots button::before{content:"";width:10px;height:10px;border-radius:50%;border:2px solid var(--crema);transition:background .2s,transform .2s}
 .dots button[aria-current="true"]::before{background:var(--crema);transform:scale(1.15)}
 .dots button:focus-visible{outline:2px solid var(--cempa);border-radius:50%}
-/* Canción de la noche: el reproductor de YouTube queda abajo, junto al boleto */
-.cancion{max-width:640px;margin:28px auto 0;display:flex;align-items:center;gap:22px;padding:16px;border-radius:20px;background:rgba(255,244,224,.06);border:1px solid rgba(255,244,224,.14)}
-.yt{width:220px;height:220px;flex:none;border-radius:12px;overflow:hidden;background:#000}
+/* Música en un disco de vinilo: gira mientras suena; la flechita abre la tarjeta con el reproductor de YouTube */
+.vinilo{position:fixed;left:14px;bottom:14px;z-index:30;display:flex;align-items:center;gap:8px;transition:opacity .4s,transform .4s}
+.vinilo.oculto{opacity:0;transform:translateY(24px);pointer-events:none}
+.disco{position:relative;width:62px;height:62px;padding:0;border:0;border-radius:50%;background:#0B0B10;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.5),0 0 0 2px rgba(255,227,160,.35)}
+.disco>span{position:absolute;border-radius:50%;pointer-events:none}
+.surcos{inset:2px;background:repeating-radial-gradient(circle,#1C1C24 0 1.5px,#0B0B10 1.5px 3.5px)}
+.etiqueta{inset:17px;background:#F2336B center/190% no-repeat;animation:gira 2.4s linear infinite;animation-play-state:paused}
+.etiqueta::after{content:"";position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:#0B0B10;box-shadow:0 0 0 2px rgba(255,244,224,.6)}
+.vinilo.sonando .etiqueta{animation-play-state:running}
+.brillo{inset:2px;background:conic-gradient(from 30deg,transparent 0 30deg,rgba(255,255,255,.2) 50deg,transparent 70deg 210deg,rgba(255,255,255,.13) 230deg,transparent 250deg)}
+@keyframes gira{to{transform:rotate(1turn)}}
+.icono{inset:19px;display:grid;place-items:center;background:rgba(11,11,16,.45);transition:opacity .2s}
+.icono svg{grid-area:1/1;width:16px;height:16px;fill:#FFF4E0}
+.icono .i-pausa,.vinilo.sonando .icono .i-play{display:none}
+.vinilo.sonando .icono .i-pausa{display:block}
+.vinilo.sonando .icono{opacity:0}
+.vinilo.sonando .disco:hover .icono,.vinilo.sonando .disco:focus-visible .icono{opacity:1}
+.disco::after{content:"";position:absolute;inset:-3px;border-radius:50%;border:2px solid rgba(255,79,154,.85);opacity:0;pointer-events:none}
+.vinilo.pide .disco::after{animation:llama 1.6s ease-out infinite}
+@keyframes llama{from{transform:scale(1);opacity:.9}to{transform:scale(1.35);opacity:0}}
+.abrir{width:34px;height:34px;padding:0;display:grid;place-items:center;border-radius:50%;border:2px solid rgba(255,227,160,.35);background:var(--anil);color:#FFE3A0;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.4)}
+.abrir svg{width:20px;height:20px;fill:currentColor;transition:transform .3s}
+.vinilo.abierto .abrir svg{transform:rotate(180deg)}
+.pide-txt{display:none;padding:8px 13px;border-radius:999px;background:var(--anil);color:#FFE3A0;font:600 14px "Instrument Sans",sans-serif;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.4)}
+.vinilo.pide:not(.abierto) .pide-txt{display:block}
+.disco:focus-visible,.abrir:focus-visible,.np button:focus-visible,.np-bar:focus-visible{outline:2px solid var(--cempa);outline-offset:3px}
+.np{position:absolute;left:0;bottom:calc(100% + 12px);width:252px;padding:16px;border-radius:18px;background:rgba(23,18,74,.97);border:1px solid rgba(255,244,224,.18);box-shadow:0 18px 40px rgba(0,0,0,.5);color:var(--crema);transform-origin:30px 100%;transition:opacity .25s,transform .3s;opacity:0;transform:translateY(10px) scale(.94);pointer-events:none}
+.vinilo.abierto .np{opacity:1;transform:none;pointer-events:auto}
+.np p{margin:0}
+.yt{width:220px;height:220px;border-radius:12px;overflow:hidden;background:#000}
 .yt iframe{display:block;width:100%;height:100%;border:0}
-.c-info p,.c-info h3{margin:0}
-.cancion[hidden]{display:none}
-.c-kick{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#FFB31A;font-weight:600}
-.c-info h3{font:italic 800 clamp(24px,3vw,34px)/1.1 Fraunces,Georgia,serif;font-variation-settings:"SOFT" 100,"WONK" 1;margin:.2em 0}
-.c-art{color:rgba(255,244,224,.8)}
-@media(max-width:520px){.cancion{flex-direction:column;text-align:center}}
-/* Botón de música: aparece al deslizar; si el navegador bloquea el sonido, pide un toque */
-.musica{position:fixed;left:16px;bottom:16px;z-index:20;display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 15px;border-radius:999px;border:2px solid rgba(255,227,160,.35);background:var(--anil);color:#FFE3A0;font:600 15px "Instrument Sans",sans-serif;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.35);transition:opacity .4s,transform .4s}
-.musica.oculto{opacity:0;transform:translateY(24px);pointer-events:none}
-.m-txt{display:none;white-space:nowrap}
-.musica.pide .m-txt{display:inline}
-.musica::after{content:"";position:absolute;inset:-2px;border-radius:inherit;border:2px solid rgba(255,79,154,.8);opacity:0;pointer-events:none}
-.musica.pide::after{animation:llama 1.6s ease-out infinite}
-@keyframes llama{from{transform:scale(1);opacity:.9}to{transform:scale(1.18,1.4);opacity:0}}
-.eq{display:inline-flex;align-items:flex-end;gap:3px;height:18px}
-.eq i{width:3px;height:18px;border-radius:2px;background:currentColor;transform-origin:50% 100%;transform:scaleY(.33)}
-.musica.sonando .eq i{animation:eq .9s ease-in-out infinite alternate}
-.eq i:nth-child(2){animation-delay:-.3s!important}.eq i:nth-child(3){animation-delay:-.6s!important}.eq i:nth-child(4){animation-delay:-.15s!important}
-@keyframes eq{from{transform:scaleY(.22)}to{transform:scaleY(1)}}
-.musica:focus-visible{outline:2px solid var(--cempa);outline-offset:3px}
+.c-kick{margin-top:12px!important;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#FFB31A;font-weight:600}
+.np-t{font:italic 800 22px/1.15 Fraunces,Georgia,serif;font-variation-settings:"SOFT" 100,"WONK" 1;margin:.15em 0 .1em!important}
+.c-art{font-size:15px;color:rgba(255,244,224,.8)}
+.np-bar{position:relative;height:6px;margin-top:12px;border-radius:3px;background:rgba(255,244,224,.2);cursor:pointer;overflow:hidden}
+.np-bar i{position:absolute;inset:0;background:#FFB31A;transform-origin:0 50%;transform:scaleX(0)}
+.np-time{display:flex;justify-content:space-between;margin-top:6px!important;font-size:13px;color:rgba(255,244,224,.75);font-variant-numeric:tabular-nums}
+.np-x{position:absolute;top:6px;right:6px;width:30px;height:30px;padding:0;display:grid;place-items:center;border:0;border-radius:50%;background:transparent;color:var(--crema);cursor:pointer;z-index:1}
+.np-x svg{width:18px;height:18px;fill:currentColor}
+.np-x:hover{background:rgba(255,244,224,.12)}
+.np .yt{margin-top:18px}
 #lugar{background:var(--noche);overflow-x:clip;padding:clamp(72px,12vw,160px) max(5vw,16px) clamp(80px,12vw,150px)}
 .ticket{position:relative;max-width:1060px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) 260px;border-radius:22px;color:var(--anil);will-change:transform}
 .t-main{background:var(--cempa);border-radius:22px 0 0 22px;padding:clamp(28px,4vw,52px);display:grid;grid-template-columns:280px minmax(0,1fr);gap:8px 40px;align-items:center}
@@ -160,7 +177,7 @@ h2{font-family:Fraunces,Georgia,serif;font-weight:900;font-variation-settings:"S
   #qr{width:128px;height:128px}
   #qr img,#qr canvas{width:120px!important;height:120px!important}
 }
-@media(prefers-reduced-motion:reduce){.musica,.musica .eq i{animation:none!important}.frase,.f-float{display:none}.bokeh .b,.beam{animation:none}.ring{animation:none;opacity:.35;transform:scale(1.1)}.cue{display:none}.btn{transition:none}}
+@media(prefers-reduced-motion:reduce){.vinilo .disco::after,.etiqueta{animation:none!important}.np,.vinilo{transition:none}.frase,.f-float{display:none}.bokeh .b,.beam{animation:none}.ring{animation:none;opacity:.35;transform:scale(1.1)}.cue{display:none}.btn{transition:none}}
 </style>
 </head>
 <body>
@@ -245,18 +262,23 @@ h2{font-family:Fraunces,Georgia,serif;font-weight:900;font-variation-settings:"S
       <p>Escanéalo con tu celular para abrir la ruta.</p>
     </div>
   </article>
-  <aside class="cancion" aria-labelledby="ct">
-    <div class="yt"><div id="ytPlayer"></div></div>
-    <div class="c-info">
-      <p class="c-kick">La canción de la noche</p>
-      <h3 id="ct">La Cumbia Electroluca</h3>
-      <p class="c-art">Guzens «El Imaginante»</p>
-    </div>
-  </aside>
   <p class="arriba"><a class="btn up" id="toTop" href="#escena"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l-7 7 1.4 1.4L11 7.8V20h2V7.8l4.6 4.6L19 11z"/></svg>Volver al inicio</a></p>
 </section>
 </main>
-<button class="musica oculto" id="musica" type="button" aria-pressed="false" aria-label="Reproducir música"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="m-txt">Toca para escuchar</span></button>
+<div class="vinilo oculto" id="vinilo">
+  <div class="np" id="np" role="dialog" aria-label="La canción de la noche" aria-hidden="true">
+    <button class="np-x" id="npX" type="button" aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.4 5 5 6.4 10.6 12 5 17.6 6.4 19l5.6-5.6 5.6 5.6 1.4-1.4-5.6-5.6L19 6.4 17.6 5 12 10.6z"/></svg></button>
+    <div class="yt"><div id="ytPlayer"></div></div>
+    <p class="c-kick">La canción de la noche</p>
+    <p class="np-t">La Cumbia Electroluca</p>
+    <p class="c-art">Guzens «El Imaginante»</p>
+    <div class="np-bar" id="npBar" role="slider" tabindex="0" aria-label="Avance de la canción" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
+    <p class="np-time"><span id="npCur">0:00</span><span id="npDur">--:--</span></p>
+  </div>
+  <button class="disco" id="musica" type="button" aria-pressed="false" aria-label="Reproducir música"><span class="surcos"></span><span class="etiqueta"></span><span class="brillo"></span><span class="icono" aria-hidden="true"><svg class="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><svg class="i-pausa" viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></span></button>
+  <button class="abrir" id="npOpen" type="button" aria-expanded="false" aria-controls="np" aria-label="Ver la canción"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.4 15.4 12 10.8l4.6 4.6L18 14l-6-6-6 6z"/></svg></button>
+  <span class="pide-txt" aria-hidden="true">Toca para escuchar</span>
+</div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
@@ -674,45 +696,79 @@ function writeTitle() {
    y, si el navegador lo bloquea, el botón de música pide un toque */
 const CANCION = 'Ko5Or8Rl90o';
 {
-  const btn = $('musica');
-  let yt = null, ready = false, want = false, playing = false, userPaused = false, wasPlaying = false, failed = false;
+  const V = $('vinilo'), disco = $('musica'), np = $('np'), abrir = $('npOpen'), bar = $('npBar');
+  let yt = null, ready = false, want = false, playing = false, userPaused = false, wasPlaying = false, failed = false, tick = 0, ourPause = false;
   const audible = () => { try { return playing && !yt.isMuted(); } catch (e) { return false; } };
+  const mmss = t => isFinite(t) && t > 0 ? `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}` : '0:00';
+  /* Barra de avance y tiempos de la tarjeta (solo se actualiza con la tarjeta abierta) */
+  const progress = () => {
+    if (!ready) return;
+    const c = yt.getCurrentTime() || 0, d = yt.getDuration() || 0;
+    bar.firstElementChild.style.transform = `scaleX(${d ? Math.min(1, c / d) : 0})`;
+    bar.setAttribute('aria-valuenow', d ? Math.round(c / d * 100) : 0);
+    $('npCur').textContent = mmss(c); $('npDur').textContent = d ? mmss(d) : '--:--';
+  };
   const ui = () => {
     const on = audible();
-    btn.classList.toggle('sonando', on); btn.classList.toggle('pide', want && !on && !userPaused);
-    btn.setAttribute('aria-pressed', on); btn.setAttribute('aria-label', on ? 'Pausar música' : 'Reproducir música');
+    V.classList.toggle('sonando', on); V.classList.toggle('pide', want && !on && !userPaused);
+    disco.setAttribute('aria-pressed', on); disco.setAttribute('aria-label', on ? 'Pausar música' : 'Reproducir música');
+    clearInterval(tick); if (V.classList.contains('abierto')) { progress(); if (on) tick = setInterval(progress, 500); }
   };
-  const load = () => { if (load.done) return; load.done = 1; const sc = document.createElement('script'); sc.src = 'https://www.youtube.com/iframe_api'; sc.async = true; document.head.appendChild(sc); };
+  const load = () => {
+    if (load.done) return; load.done = 1;
+    V.querySelector('.etiqueta').style.backgroundImage = `url(https://i.ytimg.com/vi/${CANCION}/hqdefault.jpg)`;
+    const sc = document.createElement('script'); sc.src = 'https://www.youtube.com/iframe_api'; sc.async = true; document.head.appendChild(sc);
+  };
   function play() {
     if (failed) return;
-    want = true; userPaused = false; btn.classList.remove('oculto'); load();
+    want = true; userPaused = false; V.classList.remove('oculto'); load();
     if (ready) { try { yt.unMute(); yt.setVolume(80); yt.playVideo(); } catch (e) {} }
     clearTimeout(play.t); play.t = setTimeout(ui, 1500); ui();
   }
+  const toggle = open => {
+    V.classList.toggle('abierto', open); abrir.setAttribute('aria-expanded', open); np.setAttribute('aria-hidden', !open);
+    abrir.setAttribute('aria-label', open ? 'Ocultar la canción' : 'Ver la canción'); ui();
+  };
   window.onYouTubeIframeAPIReady = () => {
     yt = new YT.Player('ytPlayer', {
-      videoId: CANCION, host: 'https://www.youtube-nocookie.com', playerVars: {playsinline: 1, rel: 0, controls: 1},
+      videoId: CANCION, host: 'https://www.youtube-nocookie.com', width: 220, height: 220, playerVars: {playsinline: 1, rel: 0, controls: 1},
       events: {
-        onReady: () => { ready = true; if (want && !userPaused) play(); },
-        /* Si YouTube no permite reproducir el video aquí, se quitan la tarjeta y el botón */
-        onError: () => { failed = true; btn.classList.add('oculto'); document.querySelector('.cancion').hidden = true; },
-        onStateChange: e => { playing = e.data === YT.PlayerState.PLAYING; if (e.data === YT.PlayerState.ENDED) { yt.seekTo(0); yt.playVideo(); } ui(); }
+        onReady: () => { ready = true; if (want && !userPaused) play(); else ui(); },
+        /* Si YouTube no permite reproducir el video aquí, el disco desaparece */
+        onError: () => { failed = true; V.classList.add('oculto'); toggle(false); },
+        onStateChange: e => {
+          playing = e.data === YT.PlayerState.PLAYING;
+          /* Pausa o play desde los controles de YouTube en la tarjeta: se respeta lo que eligió la persona */
+          if (e.data === YT.PlayerState.PAUSED) { if (!ourPause) userPaused = true; ourPause = false; }
+          if (playing) userPaused = false;
+          if (e.data === YT.PlayerState.ENDED) { yt.seekTo(0); yt.playVideo(); }
+          ui();
+        }
       }
     });
   };
   /* El reproductor se prepara poco después de abrir, para no estorbar la animación del inicio */
   addEventListener('load', () => setTimeout(load, 1500));
-  /* Primer deslizamiento: empieza la canción */
+  /* Primer deslizamiento: empieza la canción y aparece el disco */
   const first = () => { removeEventListener('scroll', first); if (!userPaused && !audible()) play(); };
   addEventListener('scroll', first, {passive: true});
   /* Cualquier toque o tecla cuenta como gesto: si todavía no suena, se intenta otra vez */
-  const gesture = e => { if (e.target.closest && e.target.closest('#musica')) return; if (want && !userPaused && !audible()) play(); };
+  const gesture = e => { if (e.target.closest && e.target.closest('#vinilo')) return; if (want && !userPaused && !audible()) play(); };
   ['pointerup', 'touchend', 'keydown'].forEach(t => addEventListener(t, gesture, {passive: true}));
-  btn.addEventListener('click', () => { if (audible()) { userPaused = true; yt.pauseVideo(); ui(); } else play(); });
+  disco.addEventListener('click', () => { if (audible()) { userPaused = true; ourPause = true; yt.pauseVideo(); ui(); } else play(); });
+  abrir.addEventListener('click', () => toggle(!V.classList.contains('abierto')));
+  $('npX').addEventListener('click', () => { toggle(false); abrir.focus(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && V.classList.contains('abierto')) { toggle(false); abrir.focus(); } });
+  /* Tocar fuera de la tarjeta la cierra */
+  addEventListener('pointerdown', e => { if (V.classList.contains('abierto') && !V.contains(e.target)) toggle(false); });
+  /* Tocar la barra adelanta o regresa la canción; con el teclado, flechas de 5 en 5 segundos */
+  const seek = t => { if (!ready) return; const d = yt.getDuration() || 0; yt.seekTo(Math.max(0, Math.min(d, t)), true); progress(); };
+  bar.addEventListener('click', e => { if (!ready) return; const r = bar.getBoundingClientRect(); seek((e.clientX - r.left) / r.width * (yt.getDuration() || 0)); });
+  bar.addEventListener('keydown', e => { if (!ready) return; const k = {ArrowRight: 5, ArrowLeft: -5}[e.key]; if (k) { e.preventDefault(); seek(yt.getCurrentTime() + k); } });
   /* Si la persona cambia de app o de pestaña, la música se pausa y vuelve al regresar */
   document.addEventListener('visibilitychange', () => {
     if (!ready) return;
-    if (document.hidden) { wasPlaying = audible(); if (wasPlaying) yt.pauseVideo(); }
+    if (document.hidden) { wasPlaying = audible(); if (wasPlaying) { ourPause = true; yt.pauseVideo(); } }
     else if (wasPlaying && !userPaused) yt.playVideo();
   });
 }

@@ -50,6 +50,13 @@ Todos los bailarines visten formal: ellos con camisa, corbata y pantalón de ves
 
 ## Música
 
-Suena «La Cumbia Electroluca» de Guzens «El Imaginante» con el reproductor oficial de YouTube (video `Ko5Or8Rl90o`, en `const CANCION` del `<script>`). No se copia el audio: se reproduce desde YouTube y el reproductor queda visible en la tarjeta «La canción de la noche», debajo del boleto.
+Suena «La Cumbia Electroluca» de Guzens «El Imaginante» con el reproductor oficial de YouTube (video `Ko5Or8Rl90o`, en `const CANCION` del `<script>`). No se copia el audio: se reproduce desde YouTube.
 
-Los navegadores no dejan sonar audio sin un gesto de la persona. La página lo intenta al primer deslizamiento; si el navegador lo bloquea, aparece abajo a la izquierda el botón «Toca para escuchar» y cualquier toque en la pantalla la inicia. El mismo botón pausa y reanuda, y la música se pausa sola al cambiar de app o de pestaña. Si YouTube no permite reproducir el video en otras páginas, la tarjeta y el botón se ocultan solos.
+El control es un disco de vinilo abajo a la izquierda que aparece al deslizar:
+
+- El centro del disco lleva la portada de la canción y gira mientras suena; un toque pausa o reanuda.
+- La flechita junto al disco abre la tarjeta «La canción de la noche» con el reproductor de YouTube, el nombre, el artista y una barra de avance con el tiempo (se puede tocar para adelantar o regresar). Se cierra con la ×, con Escape o tocando fuera.
+
+Los navegadores no dejan sonar audio sin un gesto de la persona. La página lo intenta al primer deslizamiento; si el navegador lo bloquea, junto al disco aparece «Toca para escuchar» y cualquier toque en la pantalla la inicia. Si la persona la pausa, ya no vuelve a sonar sola. La música se pausa al cambiar de app o de pestaña y vuelve al regresar. Si YouTube no permite reproducir el video en otras páginas, el disco se oculta solo.
+
+Al final de la página, «Volver al inicio» sube recorriendo la animación al revés.
